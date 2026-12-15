@@ -1051,6 +1051,13 @@ window.addEventListener("beforeinstallprompt", function(e){
   .wiz-intro .wiz-mascot{width:min(320px,78vw);margin-bottom:18px;}
   .wiz-intro h2{margin:0 0 12px;}
   .wiz-intro .wiz-sub{max-width:520px;margin:0 auto;}
+  .wiz-mascot-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px;}
+  .wiz-mascot-wrap .wiz-mascot{margin:0;width:min(150px,40vw);}
+  .wiz-fala{position:relative;background:#fff;color:#2a0a4a;font-weight:700;font-size:15.5px;line-height:1.4;padding:12px 16px;border-radius:18px;max-width:300px;box-shadow:0 12px 28px rgba(0,0,0,.32);}
+  .wiz-fala::before{content:"";position:absolute;left:-10px;top:50%;transform:translateY(-50%);border:11px solid transparent;border-right-color:#fff;border-left:0;}
+  .wiz-intro .wiz-mascot-wrap{flex-direction:column;gap:6px;}
+  .wiz-intro .wiz-mascot-wrap .wiz-mascot{width:min(300px,76vw);}
+  .wiz-intro .wiz-fala::before{left:50%;top:-10px;transform:translateX(-50%);border:11px solid transparent;border-bottom-color:#fff;border-top:0;}
   .wiz-login-link{display:block;width:100%;text-align:center;color:#d8cdf2;font-size:16px;padding:16px 8px 4px;min-height:52px;}
   .wiz-login-link strong{color:#c084fc;text-decoration:underline;text-underline-offset:3px;}
   @media (prefers-reduced-motion: reduce){ .wiz-mascot{animation:none;} }
@@ -5656,7 +5663,8 @@ function renderWizard(){
   var mascoteHtml = "";
   if (w.mascot && typeof MASCOTE_POSES !== "undefined"){
     var pose = step.mascot || "pensando";
-    if (MASCOTE_POSES[pose]) mascoteHtml = '<img class="wiz-mascot" src="' + MASCOTE_POSES[pose] + '" alt="" aria-hidden="true">';
+    if (MASCOTE_POSES[pose]) mascoteHtml = '<div class="wiz-mascot-wrap"><img class="wiz-mascot" src="' + MASCOTE_POSES[pose] + '" alt="" aria-hidden="true">' +
+      (step.fala ? '<div class="wiz-fala">' + esc(step.fala) + '</div>' : '') + '</div>';
   }
   var titulo = step.titleFn ? step.titleFn(w.answers) : step.title;
   var subtitulo = step.subFn ? step.subFn(w.answers) : step.sub;
@@ -5720,7 +5728,7 @@ function renderWizard(){
     foot.innerHTML = '<button class="btn green" type="button" id="wizNext"' + (ok ? '' : ' disabled') + '>' +
       (step.intro ? '' : ic(last ? "check" : "arrow-right")) + esc(step.cta || (last ? "Concluir" : "Continuar")) + '</button>' +
       (step.secondary ? '<button class="btn ghost" type="button" id="wizSecondary" style="margin-top:10px;">' + esc(step.secondary) + '</button>' : '') +
-      (step.intro && w.fromGate ? '<button class="wiz-login-link" type="button" id="wizLoginLink">Já tem uma conta? <strong>Entrar</strong></button>' : '');
+      (step.intro && w.fromGate ? '<button class="wiz-login-link" type="button" id="wizLoginLink">Já estuda com a gente? <strong>Entrar</strong></button>' : '');
     var loginLink = document.getElementById("wizLoginLink");
     if (loginLink) loginLink.addEventListener("click", function(){
       closeWizard();
@@ -5794,96 +5802,106 @@ function openOnboarding(fromPlano, opts){
     el.textContent = msg;
   }
   var steps = [
-    {key:"boasvindas", info:true, intro:true, mascot:"prancheta", title:"Vamos montar o seu plano",
-     sub:"Algumas perguntas rápidas para escolher as matérias certas pra você e montar sua meta de estudo.",
-     options:[], cta:"MONTAR PLANO"},
-    {key:"escolaridade", title:"Qual o seu nível de escolaridade?", sub:"O último que você já concluiu.",
+    {key:"boasvindas", info:true, intro:true, mascot:"prancheta", fala:"Eu monto o caminho, você só caminha.",
+     title:"Bora desenhar seu caminho de estudo",
+     sub:"Me conta um pouquinho de você e eu deixo sua rotina pronta: o que treinar, quanto por dia e por onde começar.",
+     options:[], cta:"COMEÇAR MEU PLANO"},
+    {key:"escolaridade", fala:"Isso ajuda a mirar nos cargos certos pra você.",
+     title:"Até onde você já estudou?", sub:"Vale o último nível que você terminou.",
      value:p.escolaridade || "",
-     options:[{value:"Fundamental",label:"Fundamental",icon:"book"},
-              {value:"Médio",label:"Médio",icon:"grad-cap"},
-              {value:"Superior",label:"Superior",icon:"landmark"}]},
-    {key:"carreira", title:"Em qual carreira você quer ser aprovado?", value:p.carreira || "",
-     note:"Hoje a trilha ativa, com questões reais, é a do INSS. As outras carreiras ficam salvas como preferência e o plano inicial começa pela base que mais cai, sem promessa de conteúdo que ainda não existe.",
+     options:[{value:"Médio",label:"Terminei o ensino médio",icon:"grad-cap"},
+              {value:"Superior",label:"Já tenho diploma de faculdade",icon:"landmark"},
+              {value:"Fundamental",label:"Parei no ensino fundamental",icon:"book"}]},
+    {key:"carreira", fala:"Sonho grande ou ideia vaga, os dois servem.",
+     title:"Que tipo de vaga faz seu olho brilhar?", value:p.carreira || "",
+     note:"Sendo bem direto: hoje nosso banco de questões reais é o do INSS, banca Cebraspe. Se você escolher outra área, guardo sua preferência e seu treino começa pela base que cai em quase toda prova, sem fingir que a trilha dela já existe.",
      options:[
-       {value:"Ainda não sei",label:"Ainda não sei",desc:"Sem problema, a gente te ajuda a decidir.",icon:"help"},
-       {value:"Administrativo",label:"Administrativo",desc:"INSS, prefeituras, câmaras e tribunais, nas áreas administrativas.",icon:"briefcase"},
-       {value:"Bancária",label:"Bancária",desc:"Banco do Brasil, Caixa, bancos regionais e Banco Central. Trilha em breve.",icon:"landmark"},
-       {value:"Policial",label:"Policial",desc:"Polícias federal, civil e militar. Trilha em breve.",icon:"shield"},
-       {value:"Bombeiro",label:"Bombeiro",desc:"Corpo de bombeiros militar. Trilha em breve.",icon:"flame"},
-       {value:"Fiscal e Controle",label:"Fiscal e Controle",desc:"Receita, fazendas estaduais e tribunais de contas. Trilha em breve.",icon:"calculator"},
-       {value:"Jurídica",label:"Jurídica",desc:"Tribunais, ministério público e defensorias. Trilha em breve.",icon:"scales"},
-       {value:"Saúde",label:"Saúde",desc:"Hospitais e secretarias de saúde. Trilha em breve.",icon:"heart"},
-       {value:"Educação",label:"Educação",desc:"Escolas e secretarias de educação. Trilha em breve.",icon:"grad-cap"},
-       {value:"Tecnologia da Informação",label:"Tecnologia da Informação",desc:"Cargos de TI em órgãos públicos. Trilha em breve.",icon:"monitor"},
-       {value:"Operacional",label:"Operacional",desc:"Correios, transporte e serviços gerais. Trilha em breve.",icon:"route"},
-       {value:"Militar",label:"Militar",desc:"Forças armadas e escolas militares. Trilha em breve.",icon:"shield"},
-       {value:"Engenharia e Arquitetura",label:"Engenharia e Arquitetura",desc:"Obras e projetos em órgãos públicos. Trilha em breve.",icon:"layers"}]},
-    {key:"carreiraIncentivo", info:true, mascot:"ideia",
+       {value:"Administrativo",label:"Trabalho de escritório e atendimento",desc:"INSS, prefeituras, câmaras e a parte administrativa dos tribunais.",icon:"briefcase"},
+       {value:"Ainda não sei",label:"Ainda estou decidindo",desc:"Tudo bem, a gente descobre junto no caminho.",icon:"help"},
+       {value:"Bancária",label:"Banco e dinheiro",desc:"Banco do Brasil, Caixa e Banco Central. Essa trilha ainda vem aí.",icon:"landmark"},
+       {value:"Saúde",label:"Cuidar de gente",desc:"Hospitais públicos e secretarias de saúde. Essa trilha ainda vem aí.",icon:"heart"},
+       {value:"Educação",label:"Sala de aula",desc:"Escolas públicas e secretarias de educação. Essa trilha ainda vem aí.",icon:"grad-cap"},
+       {value:"Policial",label:"Farda e rua",desc:"Polícias federal, civil e militar. Essa trilha ainda vem aí.",icon:"shield"},
+       {value:"Bombeiro",label:"Resgate e emergência",desc:"Corpo de bombeiros. Essa trilha ainda vem aí.",icon:"flame"},
+       {value:"Fiscal e Controle",label:"Imposto e fiscalização",desc:"Receita Federal, fazendas e tribunais de contas. Essa trilha ainda vem aí.",icon:"calculator"},
+       {value:"Jurídica",label:"Lei e justiça",desc:"Tribunais, promotoria e defensoria. Essa trilha ainda vem aí.",icon:"scales"},
+       {value:"Tecnologia da Informação",label:"Computador e sistemas",desc:"Vagas de TI dentro dos órgãos públicos. Essa trilha ainda vem aí.",icon:"monitor"},
+       {value:"Militar",label:"Carreira militar",desc:"Exército, marinha, aeronáutica e suas escolas. Essa trilha ainda vem aí.",icon:"shield"},
+       {value:"Engenharia e Arquitetura",label:"Obra e projeto",desc:"Engenharia e arquitetura no serviço público. Essa trilha ainda vem aí.",icon:"layers"},
+       {value:"Operacional",label:"Mão na massa",desc:"Correios, transporte e serviços de apoio. Essa trilha ainda vem aí.",icon:"route"}]},
+    {key:"carreiraIncentivo", info:true, mascot:"ideia", fala:"Quem começa antes, escolhe depois.",
      skipIf:function(ans){ return ans.carreira !== "Ainda não sei"; },
-     title:"Tudo bem não saber ainda",
-     sub:"A gente monta seu plano com o que mais cai nos concursos em geral. Você já começa na frente e escolhe a carreira quando quiser, sem perder o que estudou.",
-     options:[], cta:"Continuar"},
-    {key:"local", title:"Boa! Onde você se vê trabalhando?", value:p.trilha || "",
-     note:"Só o INSS tem trilha ativa hoje, com 840 questões reais. Os outros lugares ficam salvos como preferência, marcados como em breve.",
+     title:"Sem rumo definido? Ótimo ponto de partida",
+     sub:"Muita gente trava esperando a certeza perfeita. Aqui você treina primeiro o que aparece em quase todo edital, ganha ritmo e decide a carreira com a cabeça mais clara, sem jogar fora nada do que já estudou.",
+     options:[], cta:"Beleza, seguir"},
+    {key:"local", fala:"Imagina você entrando lá no primeiro dia.",
+     title:"Onde você se imagina batendo o ponto?", value:p.trilha || "",
+     note:"De todas essas portas, a que já está aberta aqui dentro é a do INSS, com 840 questões de provas de verdade. As outras eu anoto como seu desejo e aviso quando ganharem trilha própria.",
      options:[
-       {value:"Em qualquer lugar",label:"Em qualquer lugar",desc:"Onde a oportunidade aparecer primeiro.",icon:"route"},
-       {value:"INSS",label:"INSS",desc:"Trilha ativa agora: Técnico do Seguro Social, banca Cebraspe.",icon:"shield"},
-       {value:"Órgãos federais",label:"Órgãos federais",desc:"Ministérios e autarquias federais. Em breve.",icon:"landmark"},
-       {value:"Tribunais",label:"Tribunais",desc:"Tribunal de justiça do seu estado e tribunais federais. Em breve.",icon:"scales"},
-       {value:"Bancos",label:"Bancos",desc:"Banco do Brasil, Caixa e bancos regionais. Em breve.",icon:"landmark"},
-       {value:"Correios",label:"Correios",desc:"Atendimento e operação dos Correios. Em breve.",icon:"mail"},
-       {value:"Polícias",label:"Polícias",desc:"Áreas administrativas das polícias. Em breve.",icon:"shield"},
-       {value:"Prefeituras e secretarias",label:"Prefeituras e secretarias",desc:"Administração municipal. Em breve.",icon:"briefcase"},
-       {value:"Câmaras e assembleias",label:"Câmaras e assembleias",desc:"Poder legislativo municipal e estadual. Em breve.",icon:"landmark"}]},
-    {key:"bancaEscolha", title:"Quer escolher sua banca?",
+       {value:"INSS",label:"No INSS",desc:"Já dá pra treinar hoje: Técnico do Seguro Social, provas da Cebraspe.",icon:"shield"},
+       {value:"Órgãos federais",label:"Num órgão do governo federal",desc:"Ministérios e autarquias. Trilha ainda vem aí.",icon:"landmark"},
+       {value:"Prefeituras e secretarias",label:"Na prefeitura da minha cidade",desc:"Administração municipal perto de casa. Trilha ainda vem aí.",icon:"briefcase"},
+       {value:"Tribunais",label:"Num tribunal",desc:"Justiça do seu estado ou tribunais federais. Trilha ainda vem aí.",icon:"scales"},
+       {value:"Bancos",label:"Num banco público",desc:"Banco do Brasil, Caixa e bancos da região. Trilha ainda vem aí.",icon:"landmark"},
+       {value:"Correios",label:"Nos Correios",desc:"Atendimento, triagem e entrega. Trilha ainda vem aí.",icon:"mail"},
+       {value:"Câmaras e assembleias",label:"Na câmara ou assembleia",desc:"O lado legislativo da cidade e do estado. Trilha ainda vem aí.",icon:"landmark"},
+       {value:"Polícias",label:"Na parte administrativa da polícia",desc:"Escritório e apoio das corporações. Trilha ainda vem aí.",icon:"shield"},
+       {value:"Em qualquer lugar",label:"Tanto faz, quero é passar",desc:"A primeira vaga boa que aparecer, eu pego.",icon:"route"}]},
+    {key:"bancaEscolha", fala:"Cada banca tem seu jeitinho de perguntar.",
+     title:"Você já sabe quem vai montar sua prova?",
      options:[
-       {value:"Deixa com você",label:"Deixa com você",desc:"A gente escolhe pelo que mais cai nas provas que temos.",icon:"help"},
-       {value:"Já sei minha banca",label:"Já sei minha banca",desc:"Você me diz qual é e o plano mira nela.",icon:"file"}]},
-    {key:"banca", title:"Qual é a banca da sua prova?", value:p.banca || "",
+       {value:"Deixa com você",label:"Escolhe pra mim",desc:"Eu miro no estilo que mais aparece nas provas que temos.",icon:"help"},
+       {value:"Já sei minha banca",label:"Eu já sei qual é",desc:"Te conto agora e o treino mira nela.",icon:"file"}]},
+    {key:"banca", fala:"Anotado. Vou ficar de olho no estilo dela.",
+     title:"Qual banca está no seu radar?", value:p.banca || "",
      skipIf:function(ans){ return ans.bancaEscolha !== "Já sei minha banca"; },
-     sub:"No banco atual só há questões Cebraspe. Outra banca fica salva como preferência.",
-     search:"Buscar banca",
+     sub:"Nosso banco de hoje é todo Cebraspe. Se a sua for outra, guardo a preferência e você treina a base com a gente enquanto isso.",
+     search:"Procurar banca pelo nome",
      options:["Cebraspe","FGV","FCC","Vunesp","IBFC","IADES","Instituto AOCP","Quadrix","Cesgranrio","Fundep","Idecan","Consulplan","Fundatec","Não sei ainda"].map(function(b){
        return {value:b,label:b,icon:b === "Não sei ainda" ? "help" : "file"};
      })},
-    {key:"experiencia", title:"Você já fez prova de concurso?", value:p.experiencia || "",
+    {key:"experiencia", fala:"Sem julgamento, só pra calibrar seu ritmo.",
+     title:"Você já encarou uma prova de verdade?", value:p.experiencia || "",
      options:[
-       {value:"Nunca fiz",label:"Nunca fiz",desc:"Vai ser a primeira, e tudo bem.",icon:"play"},
-       {value:"Já fiz, ainda não passei",label:"Já fiz, ainda não passei",desc:"Você já conhece o clima da prova.",icon:"file"},
-       {value:"Já fui aprovado",label:"Já fui aprovado",desc:"Agora é buscar a próxima vaga.",icon:"trophy"}]},
-    {key:"dificuldade", title:"O que mais te trava hoje?", value:p.dificuldade || "",
+       {value:"Já fiz, ainda não passei",label:"Já tentei e sigo na luta",desc:"Você já sentiu o clima do dia da prova.",icon:"file"},
+       {value:"Nunca fiz",label:"Ainda não, vai ser a estreia",desc:"A gente prepara você do zero, sem susto.",icon:"play"},
+       {value:"Já fui aprovado",label:"Já passei em uma",desc:"Agora a mira é numa vaga ainda melhor.",icon:"trophy"}]},
+    {key:"dificuldade", fala:"Me conta onde dói que eu ajusto o plano.",
+     title:"Qual é a parte mais difícil pra você hoje?", value:p.dificuldade || "",
      options:[
-       {value:"Não sei por onde começar",label:"Não sei por onde começar",icon:"route"},
-       {value:"Falta de tempo",label:"Falta de tempo",icon:"clock"},
-       {value:"Não sei o que cai na prova",label:"Não sei o que cai na prova",icon:"help"},
-       {value:"Perco o ânimo rápido",label:"Perco o ânimo rápido",icon:"flame"},
-       {value:"São matérias demais",label:"São matérias demais",icon:"layers"}]},
-    {key:"dificuldadeIncentivo", info:true, mascot:"ideia",
+       {value:"Não sei o que cai na prova",label:"Não faço ideia do que vão cobrar",icon:"help"},
+       {value:"Não sei por onde começar",label:"Travo logo no primeiro passo",icon:"route"},
+       {value:"Falta de tempo",label:"Meu dia é corrido demais",icon:"clock"},
+       {value:"São matérias demais",label:"É assunto que não acaba mais",icon:"layers"},
+       {value:"Perco o ânimo rápido",label:"Começo animado e logo desanimo",icon:"flame"}]},
+    {key:"dificuldadeIncentivo", info:true, mascot:"ideia", fala:"Problema conhecido é problema pela metade.",
      titleFn:function(ans){
-       return ans.dificuldade === "Não sei o que cai na prova" ? "Deixa que a gente descobre pra você"
-         : ans.dificuldade === "Falta de tempo" ? "Pouco tempo, bem usado, vence"
-         : ans.dificuldade === "Perco o ânimo rápido" ? "Constância a gente constrói junto"
-         : ans.dificuldade === "São matérias demais" ? "Uma matéria por vez, sem atropelo"
-         : "Começar é a parte que a gente resolve";
+       return ans.dificuldade === "Não sei o que cai na prova" ? "A gente lê a prova por você"
+         : ans.dificuldade === "Falta de tempo" ? "Dia corrido pede plano enxuto"
+         : ans.dificuldade === "Perco o ânimo rápido" ? "Ânimo a gente alimenta com progresso visível"
+         : ans.dificuldade === "São matérias demais" ? "Um assunto de cada vez, na ordem certa"
+         : "O primeiro passo eu deixo prontinho";
      },
      subFn:function(ans){
-       var base = "Nosso banco tem 840 questões reais do INSS, banca Cebraspe, conferidas pelo gabarito oficial. Seu plano prioriza o que mais cai nessas provas, e você só precisa treinar um pouco todo dia.";
-       if (ans.dificuldade === "Falta de tempo") return "O plano cabe na sua rotina, com meta diária do tamanho do seu tempo. " + base;
-       if (ans.dificuldade === "Perco o ânimo rápido") return "Meta diária clara, sequência de dias e revisão dos erros para você enxergar o progresso. " + base;
-       if (ans.dificuldade === "São matérias demais") return "As lições são curtas e de uma matéria só, na ordem que mais rende. " + base;
+       var base = "Aqui não tem chute: são 840 questões tiradas de provas reais do INSS, da Cebraspe, conferidas uma a uma pelo gabarito oficial. Seu treino começa pelo que mais se repete nelas.";
+       if (ans.dificuldade === "Falta de tempo") return "Sua meta diária vai ter o tamanho exato do tempo que você tem, nem um minuto a mais. " + base;
+       if (ans.dificuldade === "Perco o ânimo rápido") return "Meta do dia, sequência de dias estudados e revisão dos erros mostram seu avanço e seguram você no caminho. " + base;
+       if (ans.dificuldade === "São matérias demais") return "Nada de abrir dez frentes: lições curtinhas, uma matéria por vez, começando pelo que mais rende ponto. " + base;
+       if (ans.dificuldade === "Não sei por onde começar") return "Você abre o app e a próxima lição já está te esperando, sem precisar decidir nada. " + base;
        return base;
      },
-     options:[], cta:"Continuar"},
-    {key:"tempo", title:"Quanto tempo cabe na sua rotina?",
-     sub:"Pequenos hábitos constroem grandes conquistas.",
+     options:[], cta:"Entendi, continuar"},
+    {key:"tempo", fala:"Seja sincero comigo, eu monto em cima disso.",
+     title:"Quanto do seu dia dá pra separar pra estudar?",
+     sub:"Um pouquinho todo dia vira muito no fim do mês.",
      value:METAS[p.tempo] ? p.tempo : "",
      options:Object.keys(METAS).map(function(t){
-       return {value:t,label:t,desc:"Meta sugerida: " + METAS[t] + " questões por dia.",icon:"clock"};
+       return {value:t,label:t + " por dia",desc:"Rende umas " + METAS[t] + " questões diárias.",icon:"clock"};
      })},
-    {key:"projecao", info:true, mascot:"comemorando",
-     titleFn:function(ans){ return "Seu progresso com " + (ans.tempo || "1 hora") + " por dia"; },
-     sub:"É uma projeção pela sua meta diária, para você enxergar o tamanho do caminho. O ritmo real é o seu.",
-     options:[], cta:"Ver meu plano",
+    {key:"projecao", info:true, mascot:"comemorando", fala:"Olha só onde esse ritmo te leva.",
+     titleFn:function(ans){ return "Mantendo " + (ans.tempo || "1 hora") + " por dia, olha o caminho"; },
+     sub:"Isso é só a conta da sua meta diária, pra você enxergar o tamanho da jornada. Quem manda no ritmo de verdade é você.",
+     options:[], cta:"Quero esse plano",
      html:function(ans){
        var n = METAS[ans.tempo] || 40;
        var fmt = function(v){ return v.toLocaleString("pt-BR"); };
@@ -5892,14 +5910,14 @@ function openOnboarding(fromPlano, opts){
            '<span>' + rotulo + '</span><b style="color:#fff;">' + fmt(v) + ' questões</b></div>';
        };
        return '<div class="wiz-note" style="font-size:16px;">' +
-         linha("Dia 1", n) + linha("Dia 2", n * 2) +
-         linha("Em 1 mês", n * 30) + linha("Em 3 meses", n * 90) +
-         '<p style="margin:12px 0 0;">Treinando questões reais, com revisão dos erros em 1, 7 e 30 dias.</p></div>';
+         linha("No primeiro dia", n) + linha("Fechando a primeira semana", n * 7) +
+         linha("Depois de um mês", n * 30) + linha("Depois de três meses", n * 90) +
+         '<p style="margin:12px 0 0;">Questão de prova de verdade, com os erros voltando pra revisão em 1, 7 e 30 dias.</p></div>';
      }},
-    {key:"cadastro", info:true, mascot:"acenando",
-     title:"Falta só um pouco para conhecer seu plano",
-     sub:"Crie sua conta grátis para guardar seu plano e seu progresso na nuvem. Sem cartão, sem senha.",
-     options:[], cta:"Continuar com Google", secondary:"Continuar com e-mail", secondaryAction:true,
+    {key:"cadastro", info:true, mascot:"acenando", fala:"Só falta guardar isso com seu nome.",
+     title:"Seu plano está quase na sua mão",
+     sub:"Cria sua conta gratuita pra eu guardar seu plano e seu progresso na nuvem, prontos em qualquer aparelho. Sem cartão e sem senha pra decorar.",
+     options:[], cta:"Criar conta com Google", secondary:"Criar conta com e-mail", secondaryAction:true,
      html:function(){ return '<div class="gate-status" id="wizAuthStatus" role="status" aria-live="polite"></div>'; },
      onPrimary:function(ans, btn){
        salvarPlano(ans);
@@ -5914,22 +5932,21 @@ function openOnboarding(fromPlano, opts){
   ];
   if (typeof cloudUser !== "undefined" && cloudUser){
     steps = steps.filter(function(st){ return st.key !== "cadastro"; });
-    steps[steps.length - 1].cta = "Salvar plano e estudar";
+    steps[steps.length - 1].cta = "Guardar plano e estudar";
   }
   openWizard(steps, function(ans){
     if (typeof clearPendingOnboarding === "function") clearPendingOnboarding();
     salvarPlano(ans);
-    toast("Plano salvo. Bom estudo.");
+    toast("Plano guardado. Bora estudar.");
     if (!fromPlano) showView("livre");
   }, {skippable:true, mascot:true, fromGate:!!(opts && opts.fromGate), onSkip:function(ans){
     if (typeof clearPendingOnboarding === "function") clearPendingOnboarding();
     if (ans && ans.tempo){
-      /* Pulou o cadastro depois das perguntas: plano fica salvo neste aparelho. */
       salvarPlano(ans);
-      toast("Plano salvo neste aparelho. Você pode criar a conta depois, no Perfil.");
+      toast("Plano guardado neste aparelho. A conta você cria quando quiser, no Perfil.");
       if (!fromPlano) showView("livre");
     } else {
-      toast("Você pode montar o plano depois, em Treinar.");
+      toast("Sem pressa: seu plano pode nascer depois, na aba Treinar.");
     }
   }});
 }
@@ -6738,7 +6755,7 @@ function setGateMode(mode){
   var bubble = document.getElementById("gateBubbleText");
   if (btn) btn.setAttribute("aria-pressed", gateMode === "new" ? "true" : "false");
   if (txt) txt.innerHTML = gateMode === "new"
-    ? "Já tem uma conta? <strong>Entrar</strong>"
+    ? "Já estuda com a gente? <strong>Entrar</strong>"
     : "Primeira vez aqui? <strong>Criar conta nova</strong>";
   if (bubble) bubble.innerHTML = gateMode === "new"
     ? "Conta nova!<br>Vamos montar seu plano."

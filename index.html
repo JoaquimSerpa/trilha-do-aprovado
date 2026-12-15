@@ -30,6 +30,9 @@ window.addEventListener("beforeinstallprompt", function(e){
     if (q.get("mode") === "signIn" && q.get("oobCode")){
       document.documentElement.classList.add("skip-landing"); return;
     }
+    /* Saiu da conta de propósito: volta para a tela de login e fica nela
+       ao recarregar, até entrar de novo (o login limpa esta marca). */
+    if (localStorage.getItem("trilha-do-aprovado-saiu-v1")) return;
     for (var i = 0; i < localStorage.length; i++){
       var k = localStorage.key(i) || "";
       if (k.indexOf("firebase:authUser:") === 0){
@@ -1228,6 +1231,12 @@ window.addEventListener("beforeinstallprompt", function(e){
           <button class="btn ghost" id="googleSignOutBtn" type="button"><span class="ic-slot" data-ic="log-out"></span>Sair da conta</button>
         </div>
         <p class="cloud-status" id="cloudStatus" role="status"><span class="dot"></span><span>Sem login, o progresso fica só neste aparelho.</span></p>
+      </div>
+
+      <div class="note" id="signOutCard">
+        <h3><span class="ic-slot" data-ic="log-out"></span>Configurações · Conta</h3>
+        <p>Quer entrar com outra conta? Saia e volte para a tela inicial de login. Sair não apaga nada: seu progresso continua guardado neste aparelho e na nuvem, e volta quando você entrar com a mesma conta.</p>
+        <button class="btn ghost" id="signOutSettingsBtn" type="button"><span class="ic-slot" data-ic="log-out"></span>Sair da conta</button>
       </div>
 
       <div class="note" id="installCard">
@@ -4187,6 +4196,7 @@ function cloudInit(appMod, authMod, fsMod){
   authMod.getRedirectResult(cloudAuth).catch(cloudAuthError);
   handleEmailLinkOnInit();
   authMod.onAuthStateChanged(cloudAuth, function(user){
+    if (user) prepareLocalProgressForLogin(user);
     cloudUser = user;
     renderCloudUser(user);
     var btn = document.getElementById("googleSignInBtn");
@@ -4237,18 +4247,132 @@ document.getElementById("googleSignInBtn").addEventListener("click", function(){
 document.getElementById("emailSignInBtn").addEventListener("click", function(){
   openAuthSheet("send");
 });
-document.getElementById("googleSignOutBtn").addEventListener("click", function(){
-  var btn = this;
-  if (!cloudAuth || cloudDeleting) return;
-  btn.disabled = true;
+/* ===== Sair da conta e trocar de conta sem misturar progresso =====
+   Sair marca este aparelho como "saiu": a tela de login volta a aparecer
+   (inclusive ao recarregar) até a pessoa entrar de novo. O progresso local
+   fica guardado separado por conta; se entrar uma conta diferente, o dela
+   é carregado (backup local dela ou nuvem) sem mesclar o da anterior. */
+var SIGNED_OUT_KEY = "trilha-do-aprovado-saiu-v1";
+var LAST_ACCOUNT_KEY = "trilha-do-aprovado-ultima-conta-v1";
+var ACCOUNT_BACKUP_PREFIX = "trilha-do-aprovado-progresso-conta-v1:";
+function readSignedOut(){
+  try{
+    var raw = localStorage.getItem(SIGNED_OUT_KEY);
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    return {uid:(d && d.uid) || "", at:(d && d.at) || ""};
+  }catch(e){ return {uid:""}; }
+}
+function markSignedOut(uid){
+  try{ localStorage.setItem(SIGNED_OUT_KEY, JSON.stringify({uid:uid || "", at:new Date().toISOString()})); }catch(e){}
+}
+function clearSignedOut(){
+  try{ localStorage.removeItem(SIGNED_OUT_KEY); }catch(e){}
+}
+function accountBackupKey(uid, trilhaId){
+  return ACCOUNT_BACKUP_PREFIX + uid + ":" + trilhaId;
+}
+function stashLocalProgressForAccount(uid){
+  if (!uid) return;
+  try{
+    TRILHAS.forEach(function(t){
+      var raw = localStorage.getItem(progressKeyFor(t.id));
+      if (raw) localStorage.setItem(accountBackupKey(uid, t.id), raw);
+      var anexos = localStorage.getItem("trilha-do-aprovado-redacao-anexos-v1:" + t.id);
+      if (anexos) localStorage.setItem(accountBackupKey(uid, t.id) + ":anexos", anexos);
+    });
+  }catch(e){}
+}
+function restoreLocalProgressForAccount(uid){
+  /* O progresso da conta anterior já foi guardado separado antes daqui.
+     Agora o aparelho passa a mostrar só o desta conta: backup local dela,
+     se houver; senão começa limpo e a nuvem dela é buscada em seguida. */
+  try{
+    TRILHAS.forEach(function(t){
+      var raw = localStorage.getItem(accountBackupKey(uid, t.id));
+      if (raw) localStorage.setItem(progressKeyFor(t.id), raw);
+      else localStorage.removeItem(progressKeyFor(t.id));
+      var anexos = localStorage.getItem(accountBackupKey(uid, t.id) + ":anexos");
+      if (anexos) localStorage.setItem("trilha-do-aprovado-redacao-anexos-v1:" + t.id, anexos);
+      else localStorage.removeItem("trilha-do-aprovado-redacao-anexos-v1:" + t.id);
+    });
+  }catch(e){}
+  loadProgress();
+  renderAll();
+}
+function prepareLocalProgressForLogin(user){
+  if (!user || !user.uid) return;
+  var saiu = readSignedOut();
+  var lastUid = "";
+  try{ lastUid = localStorage.getItem(LAST_ACCOUNT_KEY) || ""; }catch(e){}
+  var prevUid = (saiu && saiu.uid) || lastUid;
+  if (prevUid && prevUid !== user.uid){
+    /* Conta diferente da que usava este aparelho: guarda o progresso dela
+       separado e carrega só o da conta que entrou, sem mesclar os dois.
+       Exceção: plano respondido depois de sair, para criar a conta nova,
+       acompanha a conta nova (só o plano, sem o progresso da anterior). */
+    var carryPlan = null;
+    if (saiu && saiu.at && state.plan && state.plan.onboardingDone &&
+        state.plan.updatedAt && state.plan.updatedAt > saiu.at){
+      carryPlan = {plan:cloudClone(state.plan), meta:state.meta};
+    }
+    saveProgress(true);
+    if (carryPlan){
+      try{
+        var bak = JSON.parse(localStorage.getItem(accountBackupKey(prevUid, currentTrilhaId)) || "null");
+        var cur = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+        if (bak && cur){
+          cur.plan = bak.plan; cur.meta = bak.meta;
+          localStorage.setItem(SAVE_KEY, JSON.stringify(cur));
+        }
+      }catch(e){}
+    }
+    stashLocalProgressForAccount(prevUid);
+    restoreLocalProgressForAccount(user.uid);
+    if (carryPlan){
+      state.plan = carryPlan.plan;
+      if (carryPlan.meta) state.meta = carryPlan.meta;
+      saveProgress(true);
+      renderAll();
+    }
+    cloudLastSyncedHash = null;
+    cloudPulledFor = null;
+    cloudDirty = false;
+  }
+  clearSignedOut();
+  try{ localStorage.setItem(LAST_ACCOUNT_KEY, user.uid); }catch(e){}
+}
+function signOutFlow(btn){
+  if (cloudDeleting) return;
+  if (btn) btn.disabled = true;
   clearTimeout(cloudTimer);
-  cloudPushNow().then(function(){
-    return FB.signOut(cloudAuth);
+  var uid = cloudUser ? cloudUser.uid : "";
+  saveProgress(true);
+  var push = (cloudUser && cloudDb) ? cloudPushNow() : Promise.resolve(true);
+  push.then(function(){
+    stashLocalProgressForAccount(uid);
+    markSignedOut(uid);
+    if (uid && cloudAuth && FB && FB.signOut) return FB.signOut(cloudAuth);
+    return null;
   }).then(function(){
-    toast("Você saiu da conta. O progresso continua neste aparelho e na nuvem.");
+    cloudUser = null;
+    cloudPulledFor = null;
+    cloudLastSyncedHash = null;
+    renderCloudUser(null);
+    setCloudStatus("out", "Você saiu da conta. Entre de novo para sincronizar; o progresso continua guardado.");
+    if (typeof showGateLogin === "function") showGateLogin();
+    window.scrollTo(0, 0);
+    toast("Você saiu da conta. O progresso continua guardado; é só entrar de novo.");
   }).catch(function(){
+    if (cloudUser) clearSignedOut();
     setCloudStatus("error", "Não consegui sair agora. Tente de novo.");
-  }).then(function(){ btn.disabled = false; });
+  }).then(function(){ if (btn) btn.disabled = false; });
+}
+document.getElementById("googleSignOutBtn").addEventListener("click", function(){
+  signOutFlow(this);
+});
+document.getElementById("signOutSettingsBtn").addEventListener("click", function(){
+  signOutFlow(this);
 });
 
 /* ================= Apagar conta e dados ================= */
@@ -6822,6 +6946,9 @@ function hideLanding(dismiss){
   if (dismiss) landingDismissed = true;
 }
 function decideLandingInitial(){
+  if (typeof readSignedOut === "function" && readSignedOut() && !isEmailLinkUrl()){
+    showLanding(); return true;
+  }
   if (document.documentElement.classList.contains("skip-landing")){ hideLanding(false); return false; }
   if (hasLocalStudyContent()){ hideLanding(false); return false; }
   showLanding();
@@ -6837,7 +6964,8 @@ function onAuthForLanding(user){
       showView("livre");
       toast("Conta criada. Seu plano está salvo e sincronizando.");
     }
-  } else if (!landingDismissed && !hasLocalStudyContent() && !isEmailLinkUrl()){
+  } else if (((typeof readSignedOut === "function" && readSignedOut()) ||
+             (!landingDismissed && !hasLocalStudyContent())) && !isEmailLinkUrl()){
     /* Sessão não existia de verdade: volta a apresentação para quem é novo. */
     document.documentElement.classList.remove("skip-landing");
     showLanding();

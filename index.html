@@ -12,8 +12,8 @@ try{if(localStorage.getItem("trilha-so-o-basico-tema")!=="claro")document.docume
      copia da raiz (manifest.webmanifest, mesmos campos) continua para o
      endereco de teste publicado, onde ela e servida ao lado da pagina. -->
 <link rel="manifest" href="assets/manifest.webmanifest">
-<link rel="icon" href="assets/icone-app-192.png">
-<link rel="apple-touch-icon" href="assets/icone-app-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icone-app-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#9c03de">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -383,8 +383,19 @@ html.fundo-parado,html.fundo-parado body{overflow:hidden;overscroll-behavior:non
 .config-opcoes .btn-tema{margin-top:14px;width:100%;justify-content:center;min-height:52px;border-radius:var(--raio-botao);font-size:16px;padding:14px 22px}
 .config-opcoes .config-tutorial{margin-top:14px}
 .config-excluir{margin-top:18px}
-.config-excluir summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 8px;font-family:var(--fonte-titulo);font-weight:700;font-size:14px;color:var(--suave);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
-.config-excluir summary::-webkit-details-marker{display:none}
+/* Instalar o aplicativo: icone do Kitsu ao lado do nome e o
+   caminho por aparelho logo abaixo, quando o navegador nao
+   abre a instalacao direto. */
+.config-instalar-icone{flex:none;width:46px;height:46px;border-radius:13px;display:block}
+.config-instalar-passos{margin-top:10px;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-card);box-shadow:var(--flutua);padding:16px 18px;text-align:left}
+.config-instalar-passos[hidden]{display:none}
+.config-instalar-passos p{color:var(--texto);font-size:15px;line-height:1.5;margin:0;max-width:none}
+.config-instalar-passos ol{margin:10px 0 0;padding-left:22px;color:var(--suave);font-size:15px;line-height:1.55}
+.config-instalar-passos li+li{margin-top:6px}
+.config-instalar-passos b{color:var(--texto)}
+/* Apagar progresso e plano: opcao clara na lista, nome em
+   vermelho para nao confundir com as outras. */
+.config-apagar .nome{color:var(--vermelho-texto)}
 .config-seta{flex:none;font-family:var(--fonte-titulo);font-size:26px;font-weight:800;line-height:1;color:var(--suave)}
 /* Conta e progresso na nuvem (item 2 da auditoria, 26/12/2026):
    card no topo de Configuracoes, reaproveitando btn-roxo e
@@ -2363,9 +2374,6 @@ html[data-modo-leve="ligado"] button.btn-roxo.rx-premium-conhecer,html.modo-leve
 .hero-hoje .btn-conteudos-pendentes{margin:14px 0 0}
 .missao-card .btn-conteudos-pendentes{margin:14px 0 0}
 .conteudos-aviso{background:var(--verde-claro);color:var(--texto);font-weight:600;font-size:14.5px;line-height:1.45;border-radius:var(--raio-interno);padding:12px 14px;margin:0 0 14px}
-.resetar-progresso{width:100%;margin-top:2px;padding:13px;font-family:var(--fonte-titulo);font-weight:700;font-size:16px;color:var(--erro);min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px}
-.resetar-progresso svg{width:20px;height:20px;flex:none}
-.resetar-progresso:active{color:var(--erro)}
 .descanso-card{text-align:center;padding:26px 20px}
 .descanso-card img{width:110px;height:110px;object-fit:contain}
 .descanso-card h2{font-size:26px;margin:8px 0 4px}
@@ -3898,6 +3906,15 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
           </span>
           <span class="config-seta" aria-hidden="true">›</span>
         </button>
+        <button class="rk-oculto config-tutorial" id="btn-instalar-app" type="button" aria-expanded="false" aria-controls="config-instalar-passos">
+          <img class="config-instalar-icone" src="assets/icone-app-192.png" alt="">
+          <span class="textos">
+            <span class="nome" id="instalar-app-nome">Instalar o aplicativo</span>
+            <span class="base" id="instalar-app-sub">Adicione à tela inicial do aparelho e abra como aplicativo.</span>
+          </span>
+          <span class="config-seta" aria-hidden="true">›</span>
+        </button>
+        <div class="config-instalar-passos" id="config-instalar-passos" aria-live="polite" hidden></div>
         <button class="rk-oculto config-tutorial" id="btn-rever-tutorial" type="button">
           <span class="textos">
             <span class="nome">Rever tutorial</span>
@@ -3906,11 +3923,14 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
           <span class="config-seta" aria-hidden="true">›</span>
         </button>
         <button class="btn-tema" id="btn-tema" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="btn-tema-texto">Modo escuro</span></button>
+        <button class="rk-oculto config-tutorial config-apagar" id="config-excluir" type="button">
+          <span class="textos">
+            <span class="nome">Apagar progresso e plano</span>
+            <span class="base">Começar do zero, mantendo sua conta, nome e e-mail.</span>
+          </span>
+          <span class="config-seta" aria-hidden="true">›</span>
+        </button>
         <p class="config-versao" id="config-versao">Versão 0.1</p>
-        <details class="config-excluir" id="config-excluir">
-          <summary>Excluir progresso</summary>
-          <div id="config-excluir-corpo"></div>
-        </details>
       </div>
     </section>
   </main>
@@ -4328,7 +4348,7 @@ function migrarIndices220(salvo){
 }
 
 // ---------- Estado e progresso ----------
-function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m){return m.conteudos.map(function(){return{feitas:0,acertos:0}})}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:3,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true}}
+function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m){return m.conteudos.map(function(){return{feitas:0,acertos:0}})}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:4,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true}}
 var estado=estadoInicial();
 
 
@@ -5863,16 +5883,19 @@ function estadoLimpoDe(salvo){
       revisaoDia:(rasc.revisaoDia===6||rasc.revisaoDia===0)?rasc.revisaoDia:null
     };
   }
-  // Perguntas de entrada (versao 3, ordem corrigida em
-  // 28/12/2026 a pedido do Joaquim): primeiro so as gerais que
-  // nao tem a ver com plano (concurso e quanto ja estudou),
-  // depois a pergunta que diferencia o caminho (plano de estudo
-  // ou treinar sozinho) e, so no plano, tempo por dia, dias de
-  // estudo, dia de revisao e data da prova. Quem treina sozinho
-  // nao responde pergunta de plano. Registro da versao 2 (tempo
-  // antes da bifurcacao) migra sem perder progresso nem pedir
-  // resposta ja dada de novo: o passo antigo vira o passo novo
-  // equivalente e concluida continua concluida.
+  // Perguntas de entrada (versao 4; ordem corrigida em
+  // 28/12/2026 a pedido do Joaquim, com a pergunta de quantas
+  // materias por dia devolvida na mesma noite): primeiro so as
+  // gerais que nao tem a ver com plano (concurso e quanto ja
+  // estudou), depois a pergunta que diferencia o caminho (plano
+  // de estudo ou treinar sozinho) e, so no plano, tempo por dia,
+  // quantas materias por dia (1 ou 2), dias de estudo, dia de
+  // revisao e data da prova. Quem treina sozinho nao responde
+  // pergunta de plano. Registro das versoes 2 e 3 migra sem
+  // perder progresso nem pedir resposta ja dada de novo: o passo
+  // antigo vira o passo novo equivalente e concluida continua
+  // concluida. Quem ja tinha plano continua com a quantidade de
+  // materias do plano e pode trocar em Ajustar plano.
   if(salvo.entradaApp&&typeof salvo.entradaApp==="object"&&!Array.isArray(salvo.entradaApp)){
     var ent=salvo.entradaApp;
     function entTexto(v,max){return typeof v==="string"&&v.trim()?v.trim().replace(/\s+/g," ").slice(0,max):null}
@@ -5881,21 +5904,28 @@ function estadoLimpoDe(salvo){
       ?ent.nivel:(nivelMapa[ent.nivel]||null);
     var diasEnt=Array.isArray(ent.dias)?ent.dias.filter(function(d,i){return typeof d==="number"&&d>=0&&d<=6&&ent.dias.indexOf(d)===i}):[];
     if(!diasEnt.length&&novo.plano&&Array.isArray(novo.plano.dias))diasEnt=novo.plano.dias.slice();
-    // Passo da versao 2 para a 3: 0 concurso e 1 nivel iguais;
-    // 2 tempo e 3 bifurcacao viram a bifurcacao (2), com o tempo
-    // ja escolhido guardado e pulado depois se a pessoa montar
-    // o plano; quem ja tinha dito sim vai para os dias (4) e
-    // quem disse nao vai para o resumo (7). 4 dias, 5 revisao,
-    // 6 data e 7 resumo iguais.
+    // Passo das versoes 2 e 3 para a 4 (a pergunta de materias
+    // por dia entra no passo 4, depois do tempo): 0 concurso,
+    // 1 nivel, 2 bifurcacao e 3 tempo iguais; dias, revisao,
+    // data e resumo andam um passo (4, 5, 6 e 7 viram 5, 6, 7
+    // e 8). Na versao 2, 2 tempo e 3 bifurcacao viram a
+    // bifurcacao (2), com o tempo ja escolhido guardado e pulado
+    // depois se a pessoa montar o plano; quem ja tinha dito sim
+    // vai para os dias (5) e quem disse nao vai para o resumo
+    // (8). Quem parou nos dias ou depois sem responder materias
+    // responde so essa pergunta quando voltar a montar, sem
+    // perder as outras respostas.
     var passoEnt=0;
-    if((ent.versao===2||ent.versao===3)&&typeof ent.passo==="number"&&
-       ent.passo>=0&&ent.passo<=7){
+    if((ent.versao===2||ent.versao===3||ent.versao===4)&&
+       typeof ent.passo==="number"&&ent.passo>=0&&
+       ent.passo<=(ent.versao===4?8:7)){
       passoEnt=Math.floor(ent.passo);
       if(ent.versao===2&&(passoEnt===2||passoEnt===3))
-        passoEnt=ent.querPlano===true?4:(ent.querPlano===false?7:2);
+        passoEnt=ent.querPlano===true?5:(ent.querPlano===false?8:2);
+      else if(ent.versao!==4&&passoEnt>=4)passoEnt+=1;
     }
     novo.entradaApp={
-      versao:3,
+      versao:4,
       passo:passoEnt,
       aberta:ent.aberta===true,
       concluida:ent.concluida===true,
@@ -5926,14 +5956,24 @@ function estadoLimpoDe(salvo){
     // Concluida so vale com as respostas da versao nova presentes;
     // concluida antiga com plano montado tambem vale, sem refazer.
     var entLimpa=novo.entradaApp;
+    // Concluida antiga com plano e sem a resposta de materias:
+    // vale a quantidade que ja estava no plano (acima); sem
+    // plano, valia uma materia por dia, e e isso que fica
+    // guardado, sem forcar a pessoa a refazer a entrada.
+    if(entLimpa.concluida&&entLimpa.querPlano===true&&
+       entLimpa.materiasPorDia!==1&&entLimpa.materiasPorDia!==2)
+      entLimpa.materiasPorDia=1;
     var completaNova=!!(entLimpa.concurso==="INSS"&&entLimpa.nivel&&
       entLimpa.querPlano!==null&&
-      (entLimpa.querPlano===false||(entLimpa.tempo&&entLimpa.dias.length&&
+      (entLimpa.querPlano===false||(entLimpa.tempo&&
+        (entLimpa.materiasPorDia===1||entLimpa.materiasPorDia===2)&&
+        entLimpa.dias.length&&
         (entLimpa.querRevisao===false||entLimpa.revisaoDia!==null)&&
         (entLimpa.dataProva||entLimpa.dataProvaNaoSei||novo.plano))));
-    if(entLimpa.concluida&&!completaNova&&!novo.plano&&(ent.versao===2||ent.versao===3))
+    if(entLimpa.concluida&&!completaNova&&!novo.plano&&
+       (ent.versao===2||ent.versao===3||ent.versao===4))
       entLimpa.concluida=false;
-    if(entLimpa.concluida&&entLimpa.passo===0)entLimpa.passo=7;
+    if(entLimpa.concluida&&entLimpa.passo===0)entLimpa.passo=8;
   }
   novo.origemSessao=limparOrigem(salvo.origemSessao);
   novo.selecaoAtual=(typeof salvo.selecaoAtual==="number"&&salvo.selecaoAtual>=0&&salvo.selecaoAtual<2)?salvo.selecaoAtual:null;
@@ -6683,6 +6723,7 @@ function ir(tela,semHistorico){
   if(tela==="plano")montarPlano();
   if(tela==="configuracoes"&&typeof montarEntradaConfig==="function")montarEntradaConfig();
   if(tela==="configuracoes"&&typeof montarConta==="function")montarConta();
+  if(tela==="configuracoes"&&typeof montarInstalarApp==="function")montarInstalarApp();
   // Voltar do navegador ou do Android volta para a tela anterior
   // dentro do aplicativo: cada troca de tela entra no historico.
   var mudouTela=tela!==telaAtual;
@@ -13511,27 +13552,62 @@ function resetarProgresso(){
   }
   var geracaoAnterior=estado.geracao;
   if(guardado)geracaoAnterior=Math.max(geracaoAnterior,geracaoAnteriorDe(guardado.geracao));
-  estado=estadoInicial();
-  estado.geracao=novaGeracao(geracaoAnterior);
-  try{
-    var texto=JSON.stringify(estado);
-    localStorage.setItem(CHAVE,texto);
-    ultimaTextoSalvo=texto;
-    esconderAvisoSalvar();
-  }catch(e){
-    // Sem gravar, a proxima salvada tenta de novo: o registro
-    // velho tem geracao menor e nao mescla de volta.
-    ultimaTextoSalvo=null;
-    mostrarAvisoSalvar();
+  // Registro limpo de pessoa nova, mantendo nome e e-mail da
+  // conta: apagar progresso e plano nao apaga a conta nem o
+  // login. Nome e e-mail vem da conta aberta ou, sem conta, do
+  // que ja estava guardado neste aparelho.
+  var limpoNovo=estadoInicial();
+  limpoNovo.geracao=novaGeracao(geracaoAnterior);
+  var nomeGuardado=(typeof contaUsuario!=="undefined"&&contaUsuario&&
+      contaUsuario.displayName)||
+    (estado.entradaApp&&estado.entradaApp.nome)||"";
+  var emailGuardado=(typeof contaUsuario!=="undefined"&&contaUsuario&&
+      contaUsuario.email)||
+    (estado.entradaApp&&estado.entradaApp.email)||"";
+  if(limpoNovo.entradaApp){
+    limpoNovo.entradaApp.nome=nomeGuardado;
+    limpoNovo.entradaApp.email=emailGuardado;
   }
-  registroConhecidoAoPedirReset=ultimaTextoSalvo;
-  assinaturaAoPedirReset=assinaturaProgresso(estado);
-  geracaoAoPedirReset=estado.geracao;
-  voltarAoInicioLimpo();
-  mostrarToast("Progresso excluído","info");
-  // Exclusao com conta aberta vale tambem para a nuvem: o registro
-  // limpo de geracao maior sobe na hora (ver conta/nuvem no fim).
-  if(typeof enviarNuvemAgora==="function")enviarNuvemAgora();
+  var textoLimpo=JSON.stringify(limpoNovo);
+  function aplicarLimpoNesteAparelho(){
+    estado=limpoNovo;
+    try{
+      localStorage.setItem(CHAVE,textoLimpo);
+      ultimaTextoSalvo=textoLimpo;
+      esconderAvisoSalvar();
+    }catch(e){
+      // Sem gravar, a proxima salvada tenta de novo: o registro
+      // velho tem geracao menor e nao mescla de volta.
+      ultimaTextoSalvo=null;
+      mostrarAvisoSalvar();
+    }
+    registroConhecidoAoPedirReset=ultimaTextoSalvo;
+    assinaturaAoPedirReset=assinaturaProgresso(estado);
+    geracaoAoPedirReset=estado.geracao;
+    if(typeof montarEntradaConfig==="function")montarEntradaConfig();
+    if(typeof montarConta==="function")montarConta();
+    voltarAoInicioLimpo();
+    mostrarToast("Progresso e plano apagados. Sua conta continua.","info");
+  }
+  var comConta=typeof contaUsuario!=="undefined"&&!!contaUsuario&&
+    typeof contaDb!=="undefined"&&!!contaDb&&
+    typeof enviarNuvemAgora==="function";
+  if(!comConta){aplicarLimpoNesteAparelho();return}
+  // Com conta aberta, apaga do aparelho e da nuvem, nessa ordem
+  // de confirmacao: o registro limpo sobe primeiro e so com a
+  // nuvem confirmando o aparelho limpa. Se a nuvem nao
+  // confirmar, nada e apagado e a pessoa pode tentar de novo,
+  // sem fingir que apagou.
+  if(typeof contaTimerEnvio!=="undefined"&&contaTimerEnvio){
+    clearTimeout(contaTimerEnvio);contaTimerEnvio=null;
+  }
+  mostrarToast("Apagando da nuvem…","info");
+  enviarNuvemAgora(textoLimpo).then(function(confirmou){
+    if(confirmou){aplicarLimpoNesteAparelho();return}
+    abrirConfirmar("Não apaguei nada",
+      "A nuvem não confirmou a exclusão, então seu progresso e seu plano continuam como estavam, neste aparelho e na nuvem. Confira a internet e tente de novo em Configurações, em Apagar progresso e plano.",
+      "Entendi",null,false,{ocultarCancelar:true});
+  });
 }
 function pedirReset(deNovo){
   // Na primeira abertura, o registro conhecido e o ultimo que esta
@@ -13546,26 +13622,24 @@ function pedirReset(deNovo){
   }else registroConhecidoAoPedirReset=ultimaTextoSalvo;
   assinaturaAoPedirReset=assinaturaProgresso(estado);
   geracaoAoPedirReset=estado.geracao;
-  abrirConfirmar("Excluir progresso",
-    (deNovo===true?"O registro de progresso foi atualizado fora desta tela e contém progresso que não estava exibido quando a exclusão foi solicitada. Confirmar novamente exclui também esse progresso. ":"")+
-    "Serão excluídos, sem possibilidade de recuperação: o plano de estudos e as atividades, os blocos, o Caderno de erros, o desempenho, as questões respondidas, os filtros salvos, as anotações, as notificações de erro registradas neste aparelho, o simulado em andamento, o histórico e os resultados de simulados, e as seleções e respostas guardadas da elaboração do plano. O modo claro ou escuro escolhido permanece."+(typeof contaUsuario!=="undefined"&&contaUsuario?" Como você está na conta, a exclusão também vale para o progresso guardado na nuvem.":""),
-    "Excluir",resetarProgresso,true);
+  var comConta=typeof contaUsuario!=="undefined"&&!!contaUsuario;
+  abrirConfirmar("Apagar progresso e plano?",
+    (deNovo===true?"O registro de progresso foi atualizado fora desta tela e contém progresso que não estava exibido quando a exclusão foi solicitada. Confirmar novamente apaga também esse progresso. ":"")+
+    "Você começa do zero. Serão apagados, sem possibilidade de recuperação: suas respostas, acertos e erros, o Caderno de erros, o plano de estudos e as atividades, a sequência de dias estudados, os simulados (o em andamento, o histórico e os resultados), o desempenho, os filtros salvos e as anotações. "+
+    (comConta
+      ?"Apaga deste aparelho e da nuvem da sua conta. Se a nuvem não confirmar, nada é apagado e você pode tentar de novo. "
+      :"Apaga deste aparelho. ")+
+    "Sua conta não é apagada: login, nome e e-mail continuam, e o modo claro ou escuro escolhido permanece. Depois, você volta para as perguntas de entrada, como pessoa nova.",
+    "Apagar tudo",resetarProgresso,true,
+    {cancelarTexto:"Não apagar"});
 }
 function atualizarExcluirConfig(){
   var caixa=$("config-excluir");
   if(caixa)caixa.hidden=demonstracaoAtiva;
 }
-function botaoResetar(){
-  var b=document.createElement("button");
-  b.type="button";b.className="resetar-progresso";
-  b.innerHTML=svgIcone('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>');
-  b.appendChild(document.createTextNode("Excluir progresso"));
-  b.addEventListener("click",function(){pedirReset()});
-  return b;
-}
 (function(){
-  var corpo=$("config-excluir-corpo");
-  if(corpo)corpo.appendChild(botaoResetar());
+  var btn=$("config-excluir");
+  if(btn)btn.addEventListener("click",function(){pedirReset()});
   atualizarExcluirConfig();
 })();
 function contagemSimulado(r){
@@ -18334,8 +18408,9 @@ function salvarEntrada(){
 // Joaquim: primeiro so as perguntas gerais que nao tem a ver
 // com plano (concurso e quanto ja estudou), depois a pergunta
 // que diferencia o caminho (plano de estudo ou treinar
-// sozinho) e, so no plano, tempo por dia, dias de estudo, dia
-// de revisao e data da prova. Quem treina sozinho nao responde
+// sozinho) e, so no plano, tempo por dia, quantas materias por
+// dia (1 ou 2), dias de estudo, dia de revisao e data da
+// prova. Quem treina sozinho nao responde
 // horas, dias nem revisao e segue para o tutorial e o sistema.
 // Cada alternativa escolhida mostra a mensagem propria do
 // Kitsu daquela alternativa, com voltar para trocar e
@@ -18400,6 +18475,14 @@ var DATA_PROVA_ENTRADA=[
    icone:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/>',
    kitsu:"Você poderá informar a data quando souber."}
 ];
+var MATERIAS_ENTRADA=[
+  {valor:1,nome:"1 matéria por dia",detalhe:"Uma matéria e um conteúdo por dia",cor:"var(--azul)",
+   icone:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+   kitsu:"Um conteúdo por dia, com foco em uma matéria."},
+  {valor:2,nome:"2 matérias por dia",detalhe:"Duas matérias, um conteúdo de cada",cor:"var(--verde-texto)",
+   icone:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+   kitsu:"Um conteúdo de cada matéria, um depois do outro."}
+];
 var KITSU_DIAS_ENTRADA="As missões serão criadas apenas para os dias escolhidos.";
 var KITSU_REVISAO_ENTRADA="As revisões serão organizadas para esse dia.";
 function rotuloEntrada(lista,valor){
@@ -18408,7 +18491,7 @@ function rotuloEntrada(lista,valor){
 }
 function garantirEntradaApp(){
   if(!estado.entradaApp||typeof estado.entradaApp!=="object"){
-    estado.entradaApp={versao:3,passo:0,aberta:false,concluida:false,
+    estado.entradaApp={versao:4,passo:0,aberta:false,concluida:false,
       retomar:false,tutorialPendente:false,nome:"",email:"",
       concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",
       nivel:null,dias:estado.plano?estado.plano.dias.slice():[],
@@ -18431,10 +18514,11 @@ function passoEntradaRespondido(ent,passo){
   if(passo===1)return !!ent.nivel;
   if(passo===2)return ent.querPlano!==null&&ent.querPlano!==undefined;
   if(passo===3)return !!ent.tempo;
-  if(passo===4)return !!(ent.dias&&ent.dias.length);
-  if(passo===5)return ent.querRevisao===false||
+  if(passo===4)return ent.materiasPorDia===1||ent.materiasPorDia===2;
+  if(passo===5)return !!(ent.dias&&ent.dias.length);
+  if(passo===6)return ent.querRevisao===false||
     (ent.revisaoDia!==null&&ent.revisaoDia!==undefined);
-  if(passo===6)return !!(ent.dataProva||ent.dataProvaNaoSei||estado.plano);
+  if(passo===7)return !!(ent.dataProva||ent.dataProvaNaoSei||estado.plano);
   return true;
 }
 function entradaAppCompleta(ent){
@@ -18442,17 +18526,18 @@ function entradaAppCompleta(ent){
      !passoEntradaRespondido(ent,2))return false;
   if(ent.querPlano===false)return true;
   return passoEntradaRespondido(ent,3)&&passoEntradaRespondido(ent,4)&&
-    passoEntradaRespondido(ent,5)&&passoEntradaRespondido(ent,6);
+    passoEntradaRespondido(ent,5)&&passoEntradaRespondido(ent,6)&&
+    passoEntradaRespondido(ent,7);
 }
 function primeiroPassoIncompletoEntrada(ent){
-  for(var passo=0;passo<=6;passo++){
-    if(passo>2&&ent.querPlano!==true)return 7;
+  for(var passo=0;passo<=7;passo++){
+    if(passo>2&&ent.querPlano!==true)return 8;
     if(!passoEntradaRespondido(ent,passo))return passo;
   }
-  return 7;
+  return 8;
 }
 function totalPerguntasEntrada(ent){
-  return ent.querPlano===true?7:3;
+  return ent.querPlano===true?8:3;
 }
 function montarEntradaConfig(){
   var sub=$("entrada-config-sub");
@@ -18460,6 +18545,8 @@ function montarEntradaConfig(){
   if(sub)sub.textContent=ent&&ent.concluida
     ?(ent.concurso||"INSS")+" · "+(rotuloEntrada(NIVEIS_ENTRADA,ent.nivel)||"")+
       (ent.querPlano&&ent.tempo?" · "+rotuloTempoPlano(ent.tempo)+" por dia":"")+
+      (ent.querPlano&&(ent.materiasPorDia===1||ent.materiasPorDia===2)
+        ?" · "+ent.materiasPorDia+(ent.materiasPorDia===2?" matérias":" matéria")+" por dia":"")+
       " · "+(ent.querPlano?"com plano de estudos":"por conta própria")
     :"Concurso, estudo e plano.";
   var subPlano=$("plano-config-sub");
@@ -18494,15 +18581,17 @@ function aplicarEntradaAppNoPlano(){
   sincronizarRodizio();
 }
 // Plano sim: monta o plano de verdade com as respostas, pelo
-// mesmo salvarEntrada() da pesquisa do Plano (tempo, dias e
-// revisao; uma disciplina por dia, ajustavel depois). Plano ja
-// montado so se ajusta, sem apagar progresso.
+// mesmo salvarEntrada() da pesquisa do Plano (tempo, quantas
+// materias por dia, dias e revisao). Plano ja montado so se
+// ajusta, sem apagar progresso: trocar de 1 para 2 materias, ou
+// de 2 para 1, vale do dia de hoje em diante pelo salvarEntrada.
 function montarPlanoDaEntrada(){
   var ent=garantirEntradaApp();
   entradaTemp={editando:!!estado.plano,passo:4,progresso:4,aberta:false,
     tempo:ent.tempo,dias:ent.dias.slice(),
-    materiasPorDia:estado.plano?estado.plano.materiasPorDia:
-      (ent.materiasPorDia===2?2:1),
+    materiasPorDia:(ent.materiasPorDia===1||ent.materiasPorDia===2)
+      ?ent.materiasPorDia
+      :(estado.plano?estado.plano.materiasPorDia:1),
     querRevisao:ent.querRevisao!==false,revisaoDia:ent.revisaoDia};
   salvarEntrada();
   entradaTemp=null;
@@ -18519,9 +18608,9 @@ function abrirEntradaApp(passo,origem,semHistorico){
   }
   entradaEditandoResumo=false;
   if(typeof passo==="number")ent.passo=passo;
-  else if(ent.concluida&&origem==="configuracoes")ent.passo=7;
-  else if(typeof ent.passo!=="number"||ent.passo<0||ent.passo>7)ent.passo=0;
-  if(ent.passo===7&&!entradaAppCompleta(ent))
+  else if(ent.concluida&&origem==="configuracoes")ent.passo=8;
+  else if(typeof ent.passo!=="number"||ent.passo<0||ent.passo>8)ent.passo=0;
+  if(ent.passo===8&&!entradaAppCompleta(ent))
     ent.passo=primeiroPassoIncompletoEntrada(ent);
   ent.aberta=true;
   if(origem==="login")ent.retomar=true;
@@ -18537,7 +18626,7 @@ function sairEntradaApp(){
   // e as respostas ja dadas ficam guardadas para a proxima vez.
   if(origem==="plano"&&!estado.plano){
     ent.querPlano=querPlanoAntesMontar;
-    ent.passo=ent.concluida?7:primeiroPassoIncompletoEntrada(ent);
+    ent.passo=ent.concluida?8:primeiroPassoIncompletoEntrada(ent);
   }
   ent.aberta=false;ent.retomar=false;
   salvar();
@@ -18681,13 +18770,14 @@ function comecarMontagemPlano(){
   querPlanoAntesMontar=ent.querPlano;
   ent.querPlano=true;
   // Fila so com o que ainda falta responder: gerais se faltarem
-  // e as perguntas do plano (tempo, dias, revisao e data).
-  filaPassosMontarPlano=[0,1,3,4,5,6].filter(function(passo){
+  // e as perguntas do plano (tempo, materias por dia, dias,
+  // revisao e data).
+  filaPassosMontarPlano=[0,1,3,4,5,6,7].filter(function(passo){
     return !passoEntradaRespondido(ent,passo);
   });
   origemEntradaApp="plano";
   entradaEditandoResumo=false;
-  ent.passo=filaPassosMontarPlano.length?filaPassosMontarPlano[0]:7;
+  ent.passo=filaPassosMontarPlano.length?filaPassosMontarPlano[0]:8;
   ent.aberta=true;
   salvar();
   renderEntradaApp();
@@ -18708,18 +18798,18 @@ function renderEntradaApp(){
   voltar.setAttribute("aria-label","Voltar");
   voltar.innerHTML=svgIcone('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>');
   voltar.addEventListener("click",function(){
-    if(entradaEditandoResumo&&ent.passo!==7){
-      entradaEditandoResumo=false;ent.passo=7;renderEntradaApp();
+    if(entradaEditandoResumo&&ent.passo!==8){
+      entradaEditandoResumo=false;ent.passo=8;renderEntradaApp();
     }else if(origemEntradaApp==="plano"&&filaPassosMontarPlano){
       var posFila=filaPassosMontarPlano.indexOf(ent.passo);
-      if(ent.passo===7&&filaPassosMontarPlano.length){
+      if(ent.passo===8&&filaPassosMontarPlano.length){
         ent.passo=filaPassosMontarPlano[filaPassosMontarPlano.length-1];
         renderEntradaApp();
       }else if(posFila>0){
         ent.passo=filaPassosMontarPlano[posFila-1];renderEntradaApp();
       }else sairEntradaApp();
     }else if(ent.passo===0)sairEntradaApp();
-    else if(ent.passo===7){ent.passo=ent.querPlano===true?6:2;renderEntradaApp()}
+    else if(ent.passo===8){ent.passo=ent.querPlano===true?7:2;renderEntradaApp()}
     else{ent.passo--;renderEntradaApp()}
   });
   topo.appendChild(voltar);
@@ -18738,13 +18828,13 @@ function renderEntradaApp(){
   raiz.appendChild(topo);
   function atualizarProgresso(){
     var total=totalPerguntasEntrada(ent);
-    var atual=ent.passo>=7?total:Math.min(ent.passo+1,total);
+    var atual=ent.passo>=8?total:Math.min(ent.passo+1,total);
     if(origemEntradaApp==="plano"&&filaPassosMontarPlano&&filaPassosMontarPlano.length){
       total=filaPassosMontarPlano.length;
       var posFila=filaPassosMontarPlano.indexOf(ent.passo);
-      atual=ent.passo>=7?total:(posFila===-1?total:posFila+1);
+      atual=ent.passo>=8?total:(posFila===-1?total:posFila+1);
     }
-    textoProgresso.textContent=ent.passo>=7?"Respostas":
+    textoProgresso.textContent=ent.passo>=8?"Respostas":
       "Pergunta "+atual+" de "+total;
     barra.setAttribute("aria-valuemax",String(total));
     barra.setAttribute("aria-valuenow",String(atual));
@@ -18860,23 +18950,23 @@ function renderEntradaApp(){
   }
   function avancar(){
     if(entradaEditandoResumo&&entradaAppCompleta(ent)){
-      entradaEditandoResumo=false;ent.passo=7;
+      entradaEditandoResumo=false;ent.passo=8;
     }else if(origemEntradaApp==="plano"&&filaPassosMontarPlano&&
              !entradaEditandoResumo){
       var posFila=filaPassosMontarPlano.indexOf(ent.passo);
       ent.passo=posFila!==-1&&posFila+1<filaPassosMontarPlano.length
-        ?filaPassosMontarPlano[posFila+1]:7;
+        ?filaPassosMontarPlano[posFila+1]:8;
     }else{
       // Proxima pergunta ainda sem resposta no caminho escolhido:
       // sozinho para na bifurcacao e resposta ja dada (ex.: tempo
       // da versao antiga) nao e pedida de novo.
-      var proximo=7;
-      for(var passo=ent.passo+1;passo<=6;passo++){
+      var proximo=8;
+      for(var passo=ent.passo+1;passo<=7;passo++){
         if(passo>2&&ent.querPlano!==true)break;
         if(!passoEntradaRespondido(ent,passo)){proximo=passo;break}
       }
       ent.passo=proximo;
-      if(ent.passo===7)entradaEditandoResumo=false;
+      if(ent.passo===8)entradaEditandoResumo=false;
     }
     renderEntradaApp();
   }
@@ -18936,6 +19026,25 @@ function renderEntradaApp(){
     prepararContinuar("Continuar",!!ent.tempo,
       "Escolha o tempo por dia para continuar.",avancar);
   }else if(ent.passo===4){
+    fala("assets/kitsu-reacao-estudando-v3.webp","Kitsu estudando com um livro",
+      "Quantas matérias você quer estudar por dia?",
+      "Com duas matérias, um conteúdo de cada, um depois do outro. Você pode mudar depois, em Ajustar plano, sem perder progresso.");
+    var atualMaterias=MATERIAS_ENTRADA.filter(function(o){return o.valor===ent.materiasPorDia})[0];
+    function msgMaterias(op){
+      // 30 minutos com 2 materias fica apertado: aviso claro,
+      // sem bloquear a escolha, igual na pesquisa do Plano.
+      return op.kitsu+(ent.tempo==="30"&&op.valor===2
+        ?" Com 30 minutos por dia fica apertado, mas a escolha continua disponível.":"");
+    }
+    perguntaOpcoes(MATERIAS_ENTRADA,ent.materiasPorDia,function(op){
+      ent.materiasPorDia=op.valor;
+      mostrarMsgKitsu(msgMaterias(op),true);
+      liberarContinuar(true,"");
+    },atualMaterias?msgMaterias(atualMaterias):"");
+    prepararContinuar("Continuar",
+      ent.materiasPorDia===1||ent.materiasPorDia===2,
+      "Escolha 1 ou 2 matérias por dia para continuar.",avancar);
+  }else if(ent.passo===5){
     fala("assets/kitsu-reacao-pensando-v3.webp","Kitsu pensando, com a mão no queixo",
       "Em quais dias você pretende estudar?",
       "Escolha apenas os dias em que realmente pretende estudar.");
@@ -18970,7 +19079,7 @@ function renderEntradaApp(){
     if(ent.dias.length)mostrarMsgKitsu(KITSU_DIAS_ENTRADA,false);
     prepararContinuar("Continuar",ent.dias.length>0,
       "Escolha pelo menos um dia para continuar.",avancar);
-  }else if(ent.passo===5){
+  }else if(ent.passo===6){
     fala("assets/kitsu-reacao-ideia-v2.webp","Kitsu com uma ideia, olhando para a lâmpada acesa",
       "Qual dia você prefere reservar para revisão?",
       "Escolha um dia para reforçar o que foi estudado.");
@@ -18992,7 +19101,7 @@ function renderEntradaApp(){
     prepararContinuar("Continuar",
       ent.revisaoDia!==null&&ent.revisaoDia!==undefined,
       "Escolha o dia de revisão para continuar.",avancar);
-  }else if(ent.passo===6){
+  }else if(ent.passo===7){
     fala("assets/kitsu-reacao-determinado-v3.webp","Kitsu determinado",
       "Você já sabe a data da prova?","");
     var valorData=ent.dataProva?"informar":(ent.dataProvaNaoSei?"nao-sei":null);
@@ -19064,14 +19173,18 @@ function renderEntradaApp(){
         {passo:3,rotulo:"Tempo por dia",
          valor:ent.tempo?rotuloTempoPlano(ent.tempo):"Não informado",
          cor:"var(--laranja)",icone:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'},
-        {passo:4,rotulo:diasOrdenados.length===1?"Dia de estudo":"Dias de estudo",
+        {passo:4,rotulo:"Matérias por dia",
+         valor:ent.materiasPorDia===2?"2 matérias por dia"
+           :(ent.materiasPorDia===1?"1 matéria por dia":"Não informado"),
+         cor:"var(--azul)",icone:MATERIAS_ENTRADA[1].icone},
+        {passo:5,rotulo:diasOrdenados.length===1?"Dia de estudo":"Dias de estudo",
          valor:diasOrdenados.length?diasOrdenados.map(function(d){return DIAS_CURTOS[d]}).join(", "):"Não informado",
          cor:"var(--verde-texto)",icone:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10.5h18"/>'},
-        {passo:5,rotulo:"Dia de revisão",
+        {passo:6,rotulo:"Dia de revisão",
          valor:ent.querRevisao===false?"Sem revisão semanal"
            :(ent.revisaoDia===null||ent.revisaoDia===undefined?"Não informado":nomeDiaLongo(ent.revisaoDia)),
          cor:"var(--verde-texto)",icone:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>'},
-        {passo:6,rotulo:"Data da prova",valor:dataTexto,
+        {passo:7,rotulo:"Data da prova",valor:dataTexto,
          cor:"var(--azul)",icone:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10.5h18"/>'});
     }
     var resumo=el("div","pesquisa-resumo");
@@ -19115,6 +19228,114 @@ $("btn-rever-tutorial").addEventListener("click",function(){
   if(typeof abrirTutorial==="function")abrirTutorial("configuracoes");
 });
 montarEntradaConfig();
+
+// ----- Instalar o aplicativo (Configuracoes) -----
+// Botao claro nas Configuracoes: quando o navegador libera a
+// instalacao (beforeinstallprompt, Chrome no Android e no
+// computador), o toque abre a janela de instalar do proprio
+// navegador. Quando nao libera (iPhone e Safari nao tem esse
+// botao), mostra o caminho simples do aparelho. Ja instalado
+// (aberto pela tela inicial), diz isso em vez de botao morto.
+var conviteInstalar=null,appInstalado=false;
+window.addEventListener("beforeinstallprompt",function(ev){
+  ev.preventDefault();
+  conviteInstalar=ev;
+  montarInstalarApp();
+});
+window.addEventListener("appinstalled",function(){
+  appInstalado=true;
+  conviteInstalar=null;
+  montarInstalarApp();
+});
+function jaInstaladoApp(){
+  if(appInstalado)return true;
+  try{
+    if(window.matchMedia&&
+       window.matchMedia("(display-mode: standalone)").matches)return true;
+  }catch(e){}
+  return window.navigator&&window.navigator.standalone===true;
+}
+function aparelhoInstalar(){
+  var ua=(window.navigator&&window.navigator.userAgent)||"";
+  if(/iphone|ipad|ipod/i.test(ua))return "iphone";
+  if(/android/i.test(ua))return "android";
+  return "computador";
+}
+function passosInstalarApp(){
+  var aparelho=aparelhoInstalar();
+  if(aparelho==="iphone")return{
+    titulo:"No iPhone, pelo Safari:",
+    passos:["Abra este aplicativo no <b>Safari</b>.",
+      "Toque em <b>Compartilhar</b>, o quadrado com a seta para cima.",
+      "Toque em <b>Adicionar à Tela de Início</b> e confirme em <b>Adicionar</b>."]};
+  if(aparelho==="android")return{
+    titulo:"No Android, pelo Chrome:",
+    passos:["Abra este aplicativo no <b>Chrome</b>.",
+      "Toque no menu <b>⋮</b>, no canto de cima.",
+      "Toque em <b>Instalar aplicativo</b> (ou <b>Adicionar à tela inicial</b>) e confirme."]};
+  return{
+    titulo:"No computador, pelo navegador:",
+    passos:["Abra este aplicativo no <b>Chrome</b> ou no <b>Edge</b>.",
+      "Toque no ícone de <b>instalar</b> na barra de endereço, ou abra o menu <b>⋮</b> do navegador.",
+      "Toque em <b>Instalar aplicativo</b> e confirme."]};
+}
+function montarInstalarApp(){
+  var nome=$("instalar-app-nome"),sub=$("instalar-app-sub");
+  if(!nome||!sub)return;
+  if(jaInstaladoApp()){
+    nome.textContent="Aplicativo instalado";
+    sub.textContent="Você já abre este aplicativo pela tela inicial do aparelho.";
+  }else{
+    nome.textContent="Instalar o aplicativo";
+    sub.textContent=conviteInstalar
+      ?"Toque para instalar neste aparelho e abrir pela tela inicial."
+      :"Adicione à tela inicial do aparelho e abra como aplicativo.";
+  }
+}
+function mostrarPassosInstalarApp(){
+  var caixa=$("config-instalar-passos"),btn=$("btn-instalar-app");
+  if(!caixa||!btn)return;
+  var abrir=caixa.hidden;
+  if(abrir){
+    var guia=passosInstalarApp();
+    caixa.innerHTML="";
+    caixa.appendChild(el("p","",jaInstaladoApp()
+      ?"Este aplicativo já está instalado neste aparelho. Para abrir, toque no ícone do Kitsu na tela inicial."
+      :guia.titulo));
+    if(!jaInstaladoApp()){
+      var lista=el("ol");
+      guia.passos.forEach(function(passo){
+        var item=el("li");
+        item.innerHTML=passo;
+        lista.appendChild(item);
+      });
+      caixa.appendChild(lista);
+    }
+  }
+  caixa.hidden=!abrir;
+  btn.setAttribute("aria-expanded",abrir?"true":"false");
+}
+$("btn-instalar-app").addEventListener("click",function(){
+  if(jaInstaladoApp()||!conviteInstalar){mostrarPassosInstalarApp();return}
+  var convite=conviteInstalar;
+  conviteInstalar=null;
+  // Janela de instalar do navegador (BeforeInstallPromptEvent),
+  // nao e dialogo da pagina.
+  convite["prompt"]();
+  if(convite.userChoice)convite.userChoice.then(function(escolha){
+    if(escolha&&escolha.outcome==="accepted"){
+      appInstalado=true;
+      mostrarToast("Aplicativo instalado","info");
+    }else{
+      // Recusou a janela do navegador: o caminho manual fica
+      // logo abaixo, sem insistir.
+      var caixa=$("config-instalar-passos");
+      if(caixa&&caixa.hidden)mostrarPassosInstalarApp();
+    }
+    montarInstalarApp();
+  }).catch(function(){mostrarPassosInstalarApp()});
+});
+montarInstalarApp();
 
 // ----- Diagnóstico, estudo exato e validação -----
 // A atividade começa pelas 10 questões do padrão (QTD_DIAGNOSTICO), sem
@@ -21492,10 +21713,12 @@ function pintarDepoisDaNuvem(resumo){
   else if(telaAtual==="plano"||telaAtual==="configuracoes")
     ir(telaAtual,true);
 }
-function enviarNuvemAgora(){
+function enviarNuvemAgora(textoExplicito){
   if(!contaUsuario||!contaDb)return Promise.resolve(false);
-  if(contaEnviando)return contaEnviando;
-  var texto=textoGuardadoConta();
+  if(contaEnviando)return contaEnviando.then(function(){
+    return enviarNuvemAgora(textoExplicito);
+  });
+  var texto=textoExplicito||textoGuardadoConta();
   if(!texto)return Promise.resolve(false);
   if(texto===contaUltimoEnviado)return Promise.resolve(true);
   if(texto.length>950000){
@@ -21513,7 +21736,8 @@ function enviarNuvemAgora(){
     setContaEstado("Progresso salvo na nuvem às "+horaConta(contaUltimaHora)+".","ok");
     montarConta();
     contaEnviando=null;
-    if(textoGuardadoConta()!==texto)return enviarNuvemAgora();
+    if(!textoExplicito&&textoGuardadoConta()!==texto)
+      return enviarNuvemAgora();
     return true;
   }).catch(function(e){
     contaEnviando=null;
@@ -21919,7 +22143,7 @@ var loginFechandoVoluntario=false,loginInfoOrigem=null;
 var loginVoltarPendente=false,loginAbrirPendente=false;
 var LOGIN_INFO={
   privacidade:{titulo:"Privacidade",
-    texto:"O progresso fica salvo neste aparelho. Ao entrar com Google ou pelo link no e-mail, sem senha, ele também fica guardado na nuvem do Firebase, junto do nome e do e-mail da conta, só para recuperar seu estudo em outro aparelho. Sair da conta limpa nome, e-mail e progresso deste aparelho; o que está na nuvem continua guardado para quando você voltar. O backup é um arquivo seu, baixado e importado por você. Não há cobrança, anúncios nem venda dos seus dados nesta versão. Excluir o progresso nas Configurações apaga deste aparelho e, com a conta aberta, também da nuvem."},
+    texto:"O progresso fica salvo neste aparelho. Ao entrar com Google ou pelo link no e-mail, sem senha, ele também fica guardado na nuvem do Firebase, junto do nome e do e-mail da conta, só para recuperar seu estudo em outro aparelho. Sair da conta limpa nome, e-mail e progresso deste aparelho; o que está na nuvem continua guardado para quando você voltar. O backup é um arquivo seu, baixado e importado por você. Não há cobrança, anúncios nem venda dos seus dados nesta versão. Apagar progresso e plano nas Configurações apaga deste aparelho e, com a conta aberta, também da nuvem, mantendo login, nome e e-mail; se a nuvem não confirmar, nada é apagado."},
   termos:{titulo:"Termos",
     texto:"Versão 0.1, grátis e sem cobrança: 1.029 questões reais de 9 provas do INSS para Técnico do Seguro Social, Cebraspe e Cespe/UnB, Certo ou Errado, incluindo as provas do curso de formação. Ainda não são todas as questões do concurso. Questões anuladas não entram. Prova antiga pode ter lei que mudou: quando isso é conhecido, o aviso aparece junto da resolução, e a prova do curso de formação foi respondida à luz das apostilas do curso. Confira sempre a legislação vigente. Errou, aprende e revisa até acertar."}
 };

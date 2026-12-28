@@ -23,11 +23,12 @@
    Este arquivo e o par do sw.js publicado no trilha-teste; a
    unica diferenca e a lista de guardar, que aqui aponta para
    os icones PNG que ja moram em assets/ no esboco. */
-var VERSAO = "trilha-0.1-v1";
+var VERSAO = "trilha-0.1-v2";
 var COPIA = VERSAO + "-copia";
 var GUARDAR = ["./", "./manifest.webmanifest", "./assets/manifest.webmanifest",
   "./assets/icone-app-192.png", "./assets/icone-app-512.png",
-  "./assets/icone-app-maskable-512.png"];
+  "./assets/icone-app-maskable-512.png", "./assets/apple-touch-icon.png",
+  "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (evento) {
   evento.waitUntil(

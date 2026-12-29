@@ -526,7 +526,6 @@ html:not(.teclado) .login-frente :focus-visible{outline:none}
 .login-email-vista.conteudo-dentro .login-email-corpo>*:nth-child(3){transition-delay:.12s}
 .login-email-vista.conteudo-dentro .login-email-corpo>*:nth-child(4){transition-delay:.18s}
 .login-email-vista.conteudo-dentro .login-email-corpo>*:nth-child(5){transition-delay:.24s}
-.login-email-vista .voltar{align-self:flex-start;font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:16px;color:#c9c0ea;padding-left:0;margin-bottom:6px}
 .login-email-corpo h2{font-family:Figtree,system-ui,sans-serif;font-size:clamp(28px,7.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:normal;margin:12px 0;color:#fff}
 .login-email-corpo h2:focus{outline:none}
 .login-email-texto{color:#ded8f5;font-size:16px;font-weight:500;line-height:1.55;margin:0 0 26px}
@@ -959,7 +958,7 @@ button.linha-treino:disabled{opacity:.45;cursor:default}
 .obrigado img{width:110px;height:110px;object-fit:contain}
 .obrigado .fonte-titulo{font-size:28px;font-weight:800;margin-top:6px}
 /* Fim da rodada e telas vazias */
-.fim{text-align:center;padding-top:16px}
+.fim{text-align:center;padding-top:2px}
 .fim img{width:150px;height:150px;object-fit:contain}
 .fim h2{font-size:30px;margin:8px 0 2px}
 .fim .placar{font-family:var(--fonte-titulo);font-size:20px;color:var(--suave);margin-bottom:24px}
@@ -1066,7 +1065,7 @@ button.linha-treino:disabled{opacity:.45;cursor:default}
 }
 @media (max-width:380px){
  .cad-cabeca{gap:11px}
- .cad-cabeca .voltar{width:44px;height:44px;min-width:44px;min-height:44px}
+ 
  .cad-lote{padding:20px 17px 18px;border-radius:var(--raio-card)}
  .cad-materia-card.principal{padding:17px;min-height:258px}
  .cad-materia-card.lado{padding:14px}
@@ -1686,7 +1685,7 @@ html[data-modo-leve="ligado"] button.btn-roxo.rx-premium-conhecer,html.modo-leve
 }
 @media (max-width:380px){
  .rx-cabeca{gap:11px}
- .rx-cabeca .voltar{width:44px;height:44px;min-width:44px;min-height:44px}
+ 
  .rx-painel{padding:17px;border-radius:var(--raio-card)}
  .rx-bloco.maior{padding:14px;min-height:160px}
  .rx-bloco.quadrado{padding:9px;min-height:134px}
@@ -2478,8 +2477,8 @@ html[data-modo-leve="ligado"] button.btn-roxo.rx-premium-conhecer,html.modo-leve
    entao ela usa a tela inteira da coluna. */
 .pesquisa{position:relative;padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .pesquisa-topo{display:flex;align-items:center;gap:14px;min-height:44px;margin:2px 0 16px}
-.pesquisa-voltar{flex:none;width:48px;height:48px;display:grid;place-items:center;color:var(--suave);border-radius:50%}
-.pesquisa-voltar svg{width:27px;height:27px}
+.pesquisa-voltar{flex:none;width:48px;height:48px;min-width:48px;min-height:48px;display:grid;place-items:center;color:var(--texto);background:var(--cartao2);border:1px solid var(--borda);border-radius:50%;box-shadow:0 3px 0 var(--sombra)}
+.pesquisa-voltar svg{width:26px;height:26px}
 .pesquisa-voltar:active{color:var(--roxo-texto)}
 .pesquisa-voltar:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
 /* Progresso da pesquisa no estilo Steps (8 do video de
@@ -2758,7 +2757,17 @@ body.janela-concluido #concluir-conteudo .saidas button{padding:10px 8px;font-si
 /* Titulo e subtitulo de cada tela */
 h2.tela-titulo{font-size:26px;margin:4px 0 4px}
 .subtitulo{color:var(--suave);margin:0 0 14px;font-size:var(--tam-descricao)}
-.voltar{font-family:var(--fonte-titulo);font-weight:700;font-size:15px;color:var(--suave);padding:10px 8px;margin-bottom:6px;min-height:44px;min-width:44px}
+.voltar{flex:none;width:48px;height:48px;min-width:48px;min-height:48px;margin:2px 0 10px;padding:0;border:1px solid var(--borda);border-radius:50%;background:var(--cartao2);color:var(--texto);display:grid;place-items:center;box-shadow:0 3px 0 var(--sombra)}
+.voltar svg{width:26px;height:26px}
+.voltar:active{background:var(--borda);transform:translateY(2px);box-shadow:0 1px 0 var(--sombra)}
+.voltar:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.cad-cabeca .voltar,.rx-cabeca .voltar{margin:0}
+.fim .voltar{align-self:flex-start}
+#tela-questao>.voltar{margin:2px 0 8px}
+.sim-questao-topo .voltar{margin:0}
+.ed-cabeca .voltar{position:absolute;left:0;top:2px;margin:0}
+/* Voltar sempre no mesmo canto: nenhuma tela empurra o topo */
+#tela-revisao,#tela-revisao-conteudos,#tela-desempenho,#tela-raiox,#tela-raiox-conteudo,#tela-edital,#tela-configuracoes,#tela-prioriza{padding-top:0!important}
 /* Botoes de acao: tamanho de cada um (superficie vem das pecas) */
 .comecar-treino{width:100%;border-radius:var(--raio-botao-grande);padding:17px;font-size:22.5px}
 .comecar-treino:disabled{opacity:1;cursor:default;--aperto-cor:var(--sombra);--aperto-flutua:var(--flutua);--aperto-flutua-hover:var(--flutua-meio)}
@@ -2779,8 +2788,8 @@ h2.tela-titulo{font-size:26px;margin:4px 0 4px}
  /* Sair divide a linha com a barra de progresso, sem tirar
     nenhum dos dois da tela. */
  #tela-questao{position:relative}
- #tela-questao .voltar{position:absolute;top:-4px;left:-8px;min-height:44px;padding:6px 8px;margin-bottom:0}
- #tela-questao .progresso-linha{margin:6px 0 4px 84px}
+ #tela-questao .voltar{position:absolute;top:0;left:0;margin:0}
+ #tela-questao .progresso-linha{margin:12px 0 4px 60px}
  #tela-questao .contador{font-size:12.5px}
  #tela-questao .chips{margin:5px 0;gap:6px}
  #tela-questao .chip{font-size:12px;padding:3px 9px}
@@ -2841,8 +2850,6 @@ h2.tela-titulo{font-size:26px;margin:4px 0 4px}
 .ed-cabeca{position:relative;text-align:center;padding:2px 52px 0}
 .ed-cabeca h2{font-size:29px;line-height:1.12;margin:0;overflow-wrap:break-word}
 .ed-cabeca h2:focus{outline:none}
-.ed-voltar{position:absolute;left:-8px;top:-4px;display:inline-flex;align-items:center;gap:2px;font-family:var(--fonte-titulo);font-weight:800;font-size:15.5px;color:var(--roxo-texto);padding:10px 8px;min-height:48px}
-.ed-voltar svg{width:21px;height:21px}
 .ed-referencia{color:var(--suave);font-size:13px;font-weight:600;margin:4px 0 0}
 .ed-subtitulo{color:var(--suave);font-size:14px;font-weight:600;line-height:1.4;margin:6px auto 0;max-width:430px}
 .ed-teste{margin-top:14px;border:1.5px dashed var(--cinza);border-radius:var(--raio-botao-grande);padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--plano-folha)}
@@ -2857,8 +2864,8 @@ h2.tela-titulo{font-size:26px;margin:4px 0 4px}
 .ed-troca button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--raio-pilula);min-height:48px;padding:10px;font-family:var(--fonte-titulo);font-weight:800;font-size:16.5px;color:var(--suave)}
 .ed-troca button svg{width:21px;height:21px;flex:none}
 .ed-troca button[aria-pressed="true"]{background:var(--roxo);color:#fff;box-shadow:var(--roxo-flutua)}
-.ed-troca button:focus-visible,.ed-voltar:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
-html:not(.teclado) .ed-troca button:focus-visible,html:not(.teclado) .ed-voltar:focus-visible{outline:none}
+.ed-troca button:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+html:not(.teclado) .ed-troca button:focus-visible{outline:none}
 .ed-mapa{position:relative;margin-top:34px}
 .ed-linhas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .ed-linha-base{fill:none;stroke:var(--cinza);stroke-width:5;stroke-linecap:round;opacity:.38}
@@ -3468,6 +3475,22 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 .filtrar-grupo:first-child{margin-top:4px}
 .filtrar-grupo-nome{display:flex;align-items:center;gap:8px;font-family:var(--fonte-titulo);font-size:15px;font-weight:800;line-height:1.25;margin:0 2px 8px}
 .filtrar-grupo-nome i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--roxo)}
+.filtrar-opcao .icone svg{width:26px;height:26px;display:block}
+.filtrar-busca{position:relative;margin-top:12px}
+.filtrar-busca svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:21px;height:21px;color:var(--suave);pointer-events:none}
+.filtrar-busca input{width:100%;box-sizing:border-box;min-height:52px;border:2px solid var(--borda);border-radius:var(--raio-interno);background:var(--cartao);color:var(--texto);font:inherit;font-size:16px;font-weight:600;padding:12px 48px 12px 44px}
+.filtrar-busca input::placeholder{color:var(--suave);font-weight:600}
+.filtrar-busca input::-webkit-search-cancel-button{display:none}
+.filtrar-busca input:focus{outline:2px solid var(--roxo);outline-offset:1px;border-color:var(--roxo)}
+.filtrar-busca-limpar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--suave);font-size:20px;font-weight:800;line-height:1}
+.filtrar-busca-limpar[hidden]{display:none}
+.filtrar-busca-resultado{margin:10px 2px 0;color:var(--suave);font-size:13.5px;font-weight:700}
+.filtrar-opcao.assunto{align-items:flex-start}
+.filtrar-opcao.assunto .marca{margin-top:2px}
+.filtrar-opcao .dentro{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.filtrar-opcao .dentro span{font-size:12.5px;font-weight:650;line-height:1.25;color:var(--suave);background:var(--cartao2);border-radius:var(--raio-pilula);padding:3px 9px}
+.filtrar-opcao.assunto[aria-pressed="true"] .dentro span{background:var(--cartao);color:var(--verde-texto)}
+.filtrar-opcao .materia-de{display:block;margin-top:5px;color:var(--roxo-texto);font-size:12.5px;font-weight:800}
 .filtrar-esperando{border:2px dashed var(--borda);border-radius:var(--raio-interno);padding:16px;margin-top:12px;color:var(--suave);font-size:15px;font-weight:600;line-height:1.5;text-align:center}
 .filtrar-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .filtrar-tags:empty{display:none}
@@ -3717,12 +3740,13 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
     <!-- Tela: Etapas do Plano (render* do Plano) -->
     <section class="tela" id="tela-plano-concluir">
+      <button class="voltar" data-voltar="plano" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div id="concluir-conteudo"></div>
     </section>
 
     <!-- Tela: Filtrar questoes (montarTreino) -->
     <section class="tela" id="tela-montar">
-      <button class="voltar" data-ir="questoes">← Voltar</button>
+      <button class="voltar" data-voltar="estudar" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Filtrar questões</h2>
       <p class="filtrar-sub">Todas as 9 provas juntas, sem escolher prova nem ano.</p>
       <p class="filtrar-escolha" id="filtrar-escolha">INSS · Técnico do Seguro Social · Cebraspe</p>
@@ -3743,9 +3767,15 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
             <div class="filtrar-card-cabeca">
               <div class="textos">
                 <h3>2 · Assuntos</h3>
-                <p class="dica">Só os assuntos das matérias marcadas. Matéria sem assunto marcado entra inteira.</p>
+                <p class="dica">Marque uma matéria ou pesquise o assunto pelo nome que você conhece. Matéria sem assunto marcado entra inteira.</p>
               </div>
             </div>
+            <div class="filtrar-busca">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input id="busca-assuntos-filtro" type="search" autocomplete="off" enterkeyhint="search" placeholder="Pesquisar assunto: ex. administração direta" aria-label="Pesquisar assunto">
+              <button class="filtrar-busca-limpar" id="btn-limpar-busca-assuntos" type="button" aria-label="Limpar pesquisa" hidden>×</button>
+            </div>
+            <p class="filtrar-busca-resultado" id="resultado-busca-assuntos" aria-live="polite" hidden></p>
             <div id="lista-assuntos-filtro"></div>
             <div class="filtrar-tags" id="tags-assuntos" aria-label="Assuntos marcados"></div>
           </div>
@@ -3789,7 +3819,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
     <!-- Tela: Meus filtros (montarFiltros) -->
     <section class="tela" id="tela-filtros">
-      <button class="voltar" id="btn-voltar-filtros">← Voltar</button>
+      <button class="voltar" id="btn-voltar-filtros" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Meus filtros</h2>
       <p class="aviso" id="aviso-filtros" aria-live="polite" hidden></p>
       <div class="lista" id="lista-filtros"></div>
@@ -3797,7 +3827,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
     <!-- Tela: Questao (mostrarQuestao) -->
     <section class="tela" id="tela-questao">
-      <button class="voltar" id="btn-sair">← Sair</button>
+      <button class="voltar" id="btn-sair" aria-label="Voltar e guardar onde parou"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div class="progresso-linha">
         <div class="progresso-barra" id="barra-progresso" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="barra"></i></div>
         <span class="progresso-contagem" id="contagem" aria-hidden="true">0 / 10</span>
@@ -3843,6 +3873,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     <!-- Tela: Fim da sessao de questoes -->
     <section class="tela" id="tela-fim">
       <div class="fim">
+        <button class="voltar" data-voltar="inicio" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
         <img id="fim-kitsu" src="assets/raposa-comemorando.webp" alt="Kitsu comemorando">
         <h2>Sessão de questões concluída</h2>
         <div class="placar">Acertos: <b id="placar">0/0</b></div>
@@ -3861,7 +3892,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     <!-- Tela: Caderno de erros (montarRevisao) -->
     <section class="tela" id="tela-revisao">
       <div class="cad-cabeca">
-        <button class="voltar" id="btn-voltar-caderno" aria-label="Voltar">‹</button>
+        <button class="voltar" id="btn-voltar-caderno" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
         <h2 class="tela-titulo">Caderno de erros</h2>
       </div>
       <p class="subtitulo">O Caderno guarda os erros. A Revisão reúne os mesmos conteúdos em uma única fila, também quando a revisão entra pelo Plano.</p>
@@ -3871,7 +3902,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     <!-- Tela: Caderno por materia (escolherRevisaoMateria) -->
     <section class="tela" id="tela-revisao-conteudos">
       <div class="cad-cabeca">
-        <button class="voltar" data-ir="revisao" aria-label="Voltar">‹</button>
+        <button class="voltar" data-voltar="revisao" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
         <h2 class="tela-titulo" id="revisao-materia">Disciplina</h2>
       </div>
       <div id="lista-revisao-conteudos"></div>
@@ -3879,7 +3910,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
     <!-- Tela: Caderno por conteudo (montarConteudoCaderno) -->
     <section class="tela" id="tela-revisao-conteudo">
-      <button class="voltar" id="btn-voltar-conteudo-caderno">← Voltar</button>
+      <button class="voltar" id="btn-voltar-conteudo-caderno" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo" id="cad-conteudo-titulo">Conteúdo</h2>
       <p class="subtitulo" id="cad-conteudo-sub"></p>
       <div id="cad-conteudo-corpo"></div>
@@ -3887,18 +3918,20 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
     <!-- Tela: Escolher revisao (montarEscolherRevisao) -->
     <section class="tela" id="tela-revisao-escolher">
-      <button class="voltar" data-ir="revisao">← Voltar</button>
+      <button class="voltar" data-voltar="revisao" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Escolher revisão</h2>
       <div id="cad-escolher-corpo"></div>
     </section>
 
     <!-- Tela: Fim da revisao (montarFimRevisao) -->
     <section class="tela" id="tela-revisao-fim">
+      <button class="voltar" data-voltar="revisao" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div id="cad-fim-corpo"></div>
     </section>
 
     <!-- Tela: Simulados (montarSimulado) -->
     <section class="tela" id="tela-simulado">
+      <button class="voltar" data-voltar="inicio" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div class="sim-cabeca">
         <h2 class="sim-titulo">Simulados</h2>
         <p class="sim-explicacao">Se a prova fosse hoje: correção só no fim, cada erro desconta um acerto.</p>
@@ -3908,21 +3941,21 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
     <!-- Tela: Montar simulado (montarMontarSimulado) -->
     <section class="tela" id="tela-simulado-montar">
-      <button class="voltar" data-ir="simulado">← Voltar</button>
+      <button class="voltar" data-voltar="simulado" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Montar simulado</h2>
       <div id="sim-montar-corpo"></div>
     </section>
 
     <!-- Tela: Historico de simulados (montarHistoricoSimulados) -->
     <section class="tela" id="tela-simulado-historico">
-      <button class="voltar" data-ir="simulado">← Voltar</button>
+      <button class="voltar" data-voltar="simulado" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Histórico de simulados</h2>
       <div id="sim-historico-corpo"></div>
     </section>
 
     <!-- Tela: Comparar simulados (montarCompararSimulados) -->
     <section class="tela" id="tela-simulado-comparar">
-      <button class="voltar" data-ir="simulado">← Voltar</button>
+      <button class="voltar" data-voltar="simulado" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Comparar simulados</h2>
       <p class="subtitulo">Escolha dois simulados com a mesma quantidade, as mesmas matérias e o mesmo cronômetro.</p>
       <div id="sim-comparar-corpo"></div>
@@ -3931,7 +3964,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     <!-- Tela: Simulado em andamento (mostrarQuestaoSimulado) -->
     <section class="tela" id="tela-simulado-questao">
       <div class="sim-questao-topo">
-        <button class="voltar" id="btn-sim-pausar">← Pausar</button>
+        <button class="voltar" id="btn-sim-pausar" aria-label="Voltar e pausar o simulado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
         <span class="cronometro" id="sim-cronometro" role="timer" aria-label="Tempo restante"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg><span id="sim-cronometro-texto">0:00</span></span>
       </div>
       <div class="progresso-linha">
@@ -3963,12 +3996,13 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
     <!-- Tela: Resultado do simulado (montarResultadoSimulado) -->
     <section class="tela" id="tela-simulado-resultado">
+      <button class="voltar" data-voltar="simulado" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div id="sim-resultado-corpo"></div>
     </section>
 
     <!-- Tela: Correcao do simulado (montarResolucoesSimulado) -->
     <section class="tela" id="tela-simulado-resolucoes">
-      <button class="voltar" id="btn-sim-voltar-resultado">← Resultado</button>
+      <button class="voltar" id="btn-sim-voltar-resultado" aria-label="Voltar para o resultado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Correção</h2>
       <div id="sim-lista-resolucoes"></div>
     </section>
@@ -3981,7 +4015,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     <!-- Tela: Desempenho (montarDesempenho) -->
     <section class="tela" id="tela-desempenho">
       <div class="rx-cabeca">
-        <button class="voltar" data-ir="inicio" aria-label="Voltar">‹</button>
+        <button class="voltar" data-voltar="inicio" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
         <h2 class="tela-titulo">Desempenho</h2>
       </div>
       <p class="subtitulo">Como os resultados evoluíram ao longo do tempo.</p>
@@ -3992,6 +4026,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
          Aparencia em card separado, organizacao pedida pelo
          Joaquim em 28/12/2026; funcoes as mesmas de antes) -->
     <section class="tela aba-simples" id="tela-configuracoes" style="--cor-aba:var(--cinza)">
+      <button class="voltar" data-voltar="inicio" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div class="config-topo-kitsu"><h2>Configurações</h2><img src="assets/kitsu-r-notebook.webp" alt="" aria-hidden="true"></div>
       <div class="config-opcoes">
         <div class="config-lista">
@@ -4155,7 +4190,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
   <section class="login-vista login-email-vista" id="login-email-vista" aria-labelledby="login-email-titulo" hidden>
     <svg class="login-onda a" viewBox="0 0 320 190" aria-hidden="true"><path d="M0 0H250C190 75 105 50 65 115Q40 155 0 185Z" fill="#450d93"/><path d="M0 0H170C135 55 70 85 0 115Z" fill="#6621b0"/></svg><svg class="login-onda b" viewBox="0 0 320 190" aria-hidden="true"><path d="M0 0H250C190 75 105 50 65 115Q40 155 0 185Z" fill="#450d93"/><path d="M0 0H170C135 55 70 85 0 115Z" fill="#6621b0"/></svg>
     <div class="login-email-corpo">
-      <button class="voltar" id="btn-login-voltar" type="button">← Voltar</button>
+      <button class="voltar" id="btn-login-voltar" type="button" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div id="login-email-passo">
       <h2 id="login-email-titulo" tabindex="-1">Continuar com e-mail</h2>
       <p class="login-email-texto">Não tem senha: enviamos um código para o seu e-mail. Digite o código para entrar. O mesmo fluxo cria ou reconhece a conta.</p>
@@ -4196,7 +4231,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
 <div class="fundo-escolha" id="fundo-escolha">
   <div class="folha" role="dialog" aria-modal="true" aria-labelledby="escolha-titulo">
-    <button class="voltar" id="btn-fechar-escolha">← Voltar</button>
+    <button class="voltar" id="btn-fechar-escolha" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
     <h2 class="tela-titulo" id="escolha-titulo">Disciplina</h2>
     <p class="subtitulo" id="escolha-sub">Opções disponíveis.</p>
     <div class="lista" id="lista-escolha"></div>
@@ -4205,7 +4240,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 
 <div class="fundo-escolha" id="fundo-acao">
   <div class="folha" role="dialog" aria-modal="true" aria-labelledby="acao-titulo">
-    <button class="voltar" id="btn-fechar-acao">← Voltar</button>
+    <button class="voltar" id="btn-fechar-acao" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
     <h2 class="tela-titulo" id="acao-titulo">Anotações</h2>
     <p class="subtitulo" id="acao-sub">Anotação sobre esta questão.</p>
     <div id="acao-corpo"></div>
@@ -4412,7 +4447,7 @@ var QUESTOES=BANCO_INDICE.map(function(x){
 // inteira, mesmo se outra materia tiver assunto marcado.
 var FILTRO_MATERIAS=[
  {nome:"Língua Portuguesa",cor:MATERIAS[0].cor,icone:MATERIAS[0].icone},
- {nome:"Ética no Serviço Público",cor:"#7c3aed",icone:svgIcone('<path d="m8.2 12.6-2.4-2.4a2.15 2.15 0 0 1 3-3l3.2 3.2 3.2-3.2a2.15 2.15 0 0 1 3 3l-2.4 2.4"/><path d="m8.2 12.6 4.1 4.1a2.05 2.05 0 0 0 2.9 0l.6-.6"/><path d="m3.5 13.5 3 3M20.5 13.5l-3 3"/>')},
+ {nome:"Ética no Serviço Público",cor:"#7c3aed",icone:svgIcone('<path d="m8.2 11.1-2.9-2.9a2.6 2.6 0 0 1 3.7-3.7l3 3 3-3a2.6 2.6 0 0 1 3.7 3.7l-2.9 2.9"/><path d="m8.2 11.1 4.6 4.6a2.5 2.5 0 0 0 3.5 0l.7-.7"/><path d="m3 12.5 3.6 3.6M21 12.5l-3.6 3.6"/>')},
  {nome:"Noções de Direito Constitucional",cor:MATERIAS[4].cor,icone:MATERIAS[4].icone},
  {nome:"Noções de Direito Administrativo",cor:MATERIAS[5].cor,icone:MATERIAS[5].icone},
  {nome:"Noções de Informática",cor:MATERIAS[2].cor,icone:MATERIAS[2].icone},
@@ -4512,14 +4547,212 @@ function chaveSpecFiltro(f,comNome){
   return "antigo|"+f.m+"|"+f.t+"|"+f.ano+"|"+f.qtd+
     (comNome?"|"+(f.nome||""):"");
 }
-function assuntoCurtoFiltro(conteudo){
-  var texto=String(conteudo||"").replace(/^\d+(?:\.\d+)*\.?\s+/,"");
-  var corte=texto.indexOf(":");
-  if(corte>12)texto=texto.slice(0,corte);
-  texto=texto.replace(/\.$/,"").trim();
-  if(texto.length>64)texto=texto.slice(0,63).trim()+"\u2026";
-  return texto;
+// Titulo facil de cada assunto do filtro (pedido do Joaquim em
+// 29/12/2026): nada de numero do item do edital na frente, nada
+// do texto inteiro com ponto e virgula e dois pontos. O titulo
+// diz o que tem dentro, os subassuntos vao em etiquetinhas
+// embaixo e "busca" guarda as palavras relacionadas, para a
+// pesquisa achar o assunto mesmo com outro nome. O nome guardado
+// no filtro continua sendo o texto completo do edital: so a
+// exibicao muda, nenhum filtro salvo quebra.
+var ASSUNTO_FACIL={
+"1 Compreensão e interpretação de textos.":{titulo:"Interpretação de textos",dentro:["compreensão de textos"],busca:"leitura entendimento texto"},
+"1 Conceitos básicos de raciocínio lógico: proposições; valores lógicos das proposições; sentenças abertas; número de linhas da tabela-verdade; conectivos; proposições simples; proposições compostas.":{titulo:"Raciocínio lógico: proposições",dentro:["valores lógicos", "sentenças abertas", "tabela-verdade", "conectivos", "proposições simples e compostas"],busca:"logica proposicao tabela verdade conectivo negacao"},
+"1 Conceitos de Internet e intranet.":{titulo:"Internet e intranet",dentro:[],busca:"rede internet intranet extranet"},
+"1 Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal: Decreto nº 1.171/1994 e Decreto nº 6.029/2007 e suas alterações.":{titulo:"Código de Ética do Servidor",dentro:["Decreto nº 1.171/1994", "Decreto nº 6.029/2007"],busca:"etica servidor publico deveres proibicoes comissao de etica"},
+"1 Direitos e garantias fundamentais: direitos e deveres individuais e coletivos; direito à vida, à liberdade, à igualdade, à segurança e à propriedade; direitos sociais; nacionalidade; cidadania; garantias constitucionais individuais; garantias dos direitos coletivos, sociais e políticos.":{titulo:"Direitos e garantias fundamentais",dentro:["direitos e deveres individuais e coletivos", "vida, liberdade, igualdade, segurança e propriedade", "direitos sociais", "nacionalidade", "cidadania", "garantias constitucionais"],busca:"constituicao artigo 5 direitos fundamentais"},
+"1 Estado, governo e administração pública: conceitos, elementos, poderes e organização; natureza, fins e princípios.":{titulo:"Estado, governo e administração pública",dentro:["conceitos e elementos", "poderes e organização", "natureza, fins e princípios"],busca:"principios administracao publica limpe"},
+"1.1 Origem e evolução legislativa no Brasil.":{titulo:"Seguridade social: origem e evolução no Brasil",dentro:[],busca:"historia previdencia origem evolucao eloy chaves"},
+"1.2 Conceituação.":{titulo:"O que é seguridade social",dentro:["conceituação"],busca:"seguridade social conceito saude previdencia assistencia"},
+"1.3 Organização e princípios constitucionais.":{titulo:"Seguridade social na Constituição",dentro:["organização e princípios constitucionais"],busca:"seguridade social constituicao principios saude previdencia assistencia"},
+"10 Manutenção, perda e restabelecimento da qualidade de segurado.":{titulo:"Qualidade de segurado",dentro:["manutenção", "perda", "restabelecimento"],busca:"periodo de graca qualidade segurado"},
+"11 Significação das palavras.":{titulo:"Significação das palavras",dentro:[],busca:"sinonimo antonimo sentido vocabulario palavra"},
+"11.1. Serviço social.":{titulo:"Serviço social",dentro:[],busca:"servico social inss atendimento"},
+"11.2 Reabilitação profissional":{titulo:"Reabilitação profissional",dentro:[],busca:"reabilitacao readaptacao retorno trabalho"},
+"12 Redação de correspondências oficiais (conforme Manual de Redação da Presidência da República).":{titulo:"Redação de correspondências oficiais",dentro:["Manual de Redação da Presidência"],busca:"redacao oficial oficio correspondencia"},
+"12.1 Pensão especial – Síndrome de Talidomida - Lei nº 7.070/1982 e suas alterações.":{titulo:"Pensão especial: síndrome de talidomida",dentro:["Lei nº 7.070/1982"],busca:"pensao especial talidomida"},
+"12.2. Pensão especial dos seringueiros - Lei nº 7.986/1989 e suas alterações.":{titulo:"Pensão especial: seringueiros",dentro:["Lei nº 7.986/1989"],busca:"pensao especial seringueiro soldado borracha"},
+"12.3. Pensão especial de ex-combatente – Lei nº 8.059/1990.":{titulo:"Pensão especial: ex-combatente",dentro:["Lei nº 8.059/1990"],busca:"pensao especial ex-combatente"},
+"12.4. Pensão especial às vítimas de hemodiálise de Caruaru - Lei nº 9.422/1996.":{titulo:"Pensão especial: hemodiálise de Caruaru",dentro:["Lei nº 9.422/1996"],busca:"pensao especial hemodialise caruaru"},
+"12.6. Aposentadoria e pensão excepcional ao anistiado político - Lei nº 10.559/2002 e suas alterações.":{titulo:"Anistiado político: aposentadoria e pensão",dentro:["Lei nº 10.559/2002"],busca:"anistia anistiado politico pensao"},
+"12.7 Pensão especial às pessoas atingidas pela hanseníase – Lei nº 11.520/2007.":{titulo:"Pensão especial: hanseníase",dentro:["Lei nº 11.520/2007"],busca:"pensao especial hanseniase"},
+"12.8 Pensão especial destinada a crianças com Síndrome Congênita do Zika Vírus – Lei nº 13.985/2020.":{titulo:"Pensão especial: síndrome congênita do zika vírus",dentro:["Lei nº 13.985/2020"],busca:"pensao especial zika crianca microcefalia"},
+"13 Seguro desemprego pescador artesanal – Seguro defeso – Lei nº 10.779/2003, Decreto nº 8.424/2015 e suas alterações.":{titulo:"Seguro-defeso do pescador artesanal",dentro:["Lei nº 10.779/2003", "Decreto nº 8.424/2015"],busca:"seguro desemprego pescador defeso"},
+"14 Lei Orgânica da Assistência Social – LOAS.":{titulo:"LOAS: Lei Orgânica da Assistência Social",dentro:[],busca:"loas assistencia social bpc suas cras creas"},
+"14.1 Benefício de prestação continuada – BPC/LOAS.":{titulo:"BPC/LOAS: benefício de prestação continuada",dentro:[],busca:"bpc loas beneficio assistencial idoso pessoa com deficiencia assistencia social"},
+"14.2 Auxílio-Inclusão.":{titulo:"Auxílio-inclusão",dentro:[],busca:"auxilio inclusao bpc deficiencia trabalho"},
+"14.3 Lei nº 8.742/1993 e suas alterações.":{titulo:"Lei nº 8.742/1993 (LOAS)",dentro:[],busca:"loas 8742 assistencia social bpc"},
+"15.1 Certidão de Tempo de Contribuição.":{titulo:"Certidão de Tempo de Contribuição (CTC)",dentro:[],busca:"ctc certidao tempo contribuicao averbacao"},
+"15.2 Contagem recíproca.":{titulo:"Contagem recíproca de tempo",dentro:[],busca:"contagem reciproca regimes rpps rgps"},
+"15.3 Compensação previdenciária.":{titulo:"Compensação previdenciária",dentro:[],busca:"compensacao regimes contagem reciproca"},
+"16 Emenda Constitucional nº 103/2019.":{titulo:"Reforma da Previdência",dentro:["Emenda Constitucional nº 103/2019"],busca:"reforma previdencia ec 103 aposentadoria idade minima transicao"},
+"17 Lei Complementar nº 142/2013.":{titulo:"Aposentadoria da pessoa com deficiência",dentro:["Lei Complementar nº 142/2013"],busca:"deficiencia lc 142 aposentadoria especial"},
+"2 Administração pública (artigos de 37 a 41, capítulo VII, Constituição Federal de 1988).":{titulo:"Administração pública na Constituição",dentro:["artigos 37 a 41 da Constituição"],busca:"servidor publico concurso cargo publico principios administracao artigo 37"},
+"2 Direito administrativo: conceito, fontes e princípios.":{titulo:"Direito administrativo",dentro:["conceito", "fontes", "princípios"],busca:"principios administracao publica"},
+"2 Tipologia textual.":{titulo:"Tipologia textual",dentro:[],busca:"tipo de texto genero textual"},
+"2.1 Conteúdo, fontes, autonomia.":{titulo:"Direito previdenciário: conteúdo, fontes e autonomia",dentro:[],busca:"direito previdenciario fontes autonomia"},
+"2.2 Aplicação das normas previdenciárias.":{titulo:"Aplicação das normas previdenciárias",dentro:[],busca:"norma previdenciaria vigencia lei tempo"},
+"21. Instrução Normativa PRES/INSS nº 128/2022 (publicada no Diário Oficial da União de 29/3/2022, Edição: 60, Seção: 1, Página: 132).":{titulo:"Instrução Normativa do INSS nº 128/2022",dentro:[],busca:"in 128 instrucao normativa inss processo administrativo previdenciario"},
+"3 Conceitos e modos de utilização de aplicativos para a edição de textos, planilhas e apresentações com a suíte de escritório Microsoft Office.":{titulo:"Microsoft Office: textos, planilhas e apresentações",dentro:["edição de textos", "planilhas", "apresentações"],busca:"word excel powerpoint office editor de texto planilha"},
+"3 Organização administrativa da União; administração direta e indireta.":{titulo:"Organização administrativa da União",dentro:["administração direta", "administração indireta"],busca:"autarquia fundacao empresa publica sociedade de economia mista descentralizacao desconcentracao orgao entidade"},
+"3 Ortografia oficial.":{titulo:"Ortografia oficial",dentro:[],busca:"grafia acentuacao escrita"},
+"3.1 Segurados obrigatórios":{titulo:"Segurados obrigatórios",dentro:[],busca:"segurado obrigatorio rgps empregado contribuinte"},
+"3.2 Filiação e inscrição.":{titulo:"Filiação e inscrição",dentro:[],busca:"filiacao inscricao segurado cadastro cnis"},
+"3.3 Conceito, características e abrangência: empregado, empregado doméstico, contribuinte individual, trabalhador avulso e segurado especial.":{titulo:"Segurados obrigatórios: quem são",dentro:["empregado", "empregado doméstico", "contribuinte individual", "trabalhador avulso", "segurado especial"],busca:"segurado obrigatorio rgps contribuinte"},
+"3.4 Segurado facultativo: conceito, características, filiação e inscrição.":{titulo:"Segurado facultativo",dentro:["conceito e características", "filiação e inscrição"],busca:"facultativo dona de casa estudante contribuicao"},
+"4 Agentes públicos: espécies e classificação; poderes, deveres e prerrogativas; cargo, emprego e função públicos; Regime Jurídico Único (Lei nº 8.112/1990 e suas alterações): provimento, vacância, remoção, redistribuição e substituição; direitos e vantagens; regime disciplinar; responsabilidade civil, criminal e administrativa.":{titulo:"Agentes públicos",dentro:["espécies e classificação", "cargo, emprego e função públicos", "Lei nº 8.112/1990", "provimento e vacância", "remoção e redistribuição", "regime disciplinar"],busca:"servidor publico estatuto 8112 direitos vantagens responsabilidade"},
+"4 Conceitos e modos de utilização de sistemas operacionais Windows 7 e 10.":{titulo:"Windows 7 e 10",dentro:["sistemas operacionais"],busca:"windows sistema operacional"},
+"4 Cálculos com porcentagens.":{titulo:"Cálculos com porcentagens",dentro:[],busca:"porcentagem percentual juros desconto"},
+"4 Empresa e empregador doméstico: conceito previdenciário.":{titulo:"Empresa e empregador doméstico",dentro:[],busca:"empresa empregador domestico conceito previdenciario"},
+"5 Financiamento da Seguridade Social.":{titulo:"Financiamento da seguridade social",dentro:[],busca:"custeio contribuicao financiamento seguridade fontes"},
+"5 Noções básicas de ferramentas e aplicativos de navegação e correio eletrônico.":{titulo:"Navegação e correio eletrônico",dentro:[],busca:"navegador browser e-mail email correio eletronico"},
+"5 Poderes administrativos: poder hierárquico; poder disciplinar; poder regulamentar; poder de polícia; uso e abuso do poder.":{titulo:"Poderes administrativos",dentro:["poder hierárquico", "poder disciplinar", "poder regulamentar", "poder de polícia", "uso e abuso do poder"],busca:"poder de policia hierarquia disciplina"},
+"5.3.1 Conceito.":{titulo:"Salário de contribuição: conceito",dentro:[],busca:"salario contribuicao base calculo"},
+"5.3.2 Parcelas integrantes e parcelas não integrantes.":{titulo:"Salário de contribuição: parcelas que entram e não entram",dentro:[],busca:"parcelas integrantes nao integrantes salario contribuicao verbas"},
+"5.3.3 Limites mínimo e máximo.":{titulo:"Salário de contribuição: limites mínimo e máximo",dentro:[],busca:"teto salario contribuicao limite minimo maximo"},
+"5.3.4 Contribuições inferiores ao salário mínimo e complementação de contribuições.":{titulo:"Contribuição abaixo do salário mínimo e complementação",dentro:[],busca:"complementacao contribuicao salario minimo agrupamento utilizacao"},
+"5.3.5 Reajustamento.":{titulo:"Reajustamento do salário de contribuição",dentro:[],busca:"reajuste salario contribuicao atualizacao"},
+"5.4.2 Obrigações da empresa e demais contribuintes.":{titulo:"Obrigações da empresa e dos contribuintes",dentro:[],busca:"arrecadacao recolhimento obrigacao acessoria empresa"},
+"5.4.3 Prazo de recolhimento.":{titulo:"Prazo de recolhimento das contribuições",dentro:[],busca:"prazo recolhimento contribuicao vencimento gps"},
+"6 Ato administrativo: validade, eficácia; atributos; extinção, desfazimento e sanatória; classificação, espécies e exteriorização; vinculação e discricionariedade.":{titulo:"Ato administrativo",dentro:["validade e eficácia", "atributos", "extinção e desfazimento", "classificação e espécies", "vinculação e discricionariedade"],busca:"anulacao revogacao convalidacao presuncao legitimidade imperatividade autoexecutoriedade"},
+"6 Decadência e prescrição.":{titulo:"Decadência e prescrição",dentro:[],busca:"prazo decadencia prescricao revisao beneficio"},
+"6 Emprego do sinal indicativo de crase.":{titulo:"Crase",dentro:["sinal indicativo de crase"],busca:"acento grave a com a"},
+"6 Noções básicas de segurança e proteção: vírus, worms e derivados.":{titulo:"Segurança e proteção",dentro:["vírus", "worms"],busca:"malware antivirus seguranca da informacao ameaca"},
+"7 Crimes contra a seguridade social.":{titulo:"Crimes contra a seguridade social",dentro:[],busca:"crime previdenciario apropriacao indebita sonegacao"},
+"7 Serviços Públicos: conceito, classificação, regulamentação e controle; forma, meios e requisitos; delegação: concessão, permissão, autorização.":{titulo:"Serviços públicos",dentro:["conceito e classificação", "regulamentação e controle", "delegação", "concessão, permissão e autorização"],busca:"licitacao contrato administrativo delegacao concessao permissao"},
+"7 Sintaxe da oração e do período.":{titulo:"Sintaxe da oração e do período",dentro:[],busca:"frase sujeito predicado periodo oracao"},
+"8 Controle e responsabilização da administração: controle administrativo; controle judicial; controle legislativo; responsabilidade civil do Estado. Lei nº 8.429/1992 e suas alterações.":{titulo:"Controle e responsabilização da administração",dentro:["controle administrativo", "controle judicial", "controle legislativo", "responsabilidade civil do Estado", "Lei nº 8.429/1992"],busca:"improbidade administrativa licitacao tribunal de contas controle externo"},
+"8 Recurso das decisões administrativas.":{titulo:"Recurso das decisões administrativas",dentro:[],busca:"recurso inss decisao administrativa junta conselho"},
+"9 Concordância nominal e verbal.":{titulo:"Concordância nominal e verbal",dentro:[],busca:"concordancia verbo nome"},
+"9 Lei nº 9.784/1999 (Lei do Processo Administrativo).":{titulo:"Lei do Processo Administrativo",dentro:["Lei nº 9.784/1999"],busca:"processo administrativo 9784 recurso administrativo"},
+"9 Plano de Benefícios da Previdência Social: beneficiários, espécies de prestações, benefícios, disposições gerais e específicas, períodos de carência, salário de benefício, renda mensal do benefício, reajustamento do valor dos benefícios.":{titulo:"Plano de Benefícios da Previdência Social",dentro:["beneficiários", "espécies de prestações e benefícios", "períodos de carência", "salário de benefício", "renda mensal do benefício", "reajustamento dos benefícios"],busca:"beneficio aposentadoria pensao auxilio carencia dependente lei 8213"}
+};
+function assuntoFacilFiltro(conteudo){
+  var pronto=ASSUNTO_FACIL[conteudo];
+  if(pronto)return pronto;
+  // Assunto novo, ainda sem titulo facil: monta um limpo do
+  // proprio texto, sem numero e sem a pontuacao do edital.
+  var texto=String(conteudo||"").replace(/^\d+(?:\.\d+)*\.?\s+/,"")
+    .replace(/\.$/,"").trim();
+  var partes=texto.split(/[:;]\s*/).filter(function(x){return x.trim()});
+  var titulo=(partes[0]||texto).trim();
+  titulo=titulo.charAt(0).toUpperCase()+titulo.slice(1);
+  return{titulo:titulo,dentro:partes.slice(1,7).map(function(x){
+    x=x.trim();return x.charAt(0).toLowerCase()+x.slice(1);
+  }),busca:""};
 }
+function assuntoCurtoFiltro(conteudo){
+  return assuntoFacilFiltro(conteudo).titulo;
+}
+// Pesquisa de assuntos por palavra-chave: sem acento, palavra
+// parcial e sinonimos. Procura no titulo facil, nos subassuntos,
+// no texto completo do edital, na materia e nas palavras
+// relacionadas. Assim "administracao direta e indireta" acha
+// Organizacao administrativa da Uniao mesmo sem esse nome no
+// titulo, e "porcentagem" acha Calculos com porcentagens.
+var BUSCA_SINONIMOS={
+ licitacao:"concessao permissao delegacao responsabilizacao",
+ contrato:"concessao permissao delegacao",
+ pregao:"concessao permissao delegacao",
+ improbidade:"controle responsabilizacao 8429",
+ bpc:"prestacao continuada loas",
+ loas:"assistencia bpc prestacao continuada",
+ aposentadoria:"beneficios reforma",
+ pensao:"beneficios",
+ auxilio:"beneficios inclusao",
+ carencia:"beneficios periodo",
+ dependente:"beneficiario beneficios",
+ teto:"limites maximo",
+ servidor:"agentes etica 8112",
+ concurso:"cargo provimento agentes",
+ "e-mail":"correio eletronico navegacao",
+ email:"correio eletronico navegacao",
+ navegador:"navegacao correio eletronico internet",
+ word:"office",
+ excel:"office planilhas",
+ powerpoint:"office apresentacoes",
+ virus:"seguranca protecao worms malware",
+ crase:"sinal indicativo",
+ porcentagem:"porcentagens",
+ percentual:"porcentagens",
+ autarquia:"indireta",
+ fundacao:"indireta",
+ descentralizacao:"indireta",
+ policia:"poderes",
+ estatuto:"agentes 8112",
+ gps:"recolhimento contribuicao prazo",
+ cnis:"filiacao inscricao cadastro",
+ graca:"qualidade segurado manutencao",
+ defeso:"seguro pescador artesanal",
+ pescador:"seguro defeso artesanal"
+};
+function normalizarBuscaFiltro(texto){
+  return String(texto||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim();
+}
+function palavrasBuscaFiltro(texto){
+  var parar={de:1,da:1,do:1,das:1,dos:1,e:1,a:1,o:1,as:1,os:1,
+    em:1,no:1,na:1,nos:1,nas:1,para:1,com:1,por:1,ao:1,um:1,uma:1};
+  return normalizarBuscaFiltro(texto).split(" ").filter(function(w){
+    return w.length>=2&&!parar[w];
+  });
+}
+function palavraCasaFiltro(token,palavra){
+  if(palavra===token)return 3;
+  if(palavra.indexOf(token)===0)return 2;
+  if(palavra.length>=5&&token.indexOf(palavra)===0)return 2;
+  // Singular/plural e variacao de fim: porcentagem/porcentagens,
+  // beneficio/beneficios casam pelo comeco igual bem longo.
+  var comum=0;
+  while(comum<token.length&&comum<palavra.length&&
+        token[comum]===palavra[comum])comum++;
+  if(comum>=6&&comum>=Math.min(token.length,palavra.length)-2)return 1;
+  return 0;
+}
+// Nota do assunto para a pesquisa; -1 quando nao casa. Cada
+// palavra procurada precisa casar em algum lugar do assunto
+// (titulo vale mais, palavra relacionada vale menos), e a frase
+// inteira junta ganha bonus.
+function notaBuscaAssuntoFiltro(materia,conteudo,consulta){
+  var facil=assuntoFacilFiltro(conteudo);
+  var campos=[
+    {peso:6,palavras:palavrasBuscaFiltro(facil.titulo)},
+    {peso:4,palavras:palavrasBuscaFiltro(facil.dentro.join(" "))},
+    {peso:3,palavras:palavrasBuscaFiltro(conteudo)},
+    {peso:2,palavras:palavrasBuscaFiltro(materia)},
+    {peso:2,palavras:palavrasBuscaFiltro(facil.busca)}
+  ];
+  var tokens=palavrasBuscaFiltro(consulta);
+  if(!tokens.length)return 0;
+  var nota=0;
+  for(var i=0;i<tokens.length;i++){
+    var alternativas=[tokens[i]].concat(
+      palavrasBuscaFiltro(BUSCA_SINONIMOS[tokens[i]]||""));
+    var melhor=0;
+    alternativas.forEach(function(alt,indice){
+      campos.forEach(function(campo){
+        campo.palavras.forEach(function(palavra){
+          var casa=palavraCasaFiltro(alt,palavra);
+          if(casa){
+            var valor=campo.peso*casa-(indice?2:0);
+            if(valor>melhor)melhor=valor;
+          }
+        });
+      });
+    });
+    if(!melhor)return -1;
+    nota+=melhor;
+  }
+  var frase=normalizarBuscaFiltro(consulta);
+  if(frase.length>=4){
+    if(normalizarBuscaFiltro(facil.titulo).indexOf(frase)!==-1)nota+=30;
+    else if(normalizarBuscaFiltro(facil.dentro.join(" ")).indexOf(frase)!==-1)nota+=24;
+    else if(normalizarBuscaFiltro(conteudo).indexOf(frase)!==-1)nota+=18;
+  }
+  return nota;
+}
+var buscaAssuntosFiltro="";
 var bancoCarregado={},bancoPromessas={};
 function arquivoBancoPorM(m){
   for(var i=0;i<BANCO_PROVAS.length;i++)
@@ -6833,7 +7066,7 @@ moverNav("inicio",false);
 function definirJanelaConcluido(sim){
   document.body.classList.toggle("janela-concluido",!!sim);
 }
-var telaAtual="inicio",historicoPronto=false;
+var telaAtual="inicio",historicoPronto=false,pilhaVoltar=[];
 /* Teclado: quem abriu uma folha ou card recebe o foco de volta ao
    fechar; com folha aberta, o Tab gira so dentro dela (ver o
    tratador de Tab/Escape mais abaixo); trocar de tela nunca joga o
@@ -7078,6 +7311,11 @@ function ir(tela,semHistorico){
   // Voltar do navegador ou do Android volta para a tela anterior
   // dentro do aplicativo: cada troca de tela entra no historico.
   var mudouTela=tela!==telaAtual;
+  if(mudouTela&&!semHistorico&&telaAtual&&
+     pilhaVoltar[pilhaVoltar.length-1]!==telaAtual){
+    pilhaVoltar.push(telaAtual);
+    if(pilhaVoltar.length>40)pilhaVoltar.shift();
+  }
   telaAtual=tela;
   if(historicoPronto&&mudouTela&&!semHistorico){
     try{history.pushState({tela:tela},"")}catch(e){}
@@ -7154,6 +7392,21 @@ function navegarVoltar(destino){
   }
   try{history.replaceState({tela:telaAtual},"")}catch(e){}
 }
+// Botao voltar padrao: volta para a tela anterior de verdade
+// (pilha das telas visitadas), sem apagar progresso nem escolha:
+// navegarVoltar so troca a tela, com as protecoes de sempre.
+// Sem pilha (abriu direto na tela), usa o destino pai dela.
+function voltarAnterior(fallback){
+  var destino=null;
+  while(pilhaVoltar.length){
+    var d=pilhaVoltar.pop();
+    if(d!==telaAtual){destino=d;break}
+  }
+  if(destino){navegarVoltar(destino);return}
+  if(fallback==="inicio"||!fallback)irInicio();
+  else if(fallback==="estudar")irQuestoes();
+  else ir(fallback);
+}
 window.addEventListener("popstate",function(e){
   // Folha ou card aberto: o voltar fecha so a camada de cima,
   // sem sair da tela de baixo. O proximo voltar fecha a
@@ -7180,6 +7433,9 @@ function irPlano(){
 function irInicio(){
   ir("inicio");atualizarTopo();
 }
+document.querySelectorAll("[data-voltar]").forEach(function(b){
+  b.addEventListener("click",function(){voltarAnterior(b.dataset.voltar)});
+});
 document.querySelectorAll("[data-ir]").forEach(function(b){b.addEventListener("click",function(){
   if(b.dataset.ir==="inicio"){irInicio();return}
   if(b.dataset.ir==="questoes"){irQuestoes();return}
@@ -7380,7 +7636,7 @@ $("btn-alternar-frase").addEventListener("click",function(){
   montarSaudacao();
 });
 $("btn-erros").addEventListener("click",function(){ir("revisao")});
-$("btn-voltar-caderno").addEventListener("click",function(){irInicio()});
+$("btn-voltar-caderno").addEventListener("click",function(){voltarAnterior("inicio")});
 $("btn-voltar-conteudo-caderno").addEventListener("click",function(){
   if(cadConteudoAtual)escolherRevisaoMateria(cadConteudoAtual.m);
   else ir("revisao");
@@ -7575,64 +7831,164 @@ function montarTreino(){
   });
   $("btn-limpar-filtro").hidden=!estado.filtroMateriasSel.length&&
     !estado.filtroAssuntosSel.length;
-  // Passo 2: assuntos so das materias marcadas, agrupados.
+  // Passo 2: assuntos das materias marcadas, agrupados, com
+  // titulo facil e subassuntos em etiquetinhas. Com pesquisa
+  // escrita, procura nas materias marcadas (ou em todas, se
+  // nenhuma marcada) por palavra-chave, mesmo com nome
+  // diferente do titulo, e cada resultado mostra a materia.
   var caixaAssuntos=$("lista-assuntos-filtro");
   caixaAssuntos.innerHTML="";
-  if(!estado.filtroMateriasSel.length){
-    var esperando=document.createElement("p");
-    esperando.className="filtrar-esperando";
-    esperando.textContent="Marque uma matéria primeiro. "+
-      "Os assuntos dela aparecem aqui.";
-    caixaAssuntos.appendChild(esperando);
-  }else{
-    var catalogo=catalogoAssuntosFiltro();
-    estado.filtroMateriasSel.forEach(function(nomeMateria){
-      var grupo=document.createElement("div");
-      grupo.className="filtrar-grupo";
-      var titulo=document.createElement("p");
-      titulo.className="filtrar-grupo-nome";
-      titulo.innerHTML="<i aria-hidden=\"true\"></i>";
-      titulo.appendChild(document.createTextNode(nomeMateria));
-      grupo.appendChild(titulo);
-      var lista=document.createElement("div");
-      lista.className="filtrar-lista";
-      lista.style.marginTop="0";
-      (catalogo[nomeMateria]||[]).forEach(function(assunto){
-        var marcado=estado.filtroAssuntosSel.some(function(a){
-          return a.materia===nomeMateria&&
-            a.conteudo===assunto.nome;
-        });
-        var n=contaAssunto[nomeMateria+"|"+assunto.nome]||0;
-        var b=document.createElement("button");
-        b.className="filtrar-opcao assunto";
-        b.dataset.filtroFoco="assunto:"+nomeMateria+"|"+assunto.nome;
-        b.setAttribute("aria-pressed",marcado?"true":"false");
-        b.title=assunto.nome;
-        b.setAttribute("aria-label",assunto.nome+" "+
-          textoContagem(n)+(marcado?
-            ". Marcado. Toque para desmarcar.":
-            ". Toque para marcar."));
-        b.innerHTML='<span class="textos"><span class="nome"></span>'+
-          '<span class="qtd">'+textoContagem(n)+'</span></span>'+
-          '<span class="marca" aria-hidden="true">\u2713</span>';
-        b.querySelector(".nome").textContent=assunto.nome;
-        b.addEventListener("click",function(){
-          avisoMontar=null;
-          if(marcado){
-            estado.filtroAssuntosSel=
-              estado.filtroAssuntosSel.filter(function(a){
-                return !(a.materia===nomeMateria&&
-                  a.conteudo===assunto.nome);
-              });
-          }else estado.filtroAssuntosSel.push(
-            {materia:nomeMateria,conteudo:assunto.nome});
-          montarTreino();
-        });
-        lista.appendChild(b);
-      });
-      grupo.appendChild(lista);
-      caixaAssuntos.appendChild(grupo);
+  var consultaAssuntos=buscaAssuntosFiltro.trim();
+  var campoBusca=$("busca-assuntos-filtro");
+  if(campoBusca&&campoBusca.value!==buscaAssuntosFiltro)
+    campoBusca.value=buscaAssuntosFiltro;
+  var btnLimparBusca=$("btn-limpar-busca-assuntos");
+  if(btnLimparBusca)btnLimparBusca.hidden=!consultaAssuntos;
+  var rotuloBusca=$("resultado-busca-assuntos");
+  var catalogo=catalogoAssuntosFiltro();
+  function botaoAssuntoFiltro(nomeMateria,assunto,mostrarMateria){
+    var facil=assuntoFacilFiltro(assunto.nome);
+    var marcado=estado.filtroAssuntosSel.some(function(a){
+      return a.materia===nomeMateria&&a.conteudo===assunto.nome;
     });
+    var n=contaAssunto[nomeMateria+"|"+assunto.nome]||0;
+    var b=document.createElement("button");
+    b.className="filtrar-opcao assunto";
+    b.dataset.filtroFoco="assunto:"+nomeMateria+"|"+assunto.nome;
+    b.setAttribute("aria-pressed",marcado?"true":"false");
+    b.title=assunto.nome;
+    b.setAttribute("aria-label",facil.titulo+
+      (facil.dentro.length?". Dentro: "+facil.dentro.join(", "):"")+
+      (mostrarMateria?". Matéria: "+nomeMateria:"")+
+      ". "+textoContagem(n)+(marcado?
+        ". Marcado. Toque para desmarcar.":
+        ". Toque para marcar."));
+    var textos=document.createElement("span");
+    textos.className="textos";
+    var nome=document.createElement("span");
+    nome.className="nome";nome.textContent=facil.titulo;
+    textos.appendChild(nome);
+    if(facil.dentro.length){
+      var dentro=document.createElement("span");
+      dentro.className="dentro";
+      facil.dentro.slice(0,6).forEach(function(sub){
+        var chip=document.createElement("span");
+        chip.textContent=sub;dentro.appendChild(chip);
+      });
+      if(facil.dentro.length>6){
+        var mais=document.createElement("span");
+        mais.textContent="+"+(facil.dentro.length-6);
+        dentro.appendChild(mais);
+      }
+      textos.appendChild(dentro);
+    }
+    if(mostrarMateria){
+      var materiaDe=document.createElement("span");
+      materiaDe.className="materia-de";
+      materiaDe.textContent=nomeMateria;
+      textos.appendChild(materiaDe);
+    }
+    var qtd=document.createElement("span");
+    qtd.className="qtd";qtd.textContent=textoContagem(n);
+    textos.appendChild(qtd);
+    b.appendChild(textos);
+    var marca=document.createElement("span");
+    marca.className="marca";marca.setAttribute("aria-hidden","true");
+    marca.textContent="\u2713";
+    b.appendChild(marca);
+    b.addEventListener("click",function(){
+      avisoMontar=null;
+      if(marcado){
+        estado.filtroAssuntosSel=estado.filtroAssuntosSel.filter(
+          function(a){
+            return !(a.materia===nomeMateria&&
+              a.conteudo===assunto.nome);
+          });
+      }else{
+        // Achou pela pesquisa sem a materia marcada: marcar o
+        // assunto marca a materia junto, senao ele nao entrava.
+        if(estado.filtroMateriasSel.indexOf(nomeMateria)===-1)
+          estado.filtroMateriasSel.push(nomeMateria);
+        estado.filtroAssuntosSel.push(
+          {materia:nomeMateria,conteudo:assunto.nome});
+      }
+      montarTreino();
+    });
+    return b;
+  }
+  if(consultaAssuntos){
+    var materiasBusca=estado.filtroMateriasSel.length?
+      estado.filtroMateriasSel.slice():
+      FILTRO_MATERIAS.map(function(m){return m.nome});
+    var achados=[];
+    materiasBusca.forEach(function(nomeMateria){
+      (catalogo[nomeMateria]||[]).forEach(function(assunto){
+        var nota=notaBuscaAssuntoFiltro(
+          nomeMateria,assunto.nome,consultaAssuntos);
+        if(nota>=0)achados.push({materia:nomeMateria,
+          assunto:assunto,nota:nota});
+      });
+    });
+    achados.sort(function(a,b){
+      return (b.nota-a.nota)||(b.assunto.total-a.assunto.total)||
+        assuntoFacilFiltro(a.assunto.nome).titulo.localeCompare(
+          assuntoFacilFiltro(b.assunto.nome).titulo,"pt-BR");
+    });
+    if(rotuloBusca){
+      rotuloBusca.hidden=false;
+      rotuloBusca.textContent=achados.length?
+        (achados.length===1?"1 assunto encontrado":
+          achados.length+" assuntos encontrados")+
+          (estado.filtroMateriasSel.length?
+            " nas matérias marcadas":" em todas as matérias"):
+        "";
+    }
+    if(!achados.length){
+      var nada=document.createElement("p");
+      nada.className="filtrar-esperando";
+      nada.textContent="Nenhum assunto encontrado para \u201c"+
+        consultaAssuntos+"\u201d. Tente uma palavra mais curta, "+
+        "como \u201cbenefício\u201d, \u201ccrase\u201d ou "+
+        "\u201cadministração\u201d.";
+      caixaAssuntos.appendChild(nada);
+    }else{
+      var listaBusca=document.createElement("div");
+      listaBusca.className="filtrar-lista";
+      achados.forEach(function(item){
+        listaBusca.appendChild(botaoAssuntoFiltro(
+          item.materia,item.assunto,true));
+      });
+      caixaAssuntos.appendChild(listaBusca);
+    }
+  }else{
+    if(rotuloBusca)rotuloBusca.hidden=true;
+    if(!estado.filtroMateriasSel.length){
+      var esperando=document.createElement("p");
+      esperando.className="filtrar-esperando";
+      esperando.textContent="Marque uma matéria primeiro, ou "+
+        "pesquise o assunto aqui em cima. "+
+        "Os assuntos aparecem aqui.";
+      caixaAssuntos.appendChild(esperando);
+    }else{
+      estado.filtroMateriasSel.forEach(function(nomeMateria){
+        var grupo=document.createElement("div");
+        grupo.className="filtrar-grupo";
+        var titulo=document.createElement("p");
+        titulo.className="filtrar-grupo-nome";
+        titulo.innerHTML="<i aria-hidden=\"true\"></i>";
+        titulo.appendChild(document.createTextNode(nomeMateria));
+        grupo.appendChild(titulo);
+        var lista=document.createElement("div");
+        lista.className="filtrar-lista";
+        lista.style.marginTop="0";
+        (catalogo[nomeMateria]||[]).forEach(function(assunto){
+          lista.appendChild(botaoAssuntoFiltro(
+            nomeMateria,assunto,false));
+        });
+        grupo.appendChild(lista);
+        caixaAssuntos.appendChild(grupo);
+      });
+    }
   }
   // Tags verdes dos assuntos marcados, embaixo da lista.
   var tagsAssuntos=$("tags-assuntos");
@@ -7736,7 +8092,17 @@ function montarTreino(){
 $("btn-limpar-filtro").addEventListener("click",function(){
   avisoMontar=null;
   estado.filtroMateriasSel=[];estado.filtroAssuntosSel=[];
+  buscaAssuntosFiltro="";
   montarTreino();
+});
+$("busca-assuntos-filtro").addEventListener("input",function(){
+  buscaAssuntosFiltro=this.value;
+  montarTreino();
+});
+$("btn-limpar-busca-assuntos").addEventListener("click",function(){
+  buscaAssuntosFiltro="";
+  montarTreino();
+  $("busca-assuntos-filtro").focus({preventScroll:true});
 });
 // A folha de escolha antiga (prova, conteudo e ano) saiu do
 // filtro; fechar continua existindo para a trava de fundo e
@@ -7767,20 +8133,24 @@ function voltarComEscape(){
     var voltarPesquisa=document.querySelector(".pesquisa-voltar");
     if(voltarPesquisa)voltarPesquisa.click();
   }
-  else if(t==="montar")irQuestoes();
-  else if(t==="simulado"||t==="fim")irInicio();
+  else if(t==="montar")voltarAnterior("estudar");
+  else if(t==="simulado"||t==="fim")voltarAnterior("inicio");
   else if(t==="simulado-montar"||t==="simulado-historico"||
-          t==="simulado-comparar"||t==="simulado-resultado")ir("simulado");
-  else if(t==="filtros")ir(origemFiltros);
+          t==="simulado-comparar"||t==="simulado-resultado")
+    voltarAnterior("simulado");
+  else if(t==="prioriza")voltarAnterior("plano");
+  else if(t==="filtros")voltarAnterior(origemFiltros);
   else if(t==="questao")$("btn-sair").click();
   else if(t==="revisao")$("btn-voltar-caderno").click();
-  else if(t==="revisao-conteudos"||t==="revisao-escolher"||t==="revisao-fim")ir("revisao");
+  else if(t==="revisao-conteudos"||t==="revisao-escolher"||t==="revisao-fim")
+    voltarAnterior("revisao");
   else if(t==="revisao-conteudo")$("btn-voltar-conteudo-caderno").click();
   else if(t==="simulado-questao")$("btn-sim-pausar").click();
   else if(t==="simulado-resolucoes")$("btn-sim-voltar-resultado").click();
-  else if(t==="edital"){if(editalMateriaAtual)voltarEditalRaiz();else irInicio()}
-  else if(t==="plano-concluir"){if(estado.plano)ir("plano");else irInicio()}
-  else if(t==="ranking"||t==="raiox"||t==="desempenho"||t==="configuracoes")irInicio();
+  else if(t==="edital"){if(editalMateriaAtual)voltarEditalRaiz();else voltarAnterior("inicio")}
+  else if(t==="plano-concluir")voltarAnterior(estado.plano?"plano":"inicio");
+  else if(t==="ranking"||t==="raiox"||t==="desempenho"||t==="configuracoes")
+    voltarAnterior("inicio");
   else if(t==="raiox-conteudo")ir("raiox");
 }
 document.addEventListener("keydown",function(e){
@@ -8098,7 +8468,7 @@ $("campo-nome-filtro").addEventListener("input",function(){$("salvar-dica").hidd
 $("fundo-salvar").addEventListener("click",function(e){if(e.target===this)fecharSalvarFiltro()});
 $("btn-meus-filtros").addEventListener("click",function(){abrirFiltros("montar")});
 $("btn-filtros-home").addEventListener("click",function(){abrirFiltros("estudar")});
-$("btn-voltar-filtros").addEventListener("click",function(){ir(origemFiltros)});
+$("btn-voltar-filtros").addEventListener("click",function(){voltarAnterior(origemFiltros)});
 $("btn-sair").addEventListener("click",function(){
   salvar();
   // Sair de uma fila de versão antiga devolve a sessão guardada: o Continuar
@@ -15809,10 +16179,14 @@ function montarPrioriza(){
   }
   var caixa=$("prioriza-conteudo");
   caixa.innerHTML="";
-  var voltar=el("button","voltar","← Voltar");
+  var voltar=el("button","voltar");
   voltar.type="button";
+  voltar.setAttribute("aria-label","Voltar");
+  voltar.innerHTML=svgIcone('<path d="m14.5 5.5-6 6.5 6 6.5"/>');
   voltar.addEventListener("click",function(){
-    priRascunho=null;priMateriaAberta=null;ir("plano");
+    // Voltar nao descarta o que a pessoa ja escolheu aqui:
+    // o rascunho fica e reabre como estava.
+    voltarAnterior("plano");
   });
   caixa.appendChild(voltar);
   caixa.appendChild(el("h2","tela-titulo","Prioriza"));
@@ -17034,7 +17408,7 @@ var EDITAL_MATERIAS=[
  {id:"raciocinio-logico",nome:"Raciocínio Lógico",m:1,
   icone:svgIcone('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7.5h6"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"/>')},
  {id:"etica-no-servico-publico",nome:"Ética no Serviço Público",m:null,
-  icone:svgIcone('<path d="m8.2 12.6-2.4-2.4a2.15 2.15 0 0 1 3-3l3.2 3.2 3.2-3.2a2.15 2.15 0 0 1 3 3l-2.4 2.4"/><path d="m8.2 12.6 4.1 4.1a2.05 2.05 0 0 0 2.9 0l.6-.6"/><path d="m3.5 13.5 3 3M20.5 13.5l-3 3"/>')},
+  icone:svgIcone('<path d="m8.2 11.1-2.9-2.9a2.6 2.6 0 0 1 3.7-3.7l3 3 3-3a2.6 2.6 0 0 1 3.7 3.7l-2.9 2.9"/><path d="m8.2 11.1 4.6 4.6a2.5 2.5 0 0 0 3.5 0l.7-.7"/><path d="m3 12.5 3.6 3.6M21 12.5l-3.6 3.6"/>')},
  {id:"informatica",nome:"Informática",m:2,
   icone:svgIcone('<rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2.5 20h19"/><path d="M9.5 20l.8-4.5h3.4l.8 4.5"/>')}
 ];
@@ -17463,15 +17837,19 @@ function montarEdital(){
   caixa.innerHTML="";
   var matAtual=materiaEdital(editalMateriaAtual);
   var cabeca=el("div","ed-cabeca");
+  var voltarEd=el("button","voltar");
+  voltarEd.type="button";
+  voltarEd.innerHTML=svgIcone('<path d="m14.5 5.5-6 6.5 6 6.5"/>');
   if(matAtual){
-    var voltar=el("button","ed-voltar");
-    voltar.type="button";
-    voltar.innerHTML=svgIcone('<path d="m14.5 5.5-6 6.5 6 6.5"/>');
-    voltar.appendChild(document.createTextNode("Voltar"));
-    voltar.setAttribute("aria-label","Voltar para o mapa do edital");
-    voltar.addEventListener("click",voltarEditalRaiz);
-    cabeca.appendChild(voltar);
+    voltarEd.setAttribute("aria-label","Voltar para o mapa do edital");
+    voltarEd.addEventListener("click",voltarEditalRaiz);
+  }else{
+    voltarEd.setAttribute("aria-label","Voltar");
+    voltarEd.addEventListener("click",function(){
+      voltarAnterior("inicio");
+    });
   }
+  cabeca.appendChild(voltarEd);
   var titulo=el("h2","",matAtual?matAtual.nome:"Edital");
   titulo.id="edital-titulo";titulo.tabIndex=-1;
   cabeca.appendChild(titulo);
@@ -18966,7 +19344,7 @@ function renderEntrada(direcao){
   var voltar=el("button","pesquisa-voltar");
   voltar.type="button";
   voltar.setAttribute("aria-label","Voltar");
-  voltar.innerHTML=svgIcone('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>');
+  voltar.innerHTML=svgIcone('<path d="m14.5 5.5-6 6.5 6 6.5"/>');
   voltar.addEventListener("click",function(){
     if(t.passo===-1){
       // Fechar a pesquisa sem montar nada: as respostas ficam
@@ -19740,7 +20118,7 @@ function abrirConfirmacaoMontarPlano(origem){
   var voltar=el("button","pesquisa-voltar");
   voltar.type="button";
   voltar.setAttribute("aria-label","Voltar");
-  voltar.innerHTML=svgIcone('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>');
+  voltar.innerHTML=svgIcone('<path d="m14.5 5.5-6 6.5 6 6.5"/>');
   function sairConfirmacao(){
     if(origemConfirmacaoPlano==="configuracoes")ir("configuracoes");
     else irQuestoes();
@@ -19810,7 +20188,7 @@ function renderEntradaApp(){
   var voltar=el("button","pesquisa-voltar");
   voltar.type="button";
   voltar.setAttribute("aria-label","Voltar");
-  voltar.innerHTML=svgIcone('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>');
+  voltar.innerHTML=svgIcone('<path d="m14.5 5.5-6 6.5 6 6.5"/>');
   voltar.addEventListener("click",function(){
     if(entradaEditandoResumo&&ent.passo!==8){
       entradaEditandoResumo=false;ent.passo=8;renderEntradaApp();

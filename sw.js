@@ -11,7 +11,7 @@
      fica presa: nao existe caminho que sirva a copia guardada
      tendo rede.
    - Sem internet, abre a ultima copia guardada da pagina, que
-     traz o indice das 1.029 questoes; o arquivo de cada prova
+     traz o indice das 1.029 questoes reais e das 420 produzidas; o arquivo de cada prova
      ja aberta fica guardado do mesmo jeito, pelo uso.
    - So pedidos do mesmo endereco entram aqui. Conta, nuvem e
      Firebase sao de outro endereco e passam direto, sem cache
@@ -23,7 +23,7 @@
    Este arquivo e o par do sw.js publicado no trilha-teste; a
    unica diferenca e a lista de guardar, que aqui aponta para
    os icones PNG que ja moram em assets/ no esboco. */
-var VERSAO = "trilha-0.1-v6";
+var VERSAO = "trilha-0.1-v8";
 var COPIA = VERSAO + "-copia";
 var GUARDAR = ["./", "./manifest.webmanifest", "./assets/manifest.webmanifest",
   "./assets/icone-app-192.png", "./assets/icone-app-512.png",

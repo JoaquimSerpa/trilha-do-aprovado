@@ -3969,7 +3969,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
               <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/></svg></span>
               <span class="textos">
                 <span class="nome">Conta e progresso na nuvem</span>
-                <span class="base">Continuar com Google ou e-mail. Progresso salvo na conta, para recuperar em outro aparelho.</span>
+                <span class="base" id="conta-config-sub">Continuar com Google ou e-mail. Progresso salvo na conta, para recuperar em outro aparelho.</span>
               </span>
               <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
             </button>
@@ -4014,6 +4014,16 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
             </button>
           </div>
           <div class="config-item">
+            <button class="config-linha" id="btn-prioriza-config" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+              <span class="textos">
+                <span class="nome">Priorizar matérias</span>
+                <span class="base">No plano, escolha o que estudar mais, normal ou pausar.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item">
             <button class="config-linha" id="btn-instalar-app" type="button" aria-expanded="false" aria-controls="config-instalar-passos">
               <img class="config-instalar-icone" src="assets/icone-app-192.png" alt="">
               <span class="textos">
@@ -4035,6 +4045,21 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
             </button>
           </div>
           <div class="config-item">
+            <button class="config-linha" id="btn-ajuda-config" type="button" aria-expanded="false" aria-controls="config-ajuda-corpo">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12v1.5"/><circle cx="12" cy="17" r=".6"/></svg></span>
+              <span class="textos">
+                <span class="nome">Ajuda</span>
+                <span class="base">Travou em alguma parte? Veja o caminho mais rápido.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+            <div class="config-expandido" id="config-ajuda-corpo" hidden>
+              <p>Não entendeu uma tela? Toque em Rever tutorial, logo acima. O Kitsu explica cada parte de novo.</p>
+              <p>Achou erro numa questão? Na própria questão, toque em Notificar erro e conte o que viu.</p>
+              <p>Com medo de perder o progresso? Baixe um backup em Backup do progresso, aqui nas Configurações, e guarde o arquivo.</p>
+            </div>
+          </div>
+          <div class="config-item">
             <button class="config-linha" id="btn-privacidade-config" type="button">
               <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
               <span class="textos">
@@ -4050,6 +4075,16 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
               <span class="textos">
                 <span class="nome">Termos de Uso</span>
                 <span class="base">As regras e os limites desta versão 0.1.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item" id="config-sair-item" hidden>
+            <button class="config-linha" id="btn-sair-config" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="m10 8-4 4 4 4"/><path d="M6 12h10"/></svg></span>
+              <span class="textos">
+                <span class="nome">Sair da conta</span>
+                <span class="base">O progresso fica guardado na nuvem e este aparelho é limpo.</span>
               </span>
               <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
             </button>
@@ -4075,8 +4110,15 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
               <button id="btn-tema-escuro" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button>
             </div>
           </div>
+          <div class="config-tema-escolha">
+            <span class="config-tema-rotulo" id="config-som-rotulo">Som e vibração</span>
+            <div class="config-tema-botoes" role="group" aria-labelledby="config-som-rotulo">
+              <button id="btn-som-ligado" type="button" aria-pressed="true">Ligado</button>
+              <button id="btn-som-desligado" type="button" aria-pressed="false">Desligado</button>
+            </div>
+          </div>
         </section>
-        <p class="config-versao" id="config-versao">Versão 0.1</p>
+        <p class="config-versao" id="config-versao">Versão 0.1 · 29/12/2026</p>
       </div>
     </section>
   </main>
@@ -4127,7 +4169,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
       <button class="voltar" id="btn-login-voltar" type="button" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <div id="login-email-passo">
       <h2 id="login-email-titulo" tabindex="-1">Continuar com e-mail</h2>
-      <p class="login-email-texto">Não tem senha: enviamos um código para o seu e-mail. Digite o código para entrar. O mesmo fluxo cria ou reconhece a conta.</p>
+      <p class="login-email-texto">Não tem senha: enviamos um link para o seu e-mail. Abra o e-mail neste aparelho e toque no link para entrar. O mesmo caminho cria ou reconhece a conta.</p>
       <form id="conta-email-form" novalidate>
         <label for="conta-email-campo">Seu e-mail</label>
         <div class="login-email-campo-linha">
@@ -4135,19 +4177,19 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
           <span class="login-email-sufixo" id="login-email-sufixo" aria-hidden="true">@gmail.com</span>
         </div>
         <p class="login-email-texto" id="login-email-dica" style="margin:10px 2px 0;font-size:14px">O @gmail.com já está ao lado: digite só o nome do seu e-mail.</p>
-        <button class="login-email-enviar" id="btn-conta-email-enviar" type="submit">Enviar código</button>
+        <button class="login-email-enviar" id="btn-conta-email-enviar" type="submit">Enviar link</button>
       </form>
       </div>
       <div id="login-codigo-passo" hidden>
       <h2 id="login-codigo-titulo" tabindex="-1">Digite o código</h2>
       <p class="login-email-texto" id="login-codigo-texto">Digite o código de 6 dígitos para continuar.</p>
-      <label for="login-codigo-campo">Código de 6 dígitos</label>
+      <label for="login-codigo-campo" id="login-codigo-rotulo">Código de 6 dígitos</label>
       <div id="login-otp">
         <input id="login-codigo-campo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Código de 6 dígitos" aria-describedby="login-codigo-estado">
         <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
         <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M10 32 30 50 70 10"/></svg>
       </div>
-      <button class="login-reenviar" id="btn-login-codigo-reenviar" type="button">Enviar o código de novo</button>
+      <button class="login-reenviar" id="btn-login-codigo-reenviar" type="button">Enviar link de novo</button>
       </div>
       <p class="login-email-estado" id="login-email-estado" aria-live="polite"></p>
       <p class="login-email-estado" id="login-codigo-estado" aria-live="polite"></p>
@@ -7501,6 +7543,21 @@ function aplicarTema(escuro){
 $("btn-tema-claro").addEventListener("click",function(){aplicarTema(false)});
 $("btn-tema-escuro").addEventListener("click",function(){aplicarTema(true)});
 aplicarTema(document.documentElement.dataset.tema==="escuro");
+/* Som e vibracao: escolha da pessoa em Aparencia, guardada no
+   aparelho. Desligado cala o som das perguntas de entrada e a
+   vibracao curta do acerto e do erro de codigo. */
+var CHAVE_SOM_VIBRACAO="trilha-so-o-basico-som-vibracao";
+function somVibracaoLigado(){
+  try{return localStorage.getItem(CHAVE_SOM_VIBRACAO)!=="desligado"}catch(e){return true}
+}
+function aplicarSomVibracao(ligado){
+  $("btn-som-ligado").setAttribute("aria-pressed",ligado?"true":"false");
+  $("btn-som-desligado").setAttribute("aria-pressed",ligado?"false":"true");
+  try{localStorage.setItem(CHAVE_SOM_VIBRACAO,ligado?"ligado":"desligado")}catch(e){}
+}
+$("btn-som-ligado").addEventListener("click",function(){aplicarSomVibracao(true)});
+$("btn-som-desligado").addEventListener("click",function(){aplicarSomVibracao(false)});
+aplicarSomVibracao(somVibracaoLigado());
 /* Ranking opcional, equilibrio aprovado em 25/12/2026: conteudo
    serio manda e o jogo e tempero. A escolha fica guardada no
    aparelho, a parte do progresso, como o tema, a demonstracao e
@@ -8235,7 +8292,7 @@ function respostaTatil(elemento){
   elemento.addEventListener("animationend",function(){
     elemento.classList.remove("resposta-tatil");
   },{once:true});
-  try{if(navigator.vibrate)navigator.vibrate(15)}catch(e){}
+  try{if(navigator.vibrate&&somVibracaoLigado())navigator.vibrate(15)}catch(e){}
 }
 function mostrarToast(texto,classe){
   var toast=$("toast");
@@ -18864,6 +18921,7 @@ function rotuloTempoPlano(valor){
 // continuar e a comemoracao final) e em nenhuma outra tela.
 var somPesquisaCtx=null;
 function somPesquisa(tipo){
+  if(!somVibracaoLigado())return;
   try{
     var AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return;
@@ -20444,6 +20502,12 @@ $("btn-entrada-config").addEventListener("click",function(){
 $("btn-plano-config").addEventListener("click",function(){
   if(estado.plano)ir("plano");
   else abrirConfirmacaoMontarPlano("configuracoes");
+});
+$("btn-prioriza-config").addEventListener("click",function(){ir("prioriza")});
+$("btn-ajuda-config").addEventListener("click",function(){
+  var corpo=$("config-ajuda-corpo"),aberto=corpo.hidden;
+  corpo.hidden=!aberto;
+  this.setAttribute("aria-expanded",aberto?"true":"false");
 });
 $("btn-rever-tutorial").addEventListener("click",function(){
   if(typeof abrirTutorial==="function")abrirTutorial("configuracoes");
@@ -22753,10 +22817,16 @@ function montarConta(){
   if(!fora||!dentro)return;
   fora.hidden=!!contaUsuario;
   dentro.hidden=!contaUsuario;
+  var subConfig=$("conta-config-sub"),sairItem=$("config-sair-item");
   if(contaUsuario){
     var quem=contaUsuario.displayName||"";
     var email=contaUsuario.email||"";
     $("conta-quem").textContent=quem&&email?quem+" · "+email:(quem||email||"Conta conectada");
+    if(subConfig)subConfig.textContent="Você está na conta "+(quem&&email?quem+" · "+email:(quem||email))+". Progresso salvo na nuvem.";
+    if(sairItem)sairItem.hidden=false;
+  }else{
+    if(subConfig)subConfig.textContent="Continuar com Google ou e-mail. Progresso salvo na conta, para recuperar em outro aparelho.";
+    if(sairItem)sairItem.hidden=true;
   }
   setContaEstado(contaEstadoTexto,contaEstadoClasse);
 }
@@ -23084,7 +23154,7 @@ function concluirLinkEmailConta(email){
       history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
     }catch(e){}
     btn.disabled=false;
-    btn.textContent="Enviar código";
+    btn.textContent="Enviar link";
   }).catch(function(e){
     btn.disabled=false;
     loginEsperandoEntrada=false;
@@ -23122,14 +23192,22 @@ function reiniciarCodigoLogin(){
   codigoVerificando=false;
   desenharCodigoLogin();
 }
-function abrirPassoCodigoLogin(email,texto){
+function abrirPassoCodigoLogin(email,texto,soLink){
   codigoEmailAtual=email;
   loginCodigoAberto=true;
   $("login-email-passo").hidden=true;
   $("login-codigo-passo").hidden=false;
   $("login-codigo-texto").textContent=texto;
+  /* No endereco de verdade a entrada e pelo link do e-mail:
+     nao mostrar caixa de codigo que nunca chega. A caixa so
+     aparece na copia de teste, com codigo de teste. */
+  $("login-codigo-titulo").textContent=soLink?"Confira seu e-mail":"Digite o código";
+  $("login-otp").hidden=!!soLink;
+  $("login-codigo-rotulo").hidden=!!soLink;
+  $("btn-login-codigo-reenviar").textContent=soLink?"Enviar link de novo":"Enviar o código de novo";
   reiniciarCodigoLogin();
   setCodigoEstado("","");
+  if(soLink){$("login-codigo-titulo").focus({preventScroll:true});return}
   setTimeout(function(){
     if(!loginCodigoAberto)return;
     $("login-otp").classList.add("aberto");
@@ -23147,7 +23225,7 @@ function enviarCodigoEmailConta(email){
   var btn=$("btn-conta-email-enviar");
   var btnReenviar=$("btn-login-codigo-reenviar");
   btn.disabled=true;if(btnReenviar)btnReenviar.disabled=true;
-  setContaEstado("Enviando o código para "+email+"…");montarConta();
+  setContaEstado("Enviando o link para "+email+"…");montarConta();
   garantirConta().then(function(ok){
     if(!ok)throw new Error("sem-conta");
     return contaAuth.sendSignInLinkToEmail(email,{
@@ -23155,7 +23233,7 @@ function enviarCodigoEmailConta(email){
   }).then(function(){
     try{localStorage.setItem(CHAVE_EMAIL_LINK,email)}catch(e){}
     btn.disabled=false;if(btnReenviar)btnReenviar.disabled=false;
-    btn.textContent="Enviar código";
+    btn.textContent="Enviar link";
     if(codigoTestePermitido()){
       codigoTesteAtual=String(Math.floor(100000+Math.random()*900000));
       abrirPassoCodigoLogin(email,
@@ -23163,7 +23241,7 @@ function enviarCodigoEmailConta(email){
     }else{
       codigoTesteAtual="";
       abrirPassoCodigoLogin(email,
-        "Enviamos um link de acesso para "+email+". Abra seu e-mail neste aparelho e toque no link para entrar. Se não chegar em alguns minutos, confira a caixa de spam.");
+        "Enviamos um link de acesso para "+email+". Abra seu e-mail neste aparelho e toque no link para entrar. Se não chegar em alguns minutos, confira a caixa de spam.",true);
     }
     setContaEstado("","ok");montarConta();
   }).catch(function(e){
@@ -23194,7 +23272,7 @@ function verificarCodigoLogin(codigo){
       setCodigoEstado(codigoTestePermitido()
         ?"Código incorreto. Confira os 6 dígitos e tente de novo."
         :"Neste endereço a entrada é pelo link enviado ao seu e-mail. Abra o e-mail neste aparelho e toque no link.","erro");
-      if(navigator.vibrate)navigator.vibrate(120);
+      if(navigator.vibrate&&somVibracaoLigado())navigator.vibrate(120);
       return esperaCodigo(450).then(function(){
         otp.classList.remove("erro");
         campo.disabled=false;
@@ -23688,6 +23766,7 @@ $("btn-login-continuar").addEventListener("click",function(){
   avancarDepoisDaConta(false);
 });
 $("btn-conta-sair").addEventListener("click",sairConta);
+$("btn-sair-config").addEventListener("click",sairConta);
 $("btn-login-config").addEventListener("click",function(){
   abrirLoginFrente("configuracoes");
 });

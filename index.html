@@ -375,52 +375,73 @@ html.fundo-parado,html.fundo-parado body{overflow:hidden;overscroll-behavior:non
 .aba-simples p{color:var(--suave);font-size:16px;line-height:1.5;margin:0;max-width:38ch}
 .aba-simples .acao-aba{margin-top:24px;border-radius:var(--raio-botao-grande);padding:17px 26px;font-size:19px}
 .aba-simples .icone-aba-img{width:66px;height:66px;object-fit:contain;display:block;margin-bottom:18px;filter:var(--sombra-icone)}
-.aba-simples .btn-tema{margin-top:24px;padding:14px 22px;font-size:16px;min-height:52px}
-.aba-simples .btn-tema svg{width:20px;height:20px}
-/* Configuracoes: opcoes em lista, Ranking opcional e tema. */
+/* Configuracoes (organizacao pedida pelo Joaquim em
+   28/12/2026; a referencia era so a organizacao, nao o
+   estilo nem as funcoes dela): lista unica em card grande,
+   cada linha com icone a esquerda em quadradinho, titulo
+   forte, explicacao curta embaixo e seta a direita, linhas
+   separadas por fio discreto; a escolha de tema em card
+   separado abaixo, com botoes de escolha. Estilo, paleta e
+   funcoes sao os nossos: conta, backup, perguntas de
+   entrada, plano, instalar, tutorial, privacidade, termos,
+   apagar e aparencia. Backup e instalar abrem logo abaixo
+   da propria linha. */
 .config-opcoes{margin-top:16px;max-width:520px}
-.config-opcoes .rk-oculto{margin-top:0}
-.config-opcoes .btn-tema{margin-top:14px;width:100%;justify-content:center;min-height:52px;border-radius:var(--raio-botao);font-size:16px;padding:14px 22px}
-.config-opcoes .config-tutorial{margin-top:14px}
-.config-excluir{margin-top:18px}
-/* Instalar o aplicativo: icone do Kitsu ao lado do nome e o
-   caminho por aparelho logo abaixo, quando o navegador nao
-   abre a instalacao direto. */
-.config-instalar-icone{flex:none;width:46px;height:46px;border-radius:13px;display:block}
-.config-instalar-passos{margin-top:10px;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-card);box-shadow:var(--flutua);padding:16px 18px;text-align:left}
-.config-instalar-passos[hidden]{display:none}
-.config-instalar-passos p{color:var(--texto);font-size:15px;line-height:1.5;margin:0;max-width:none}
-.config-instalar-passos ol{margin:10px 0 0;padding-left:22px;color:var(--suave);font-size:15px;line-height:1.55}
+.config-lista{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-grande);box-shadow:var(--flutua);overflow:hidden}
+.config-item+.config-item{border-top:1px solid var(--borda)}
+.config-linha{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:transparent;border:0;padding:16px 18px;color:var(--texto);cursor:pointer;min-height:78px}
+@media (hover:hover) and (pointer:fine){.config-linha:hover{background:var(--cartao2)}}
+.config-linha:active{background:var(--cartao2)}
+.config-linha:focus-visible{outline:2px solid var(--roxo);outline-offset:-2px}
+.config-icone{flex:none;width:46px;height:46px;border-radius:var(--raio-icone);background:var(--cartao2);border:1px solid var(--borda);display:grid;place-items:center;color:var(--roxo-texto)}
+.config-icone svg{width:23px;height:23px}
+.config-linha .textos{flex:1;min-width:0}
+.config-linha .nome{display:block;font-family:var(--fonte-titulo);font-weight:800;font-size:16.5px;line-height:1.25}
+.config-linha .base{display:block;color:var(--suave);font-size:14px;font-weight:600;line-height:1.4;margin-top:3px}
+.config-seta{flex:none;display:grid;place-items:center;color:var(--suave);transition:transform .18s ease}
+.config-seta svg{width:20px;height:20px}
+.config-linha[aria-expanded="true"] .config-seta{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.config-seta{transition:none}}
+/* Instalar o aplicativo: icone do Kitsu no quadradinho e o
+   caminho por aparelho logo abaixo da linha, quando o
+   navegador nao abre a instalacao direto. */
+.config-instalar-icone{flex:none;width:46px;height:46px;border-radius:var(--raio-icone);display:block}
+/* Area que abre embaixo da linha (backup e instalar),
+   alinhada com o texto da linha. */
+.config-expandido{padding:2px 18px 18px 78px;text-align:left}
+.config-expandido[hidden]{display:none}
+.config-expandido p{color:var(--suave);font-size:14.5px;font-weight:600;line-height:1.5;margin:0;max-width:none}
+.config-instalar-passos p{color:var(--texto)}
+.config-instalar-passos ol{margin:10px 0 0;padding-left:22px;color:var(--suave);font-size:14.5px;font-weight:600;line-height:1.55}
 .config-instalar-passos li+li{margin-top:6px}
 .config-instalar-passos b{color:var(--texto)}
-/* Apagar progresso e plano: opcao clara na lista, nome em
-   vermelho para nao confundir com as outras. */
-.config-apagar .nome{color:var(--vermelho-texto)}
-.config-seta{flex:none;font-family:var(--fonte-titulo);font-size:26px;font-weight:800;line-height:1;color:var(--suave)}
-/* Conta e progresso na nuvem (item 2 da auditoria, 26/12/2026):
-   card no topo de Configuracoes, reaproveitando btn-roxo e
-   btn-cancelar das pecas. Prefixo conta-. */
-.conta-card{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-card);box-shadow:var(--flutua);padding:18px;margin-bottom:14px;text-align:left}
-.conta-card h3{font-family:var(--fonte-titulo);font-size:20px;font-weight:800;margin:0 0 6px;color:var(--texto)}
-.conta-card p{color:var(--suave);font-size:15px;line-height:1.5;margin:0;max-width:none}
-.conta-card .conta-quem{color:var(--texto);font-weight:700;overflow-wrap:anywhere}
-.conta-estado{margin-top:8px!important}
-.conta-estado.ok{color:var(--verde-texto);font-weight:700}
-.conta-estado.erro{color:var(--vermelho-texto);font-weight:700}
-.conta-botoes{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.conta-botoes .btn-roxo,.conta-botoes .btn-cancelar{flex:none;width:100%;min-height:52px;border-radius:var(--raio-botao);padding:14px 18px;font-size:16px}
-.conta-botoes .btn-roxo:disabled,.conta-botoes .btn-cancelar:disabled{opacity:.55;cursor:default}
-.conta-email{margin-top:14px}
-.conta-email label{display:block;font-family:var(--fonte-titulo);font-weight:800;font-size:15px;margin:0 2px 8px;color:var(--texto)}
-.conta-campo{width:100%;background:var(--fundo);border:2px solid var(--borda);border-radius:var(--raio-botao);padding:14px 16px;color:var(--texto);font:inherit;font-size:16px;min-height:52px}
-.conta-campo:focus{outline:none;border-color:var(--roxo-contorno)}
-.conta-regra{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--borda);font-size:14px!important}
-.conta-backup{margin-top:14px;padding-top:12px;border-top:1px solid var(--borda)}
-.conta-backup h4{font-family:var(--fonte-titulo);font-size:16px;font-weight:800;margin:0 0 6px;color:var(--texto)}
 .conta-backup-botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .conta-backup-botoes .btn-cancelar{flex:none;width:100%;min-height:48px;padding:12px 8px;font-size:15px}
+.conta-estado{margin-top:8px!important;color:var(--suave);font-size:14.5px;font-weight:600;line-height:1.45}
+.conta-estado:empty{display:none}
+.conta-estado.ok{color:var(--verde-texto);font-weight:700}
+.conta-estado.erro{color:var(--vermelho-texto);font-weight:700}
+@media (max-width:480px){.config-expandido{padding-left:18px}}
 @media (max-width:380px){.conta-backup-botoes{grid-template-columns:1fr}}
-.conta-card .login-config-btn{margin-top:14px}
+/* Apagar progresso e plano: nome e icone em vermelho para
+   nao confundir com as outras linhas. */
+.config-apagar .nome{color:var(--vermelho-texto)}
+.config-apagar .config-icone{color:var(--vermelho-texto)}
+/* Aparencia: card separado com botoes de escolha, claro ou
+   escuro, valendo para o aplicativo inteiro. */
+.config-aparencia{margin-top:16px;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-grande);box-shadow:var(--flutua);padding:20px 18px;text-align:left}
+.config-aparencia h3{font-family:var(--fonte-titulo);font-size:18px;font-weight:800;line-height:1.2;margin:0;color:var(--texto)}
+.config-aparencia p{color:var(--suave);font-size:14.5px;font-weight:600;line-height:1.5;margin:6px 0 0;max-width:none}
+.config-tema-escolha{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.config-tema-rotulo{font-family:var(--fonte-titulo);font-weight:800;font-size:15px;color:var(--texto)}
+.config-tema-botoes{display:inline-flex;gap:4px;background:var(--cartao2);border:1px solid var(--borda);border-radius:var(--raio-pilula);padding:4px}
+.config-tema-botoes button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--suave);font-family:var(--fonte-titulo);font-weight:800;font-size:15px;min-height:44px;padding:10px 20px;border-radius:var(--raio-pilula);cursor:pointer}
+.config-tema-botoes button svg{width:18px;height:18px;flex:none}
+.config-tema-botoes button[aria-pressed="true"]{background:var(--roxo);color:#fff;box-shadow:var(--roxo-flutua-meio)}
+.config-tema-botoes button:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+/* Campo de e-mail da frente de login (prefixo conta-). */
+.conta-campo{width:100%;background:var(--fundo);border:2px solid var(--borda);border-radius:var(--raio-botao);padding:14px 16px;color:var(--texto);font:inherit;font-size:16px;min-height:52px}
+.conta-campo:focus{outline:none;border-color:var(--roxo-contorno)}
 
 /* Frente de login (28/12/2026, arquivo tela-login.html enviado
    pelo Joaquim, aplicado como base exata): fundo #0c0330, ondas
@@ -2669,8 +2690,6 @@ body.janela-concluido #concluir-conteudo .saidas button{padding:10px 8px;font-si
    pequeno so com motivo e botao roxo Iniciar estudo. E
    sugestao, nunca obrigacao: filtrar questoes e a pratica
    livre continuam logo abaixo, nas abas aprovadas. */
-.btn-tema{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--borda);border-radius:var(--raio-pilula);background:var(--cartao);color:var(--texto);font-family:var(--fonte-titulo);font-weight:700;font-size:13px}
-.btn-tema svg{width:16px;height:16px;flex:none;color:var(--laranja)}
 /* Titulo e subtitulo de cada tela */
 h2.tela-titulo{font-size:26px;margin:4px 0 4px}
 .subtitulo{color:var(--suave);margin:0 0 14px;font-size:var(--tam-descricao)}
@@ -3105,8 +3124,9 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
  .ed-busca{max-width:640px;margin-left:auto;margin-right:auto}
  /* --- Configuracoes --- */
  .config-opcoes{max-width:800px}
- .conta-botoes{flex-direction:row}
- .conta-botoes .btn-roxo,.conta-botoes .btn-cancelar{flex:1}
+ .config-linha{padding:18px 22px}
+ .config-expandido{padding-right:22px;padding-left:82px}
+ .config-aparencia{padding:22px}
  /* --- Folhas, cards e avisos: centrados no conteudo, nao na
     barra lateral --- */
  .fundo-escolha,.fundo-salvar,.fundo-raiox-premium,.dia-veu,.caderno-veu{left:var(--lateral)}
@@ -3868,68 +3888,125 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
       <div id="desempenho-corpo"></div>
     </section>
 
-    <!-- Tela: Configuracoes (tema, Ranking, Rever tutorial) -->
+    <!-- Tela: Configuracoes (lista unica em card grande e
+         Aparencia em card separado, organizacao pedida pelo
+         Joaquim em 28/12/2026; funcoes as mesmas de antes) -->
     <section class="tela aba-simples" id="tela-configuracoes" style="--cor-aba:var(--cinza)">
       <h2>Configurações</h2>
       <div class="config-opcoes">
-        <section class="conta-card" id="conta-card" aria-labelledby="conta-titulo">
-          <h3 id="conta-titulo">Conta e progresso na nuvem</h3>
-          <button class="rk-oculto login-config-btn" id="btn-login-config" type="button">
-            <span class="textos">
-              <span class="nome">Continuar com Google ou e-mail</span>
-              <span class="base">Progresso salvo na conta, para recuperar em outro aparelho.</span>
-            </span>
-            <span class="config-seta" aria-hidden="true">›</span>
-          </button>
-          <div class="conta-backup">
-            <h4>Backup do progresso</h4>
-            <p>Baixe um arquivo com o progresso deste aparelho. Ao importar, o arquivo se junta ao progresso atual, sem substituir.</p>
-            <div class="conta-backup-botoes">
-              <button class="btn-cancelar" id="btn-backup-baixar" type="button">Baixar backup</button>
-              <button class="btn-cancelar" id="btn-backup-importar" type="button">Importar backup</button>
+        <div class="config-lista">
+          <div class="config-item">
+            <button class="config-linha" id="btn-login-config" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/></svg></span>
+              <span class="textos">
+                <span class="nome">Conta e progresso na nuvem</span>
+                <span class="base">Continuar com Google ou e-mail. Progresso salvo na conta, para recuperar em outro aparelho.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-backup-config" type="button" aria-expanded="false" aria-controls="config-backup-corpo">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+              <span class="textos">
+                <span class="nome">Backup do progresso</span>
+                <span class="base">Baixe um arquivo com o progresso deste aparelho ou importe um backup.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+            <div class="config-expandido" id="config-backup-corpo" hidden>
+              <p>Ao importar, o arquivo se junta ao progresso atual, sem substituir.</p>
+              <div class="conta-backup-botoes">
+                <button class="btn-cancelar" id="btn-backup-baixar" type="button">Baixar backup</button>
+                <button class="btn-cancelar" id="btn-backup-importar" type="button">Importar backup</button>
+              </div>
+              <input id="conta-backup-arquivo" type="file" accept="application/json,.json" hidden>
+              <p class="conta-estado" id="conta-backup-estado" aria-live="polite"></p>
             </div>
-            <input id="conta-backup-arquivo" type="file" accept="application/json,.json" hidden>
-            <p class="conta-estado" id="conta-backup-estado" aria-live="polite"></p>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-entrada-config" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+              <span class="textos">
+                <span class="nome">Perguntas de entrada</span>
+                <span class="base" id="entrada-config-sub">Concurso, estudo, tempo e plano.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-plano-config" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4"/></svg></span>
+              <span class="textos">
+                <span class="nome">Plano de estudos</span>
+                <span class="base" id="plano-config-sub">Monte um plano de estudos quando quiser.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-instalar-app" type="button" aria-expanded="false" aria-controls="config-instalar-passos">
+              <img class="config-instalar-icone" src="assets/icone-app-192.png" alt="">
+              <span class="textos">
+                <span class="nome" id="instalar-app-nome">Instalar o aplicativo</span>
+                <span class="base" id="instalar-app-sub">Adicione à tela inicial do aparelho e abra como aplicativo.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+            <div class="config-expandido config-instalar-passos" id="config-instalar-passos" aria-live="polite" hidden></div>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-rever-tutorial" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span class="textos">
+                <span class="nome">Rever tutorial</span>
+                <span class="base">O Kitsu explica de novo cada parte do aplicativo.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-privacidade-config" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+              <span class="textos">
+                <span class="nome">Privacidade</span>
+                <span class="base">O que fica salvo neste aparelho e na nuvem da sua conta.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-termos-config" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+              <span class="textos">
+                <span class="nome">Termos de Uso</span>
+                <span class="base">As regras e os limites desta versão 0.1.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+          <div class="config-item">
+            <button class="config-linha config-apagar" id="config-excluir" type="button">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>
+              <span class="textos">
+                <span class="nome">Apagar progresso e plano</span>
+                <span class="base">Começar do zero, mantendo sua conta, nome e e-mail.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <section class="config-aparencia" aria-labelledby="config-aparencia-titulo">
+          <h3 id="config-aparencia-titulo">Aparência</h3>
+          <p>Claro ou escuro, do seu jeito. Vale para o aplicativo inteiro e fica guardado neste aparelho.</p>
+          <div class="config-tema-escolha">
+            <span class="config-tema-rotulo" id="config-tema-rotulo">Tema</span>
+            <div class="config-tema-botoes" role="group" aria-labelledby="config-tema-rotulo">
+              <button id="btn-tema-claro" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
+              <button id="btn-tema-escuro" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button>
+            </div>
           </div>
         </section>
-        <button class="rk-oculto config-tutorial" id="btn-entrada-config" type="button">
-          <span class="textos">
-            <span class="nome">Perguntas de entrada</span>
-            <span class="base" id="entrada-config-sub">Concurso, estudo, tempo e plano.</span>
-          </span>
-          <span class="config-seta" aria-hidden="true">›</span>
-        </button>
-        <button class="rk-oculto config-tutorial" id="btn-plano-config" type="button">
-          <span class="textos">
-            <span class="nome">Plano de estudos</span>
-            <span class="base" id="plano-config-sub">Monte um plano de estudos quando quiser.</span>
-          </span>
-          <span class="config-seta" aria-hidden="true">›</span>
-        </button>
-        <button class="rk-oculto config-tutorial" id="btn-instalar-app" type="button" aria-expanded="false" aria-controls="config-instalar-passos">
-          <img class="config-instalar-icone" src="assets/icone-app-192.png" alt="">
-          <span class="textos">
-            <span class="nome" id="instalar-app-nome">Instalar o aplicativo</span>
-            <span class="base" id="instalar-app-sub">Adicione à tela inicial do aparelho e abra como aplicativo.</span>
-          </span>
-          <span class="config-seta" aria-hidden="true">›</span>
-        </button>
-        <div class="config-instalar-passos" id="config-instalar-passos" aria-live="polite" hidden></div>
-        <button class="rk-oculto config-tutorial" id="btn-rever-tutorial" type="button">
-          <span class="textos">
-            <span class="nome">Rever tutorial</span>
-            <span class="base">O Kitsu explica de novo cada parte do aplicativo.</span>
-          </span>
-          <span class="config-seta" aria-hidden="true">›</span>
-        </button>
-        <button class="btn-tema" id="btn-tema" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="btn-tema-texto">Modo escuro</span></button>
-        <button class="rk-oculto config-tutorial config-apagar" id="config-excluir" type="button">
-          <span class="textos">
-            <span class="nome">Apagar progresso e plano</span>
-            <span class="base">Começar do zero, mantendo sua conta, nome e e-mail.</span>
-          </span>
-          <span class="config-seta" aria-hidden="true">›</span>
-        </button>
         <p class="config-versao" id="config-versao">Versão 0.1</p>
       </div>
     </section>
@@ -6930,20 +7007,20 @@ function montarSemana(){
   $("ini-sequencia-valor").textContent=sequencia+(sequencia===1?" dia":" dias");
   return sequencia;
 }
-/* Tema claro/escuro: botao em Configuracoes, escolha guardada no
-   aparelho (mesma chave lida no topo do arquivo, antes de pintar).
-   Troca na hora, sem animacao; o resto da tela so usa as variaveis. */
+/* Tema claro/escuro: botoes de escolha no card Aparencia das
+   Configuracoes, escolha guardada no aparelho (mesma chave lida
+   no topo do arquivo, antes de pintar). Troca na hora, sem
+   animacao; o resto da tela so usa as variaveis. */
 var CHAVE_TEMA="trilha-so-o-basico-tema";
 function aplicarTema(escuro){
   if(escuro)document.documentElement.dataset.tema="escuro";
   else delete document.documentElement.dataset.tema;
-  $("btn-tema").setAttribute("aria-pressed",escuro?"true":"false");
-  $("btn-tema-texto").textContent=escuro?"Modo claro":"Modo escuro";
+  $("btn-tema-claro").setAttribute("aria-pressed",escuro?"false":"true");
+  $("btn-tema-escuro").setAttribute("aria-pressed",escuro?"true":"false");
   try{localStorage.setItem(CHAVE_TEMA,escuro?"escuro":"claro")}catch(e){}
 }
-$("btn-tema").addEventListener("click",function(){
-  aplicarTema(document.documentElement.dataset.tema!=="escuro");
-});
+$("btn-tema-claro").addEventListener("click",function(){aplicarTema(false)});
+$("btn-tema-escuro").addEventListener("click",function(){aplicarTema(true)});
 aplicarTema(document.documentElement.dataset.tema==="escuro");
 /* Ranking opcional, equilibrio aprovado em 25/12/2026: conteudo
    serio manda e o jogo e tempero. A escolha fica guardada no
@@ -22098,6 +22175,12 @@ function importarBackupConta(arquivo){
     estadoEl.textContent="Não consegui ler esse arquivo. Nada foi alterado.";
   });
 }
+$("btn-backup-config").addEventListener("click",function(){
+  var corpo=$("config-backup-corpo");
+  var abrir=corpo.hidden;
+  corpo.hidden=!abrir;
+  this.setAttribute("aria-expanded",abrir?"true":"false");
+});
 $("btn-backup-baixar").addEventListener("click",baixarBackupConta);
 $("btn-backup-importar").addEventListener("click",function(){
   $("conta-backup-arquivo").click();
@@ -22457,6 +22540,17 @@ document.querySelectorAll("[data-login-info]").forEach(function(b){
     e.preventDefault();
     abrirLoginInfo(b.dataset.loginInfo,b);
   });
+});
+// Privacidade e Termos nas Configuracoes: os mesmos textos da
+// frente de login (LOGIN_INFO), na folha de confirmacao do
+// aplicativo, com Fechar devolvendo o foco para a linha.
+$("btn-privacidade-config").addEventListener("click",function(){
+  abrirConfirmar(LOGIN_INFO.privacidade.titulo,LOGIN_INFO.privacidade.texto,
+    "Fechar",null,false,{ocultarCancelar:true});
+});
+$("btn-termos-config").addEventListener("click",function(){
+  abrirConfirmar(LOGIN_INFO.termos.titulo,LOGIN_INFO.termos.texto,
+    "Fechar",null,false,{ocultarCancelar:true});
 });
 // Tela fixa do arquivo tela-login.html: reduz o conjunto inteiro
 // proporcionalmente quando ele nao cabe na altura, sem mudar

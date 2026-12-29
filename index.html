@@ -929,6 +929,20 @@ button.linha-treino:disabled{opacity:.45;cursor:default}
 .alt.ce.errada .radio{background:var(--vermelho);border-color:var(--vermelho)}
 .alt.ce .radio svg{width:15px;height:15px;stroke-width:3.2}
 .alt.ce .texto{font-family:var(--fonte-titulo);font-weight:800;font-size:22px}
+/* Alternativa A-E (e 4 alternativas): letra grande + texto
+   legivel no celular, alvo de toque alto. */
+.alt.ae{align-items:flex-start;padding:16px 15px;min-height:58px}
+.alt.ae .letra{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--suave);display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800;font-size:17px;color:var(--texto)}
+.alt.ae.sel .letra{background:var(--roxo);border-color:var(--roxo-contorno);color:#fff}
+.alt.ae.certa .letra{background:var(--verde);border-color:var(--verde);color:#fff}
+.alt.ae.errada .letra{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.alt.ae .texto{font-size:17px;line-height:1.45;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.chip.extra{background:var(--aviso-fundo);color:var(--aviso);border:1px solid var(--aviso-borda)}
+#lista-meu-concurso{display:grid;gap:8px;margin-top:10px}
+.meu-concurso-opcao{width:100%;text-align:left;border:2px solid var(--borda);background:var(--cartao);border-radius:var(--raio-interno);padding:14px 15px;font-family:var(--fonte-texto);color:var(--texto)}
+.meu-concurso-opcao .nome{display:block;font-family:var(--fonte-titulo);font-weight:800;font-size:16.5px}
+.meu-concurso-opcao .base{display:block;color:var(--suave);font-size:13.5px;margin-top:2px}
+.meu-concurso-opcao.sel{border-color:var(--roxo-contorno);background:var(--roxo-claro)}
 /* Questao: resolucao depois de responder */
 .feedback{display:none;border-radius:var(--raio-botao-grande);padding:18px;margin-top:16px;box-shadow:var(--flutua)}
 .feedback.mostra{display:block}
@@ -3397,7 +3411,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 .filtrar-opcao .icone{width:42px;height:42px;border-radius:var(--raio-pequeno);display:grid;place-items:center;flex:none;color:#fff}
 .filtrar-opcao .textos{flex:1;min-width:0}
 .filtrar-opcao .nome{display:block;font-family:var(--fonte-titulo);font-size:16.5px;font-weight:750;line-height:1.25;overflow-wrap:break-word}
-.filtrar-opcao .qtd{display:block;margin-top:2px;color:var(--suave);font-size:13.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.filtrar-opcao .qtd{display:block;margin-top:2px;color:var(--suave);font-size:13.5px;font-weight:700;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .filtrar-opcao .marca{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--borda);display:grid;place-items:center;color:transparent;font-weight:800;font-size:15px;line-height:1}
 .filtrar-opcao[aria-pressed="true"]{border-color:var(--roxo-contorno);background:var(--roxo-claro)}
 .filtrar-opcao[aria-pressed="true"] .marca{background:var(--roxo);border-color:var(--roxo);color:#fff}
@@ -3682,7 +3696,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     <section class="tela" id="tela-montar">
       <button class="voltar" data-voltar="estudar" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
       <h2 class="tela-titulo">Filtrar questões</h2>
-      <p class="filtrar-sub">Todas as 9 provas juntas, sem escolher prova nem ano.</p>
+      <p class="filtrar-sub" id="filtrar-sub">Todas as 9 provas juntas, sem escolher prova nem ano.</p>
       <p class="filtrar-escolha" id="filtrar-escolha">INSS · Técnico do Seguro Social · Cebraspe</p>
       <div class="filtrar-grade">
         <div class="filtrar-passos">
@@ -3747,7 +3761,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
           </div>
         </div>
       </div>
-      <p class="filtrar-nota">1.029 questões reais de 9 provas, incluindo o curso de formação, e 420 questões produzidas para treino, sempre marcadas como produzidas e depois das reais da matéria. Questões anuladas não entram. Ao marcar um assunto, entram só as questões reais daquele assunto. O simulado usa só questões reais.</p>
+      <p class="filtrar-nota" id="filtrar-nota">1.029 questões reais de 9 provas, incluindo o curso de formação, e 420 questões produzidas para treino, sempre marcadas como produzidas e depois das reais da matéria. Questões anuladas não entram. Ao marcar um assunto, entram só as questões reais daquele assunto. O simulado usa só questões reais.</p>
       <p class="aviso" id="aviso-filtro" aria-live="polite" hidden></p>
     </section>
 
@@ -3991,6 +4005,20 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
               </div>
               <input id="conta-backup-arquivo" type="file" accept="application/json,.json" hidden>
               <p class="conta-estado" id="conta-backup-estado" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="config-item">
+            <button class="config-linha" id="btn-meu-concurso-config" type="button" aria-expanded="false" aria-controls="config-meu-concurso-corpo">
+              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
+              <span class="textos">
+                <span class="nome">Meu concurso</span>
+                <span class="base" id="meu-concurso-sub">Instituto Nacional do Seguro Social. Toque para trocar; o progresso de cada concurso fica guardado separado.</span>
+              </span>
+              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+            <div class="config-expandido" id="config-meu-concurso-corpo" hidden>
+              <p>Trocar de concurso não apaga nada: progresso, plano, caderno, filtros e simulados de cada concurso ficam guardados separados.</p>
+              <div id="lista-meu-concurso"></div>
             </div>
           </div>
           <div class="config-item">
@@ -4411,6 +4439,231 @@ var QUESTOES=BANCO_INDICE.map(function(x){
     classificadaEdital:!!x[5],produzida:x[0]===17,
     tipo:x[0]===17?"produzida":"real"};
 });
+// ---------- 12 concursos novos (29/12/2026) ----------
+// Indices novos append-only a partir de 1449 (0-1448 do INSS
+// intactos). QUESTOES nasce pre-alocado ate 30742 com placeholder
+// oculto: a validacao do estado nunca descarta progresso de
+// concurso novo antes do indice carregar, e placeholder nunca
+// entra em pool, contagem ou tela (oculta:true, sem materia).
+// O indice leve dos 12 mora em assets/dados/concursos-meta.json
+// e so baixa sob demanda: escolher concurso diferente do INSS
+// na entrada, tocar em Meu concurso nas Configuracoes ou abrir
+// o aplicativo ja com outro concurso ativo. Quem e INSS e so
+// abre o aplicativo nao baixa meta nem questao nova. Arquivo de
+// questoes so do recorte aberto, como nas provas do INSS; os
+// dos 12 sao texto .b64 (gzip+base64), descomprimidos no
+// aparelho (ver baixarListaBanco).
+var CONCURSOS_INFO=[{"slug":"inss","nome":"INSS","nomeInteiro":"INSS — Instituto Nacional do Seguro Social","proprias":1029,"extras":0},{"slug":"prf","nome":"Polícia Rodoviária Federal","nomeInteiro":"Polícia Rodoviária Federal","proprias":907,"extras":388},{"slug":"caixa","nome":"Caixa Econômica Federal","nomeInteiro":"Caixa Econômica Federal","proprias":1511,"extras":370},{"slug":"correios","nome":"Correios","nomeInteiro":"Empresa Brasileira de Correios e Telégrafos","proprias":549,"extras":753},{"slug":"banco-do-brasil","nome":"Banco do Brasil","nomeInteiro":"Banco do Brasil","proprias":2018,"extras":57},{"slug":"cnu","nome":"Concurso Nacional Unificado","nomeInteiro":"Concurso Nacional Unificado","proprias":901,"extras":866},{"slug":"receita-federal","nome":"Receita Federal","nomeInteiro":"Receita Federal do Brasil","proprias":2068,"extras":398},{"slug":"mpu","nome":"Ministério Público da União","nomeInteiro":"Ministério Público da União","proprias":1760,"extras":845},{"slug":"tribunais-federais","nome":"Tribunais federais","nomeInteiro":"Tribunais federais","proprias":3470,"extras":375},{"slug":"pf-policial","nome":"Polícia Federal — policial","nomeInteiro":"Polícia Federal, cargos policiais","proprias":7446,"extras":614},{"slug":"pf-administrativo","nome":"Polícia Federal — administrativo","nomeInteiro":"Polícia Federal, cargos administrativos","proprias":4116,"extras":1038},{"slug":"banco-central","nome":"Banco Central","nomeInteiro":"Banco Central do Brasil","proprias":1616,"extras":124},{"slug":"ibge","nome":"Instituto Brasileiro de Geografia e Estatística","nomeInteiro":"IBGE — Instituto Brasileiro de Geografia e Estatística","proprias":2932,"extras":410}];
+var MATERIAS_CANONICAS=["Administração Financeira e Orçamentária","Administração e Gestão Pública","Arquitetura","Arquivologia","Atualidades e Conhecimentos Gerais","Comunicação Social","Conhecimentos Bancários","Conhecimentos Específicos","Contabilidade e Auditoria","Criminalística e Identificação","Direito Administrativo","Direito Ambiental","Direito Civil","Direito Constitucional","Direito Eleitoral","Direito Empresarial","Direito Financeiro","Direito Internacional","Direito Penal","Direito Previdenciário","Direito Processual Civil","Direito Processual Penal","Direito Processual do Trabalho","Direito Tributário","Direito do Trabalho","Direitos Humanos","Economia","Engenharia","Engenharia Elétrica","Engenharia Mecânica","Estatística","Informática","Legislação Específica","Legislação de Trânsito","Língua Espanhola","Língua Inglesa","Língua Portuguesa","Matemática","Matemática Financeira","Raciocínio Lógico","Redação Oficial","Saúde e Áreas Sociais","Vendas, Negociação e Atendimento","Ética no Serviço Público"];
+var ASSUNTOS_QTD_CANON=[18,97,9,12,63,47,1,1321,102,5,73,124,72,83,1,17,14,1,116,14,33,48,11,39,13,10,35,73,8,1,11,84,60,3,1,1,141,101,6,31,1,198,4,4];
+var BASE_INDICE_NOVO=1449,TOTAL_QUESTOES_NOVAS=29293;
+// Materias canonicas entram depois das 0-17, sem quebrar nada:
+// m=18..61, t=indice do assunto canonico da materia. Os nomes
+// dos assuntos chegam com a meta; antes disso conteudos tem o
+// tamanho certo com nome generico, para a validacao do Caderno
+// e do plano nao descartar registro de concurso novo.
+var CORES_CANONICAS=["#4f46e5","#0e7490","#15803d","#b45309","#be185d","#4d7c0f","#7c3aed","#0369a1"];
+MATERIAS_CANONICAS.forEach(function(nome,i){
+  MATERIAS[18+i]={nome:nome,cor:CORES_CANONICAS[i%CORES_CANONICAS.length],
+    canonica:true,
+    conteudos:Array(ASSUNTOS_QTD_CANON[i]).fill("Assunto"),
+    icone:svgIcone('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>')};
+});
+for(var iPlaceholder=0;iPlaceholder<TOTAL_QUESTOES_NOVAS;iPlaceholder++){
+  QUESTOES.push({m:18,t:0,oculta:true,tipo:"real",produzida:false,
+    classificadaEdital:false,materiaEdital:"",conteudoEdital:"",
+    concurso:"",concursoSlug:"",concursosIdx:[],assuntoEspecifico:false,
+    ano:0,anoRotulo:"",banca:"",cargo:"",prova:"",item:""});
+}
+var META_CONCURSOS=null,metaConcursosPromessa=null,CONCURSO_ARQUIVOS=[];
+var cacheConcurso={};
+function concursoInfo(slug){
+  for(var i=0;i<CONCURSOS_INFO.length;i++)
+    if(CONCURSOS_INFO[i].slug===slug)return CONCURSOS_INFO[i];
+  return CONCURSOS_INFO[0];
+}
+function slugConcursoValido(slug){
+  return CONCURSOS_INFO.some(function(c){return c.slug===slug});
+}
+function concursoAtivoSlug(){
+  var slug=(typeof estado!=="undefined"&&estado)?estado.concursoAtivo:null;
+  return slugConcursoValido(slug)?slug:"inss";
+}
+function concursoAtivoIdx(){
+  var slug=concursoAtivoSlug();
+  for(var i=0;i<CONCURSOS_INFO.length;i++)
+    if(CONCURSOS_INFO[i].slug===slug)return i;
+  return 0;
+}
+function ehConcursoINSS(){return concursoAtivoSlug()==="inss"}
+function nomeConcursoAtivo(){return concursoInfo(concursoAtivoSlug()).nome}
+function questaoPropriaAtivo(q,idx){
+  if(!q||q.oculta)return false;
+  if(ehConcursoINSS())return idx<BASE_INDICE_NOVO;
+  return !!(q.concursosIdx&&
+    q.concursosIdx.indexOf(concursoAtivoIdx())!==-1);
+}
+// Extra: questao de outro concurso, mesmo assunto especifico
+// canonico que o concurso ativo tambem tem. Entra depois das
+// proprias, rotulada, fora do simulado.
+function questaoExtraAtivo(q,idx){
+  if(ehConcursoINSS()||!q||q.oculta||!q.assuntoEspecifico)return false;
+  if(questaoPropriaAtivo(q,idx))return false;
+  var cache=cacheConcurso[concursoAtivoSlug()];
+  return !!(cache&&cache.topicosProprios[q.m+"|"+q.t]);
+}
+function questaoVisivelAtivo(q,idx){
+  return questaoPropriaAtivo(q,idx)||questaoExtraAtivo(q,idx);
+}
+function fmtNumero(n){
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+}
+function carregarMetaConcursos(){
+  if(META_CONCURSOS)return Promise.resolve(META_CONCURSOS);
+  if(metaConcursosPromessa)return metaConcursosPromessa;
+  metaConcursosPromessa=fetch("assets/dados/concursos-meta.json")
+  .then(function(r){
+    if(!r.ok)throw new Error("meta "+r.status);
+    return r.json();
+  }).then(function(meta){
+    META_CONCURSOS=meta;
+    meta.assuntos.forEach(function(lista,i){
+      MATERIAS[18+i].conteudos=lista.slice();
+    });
+    CONCURSO_ARQUIVOS=meta.arquivos.map(function(a){
+      return{arquivo:a.arquivo,concurso:a.concurso,
+        inicio:BASE_INDICE_NOVO+a.inicio,total:a.total,m:null};
+    });
+    meta.indice.forEach(function(x,j){
+      var q=QUESTOES[BASE_INDICE_NOVO+j];
+      q.m=18+x[2];q.t=x[3];q.ano=x[4];q.item=x[5];
+      q.arquivoIdx=x[6];q.posArquivo=x[7];
+      q.banca=meta.bancas[x[8]];q.cargo=meta.cargos[x[9]];
+      q.prova=meta.provas[x[10]];q.anoRotulo=meta.anosRotulo[x[11]];
+      q.assuntoEspecifico=!!x[12];
+      q.concurso=CONCURSOS_INFO[x[0]].nome;
+      q.concursoSlug=CONCURSOS_INFO[x[0]].slug;
+      q.concursosIdx=x[1].slice();
+      q.materiaEdital=MATERIAS_CANONICAS[x[2]];
+      q.conteudoEdital=meta.assuntos[x[2]][x[3]];
+      q.classificadaEdital=true;q.oculta=false;q.tipo="real";
+      q.produzida=false;
+    });
+    construirCacheConcursos();
+    catalogoAssuntosCache=null;
+    return meta;
+  }).catch(function(e){
+    metaConcursosPromessa=null;
+    throw e;
+  });
+  return metaConcursosPromessa;
+}
+function construirCacheConcursos(){
+  cacheConcurso={};
+  CONCURSOS_INFO.forEach(function(info,ci){
+    if(ci===0)return;
+    var cache={materias:[],contagemMateria:{},extrasMateria:{},
+      assuntos:{},topicosProprios:{},rodizio:[],priMaterias:[]};
+    QUESTOES.forEach(function(q,idx){
+      if(idx<BASE_INDICE_NOVO||q.oculta)return;
+      if(q.concursosIdx.indexOf(ci)===-1)return;
+      cache.contagemMateria[q.m]=(cache.contagemMateria[q.m]||0)+1;
+      var chave=q.m+"|"+q.t;
+      if(!cache.assuntos[chave])
+        cache.assuntos[chave]={m:q.m,t:q.t,proprias:0,extras:0};
+      cache.assuntos[chave].proprias++;
+      if(q.assuntoEspecifico)cache.topicosProprios[chave]=1;
+    });
+    QUESTOES.forEach(function(q,idx){
+      if(idx<BASE_INDICE_NOVO||q.oculta||!q.assuntoEspecifico)return;
+      if(q.concursosIdx.indexOf(ci)!==-1)return;
+      var chave=q.m+"|"+q.t;
+      if(!cache.topicosProprios[chave])return;
+      cache.extrasMateria[q.m]=(cache.extrasMateria[q.m]||0)+1;
+      if(cache.assuntos[chave])cache.assuntos[chave].extras++;
+    });
+    cache.materias=Object.keys(cache.contagemMateria)
+      .map(function(m){return Number(m)})
+      .sort(function(a,b){
+        return (cache.contagemMateria[b]-cache.contagemMateria[a])||
+          MATERIAS[a].nome.localeCompare(MATERIAS[b].nome,"pt-BR");
+      });
+    // Rodizio do plano: 6 vagas com as materias de maior
+    // incidencia no banco do concurso, repetindo as primeiras
+    // se ele tiver menos de 6 materias.
+    var top=cache.materias.slice(0,6);
+    cache.rodizio=[];
+    for(var i=0;i<6;i++)cache.rodizio.push(top[i%top.length]);
+    cache.priMaterias=top.map(function(m){
+      return{m:m,nome:MATERIAS[m].nome};
+    });
+    cacheConcurso[info.slug]=cache;
+    // Assuntos do plano/edital/prioriza por materia: os de
+    // maior incidencia no banco do concurso (ate 6). O filtro
+    // continua com todos os assuntos do indice.
+    if(typeof ASSUNTOS_PLANO!=="undefined"){
+      cache.materias.forEach(function(m){
+        var lista=Object.keys(cache.assuntos)
+          .map(function(k){return cache.assuntos[k]})
+          .filter(function(a){return a.m===m})
+          .sort(function(a,b){return b.proprias-a.proprias||a.t-b.t})
+          .slice(0,6)
+          .map(function(a,i){
+            return{t:a.t,assunto:MATERIAS[m].conteudos[a.t],
+              peso:i<2?3:2};
+          });
+        ASSUNTOS_PLANO[m]=lista;
+      });
+    }
+  });
+}
+function comMetaConcursos(acao){
+  if(META_CONCURSOS){acao();return}
+  if(typeof mostrarToast==="function")
+    mostrarToast("Carregando o concurso…","info");
+  carregarMetaConcursos().then(function(){acao()}).catch(function(){
+    if(typeof mostrarToast==="function")
+      mostrarToast("Não foi possível carregar o concurso. Confira a internet e tente de novo.","info");
+  });
+}
+// Textos que diziam INSS/9 provas/1.029 viram do concurso ativo.
+function atualizarTextosConcurso(){
+  var info=concursoInfo(concursoAtivoSlug());
+  var inss=info.slug==="inss";
+  var btn=$("btn-escolher");
+  if(btn)btn.setAttribute("aria-label",inss
+    ?"Filtrar questões: 1.029 questões reais de 9 provas do INSS para Técnico do Seguro Social, mais 420 questões produzidas marcadas como produzidas, resolução imediata e revisão dos erros. Começar."
+    :"Filtrar questões: "+fmtNumero(info.proprias)+" questões reais do concurso "+info.nome+
+      (info.extras?", mais "+fmtNumero(info.extras)+" de outros concursos como treino extra":"")+
+      ", resolução imediata e revisão dos erros. Começar.");
+  var beneficio=document.querySelector("#btn-escolher .ini-beneficio span");
+  if(beneficio)beneficio.innerHTML=
+    fmtNumero(info.proprias)+" questões <br>reais";
+  var simSub=$("simulado-sub");
+  if(simSub)simSub.textContent=inss
+    ?"Questões reais das 9 provas do INSS, com limite de tempo"
+    :"Questões reais do concurso "+info.nome+", com limite de tempo";
+  var filtrarSub=$("filtrar-sub");
+  if(filtrarSub)filtrarSub.textContent=inss
+    ?"Todas as 9 provas juntas, sem escolher prova nem ano."
+    :"Questões do concurso "+info.nome+" primeiro; as de outros concursos, do mesmo assunto, vêm depois como treino extra.";
+  var nota=$("filtrar-nota");
+  if(nota)nota.textContent=inss
+    ?"1.029 questões reais de 9 provas, incluindo o curso de formação, e 420 questões produzidas para treino, sempre marcadas como produzidas e depois das reais da matéria. Questões anuladas não entram. Ao marcar um assunto, entram só as questões reais daquele assunto. O simulado usa só questões reais."
+    :fmtNumero(info.proprias)+" questões reais do concurso "+info.nome+
+      (info.extras?" e "+fmtNumero(info.extras)+" questões de outros concursos, do mesmo assunto, como treino extra depois das do seu concurso":"")+
+      ". Questões anuladas não entram. O simulado usa só questões reais do seu concurso.";
+  var versao=$("config-versao");
+  if(versao)versao.textContent="Versão 0.1 · 29/12/2026 · "+
+    info.nome+": "+fmtNumero(info.proprias)+" questões reais"+
+    (info.extras?" · "+fmtNumero(info.extras)+" de outros concursos":"")+
+    (inss?" · 420 produzidas":"");
+  var meuSub=$("meu-concurso-sub");
+  if(meuSub)meuSub.textContent=info.nomeInteiro+
+    ". Toque para trocar; o progresso de cada concurso fica guardado separado.";
+  document.title=inss?"Questões do INSS — grátis":
+    "Questões — "+info.nome;
+}
 // ---------- Filtro por materias e assuntos do edital ----------
 // Todas as 9 provas juntas, sem escolha de prova nem de ano
 // (correcao do Joaquim em 28/12/2026). As materias sao as do
@@ -4440,9 +4693,27 @@ var FILTRO_SITUACOES=[
  {valor:"nao-respondidas",nome:"Não respondidas"},
  {valor:"errei",nome:"Já errei"}
 ];
+function filtroMateriasAtuais(){
+  if(ehConcursoINSS())return FILTRO_MATERIAS;
+  var cache=cacheConcurso[concursoAtivoSlug()];
+  if(!cache)return[];
+  return cache.materias.map(function(m){
+    return{nome:MATERIAS[m].nome,cor:MATERIAS[m].cor,
+      icone:MATERIAS[m].icone,m:m};
+  });
+}
 function filtroMateriaInfo(nome){
-  for(var i=0;i<FILTRO_MATERIAS.length;i++)
-    if(FILTRO_MATERIAS[i].nome===nome)return FILTRO_MATERIAS[i];
+  var atuais=filtroMateriasAtuais();
+  for(var i=0;i<atuais.length;i++)
+    if(atuais[i].nome===nome)return atuais[i];
+  // Sem meta carregada (validacao do estado na abertura) ou
+  // filtro salvo de outro concurso: materia canonica e do
+  // edital do INSS continuam validas, nada se descarta.
+  for(var j=0;j<FILTRO_MATERIAS.length;j++)
+    if(FILTRO_MATERIAS[j].nome===nome)return FILTRO_MATERIAS[j];
+  var ci=MATERIAS_CANONICAS.indexOf(nome);
+  if(ci!==-1)return{nome:nome,cor:MATERIAS[18+ci].cor,
+    icone:MATERIAS[18+ci].icone,m:18+ci};
   return null;
 }
 function nomeSituacaoFiltro(valor){
@@ -4451,21 +4722,22 @@ function nomeSituacaoFiltro(valor){
   return "Todas";
 }
 function questaoClassificadaAssunto(q){
-  return !q.produzida&&!!q.classificadaEdital&&
+  return !q.oculta&&!q.produzida&&!!q.classificadaEdital&&
     !!q.materiaEdital&&!!q.conteudoEdital;
 }
 var catalogoAssuntosCache=null;
 function catalogoAssuntosFiltro(){
   if(catalogoAssuntosCache)return catalogoAssuntosCache;
   var porMateria={};
-  FILTRO_MATERIAS.forEach(function(m){porMateria[m.nome]={}});
-  QUESTOES.forEach(function(q){
+  filtroMateriasAtuais().forEach(function(m){porMateria[m.nome]={}});
+  QUESTOES.forEach(function(q,idx){
     if(!questaoClassificadaAssunto(q)||!porMateria[q.materiaEdital])return;
+    if(!questaoVisivelAtivo(q,idx))return;
     porMateria[q.materiaEdital][q.conteudoEdital]=
       (porMateria[q.materiaEdital][q.conteudoEdital]||0)+1;
   });
   catalogoAssuntosCache={};
-  FILTRO_MATERIAS.forEach(function(m){
+  filtroMateriasAtuais().forEach(function(m){
     catalogoAssuntosCache[m.nome]=Object.keys(porMateria[m.nome])
       .map(function(nome){return{nome:nome,total:porMateria[m.nome][nome]}})
       .sort(function(a,b){
@@ -4475,8 +4747,19 @@ function catalogoAssuntosFiltro(){
   return catalogoAssuntosCache;
 }
 function assuntoExisteFiltro(materia,conteudo){
+  if(typeof conteudo!=="string"||!conteudo||conteudo.length>300)
+    return false;
+  // Meta ainda nao carregada: nao da para conferir, e filtro
+  // salvo nao se descarta por isso.
+  if(!ehConcursoINSS()&&!META_CONCURSOS)return true;
   var lista=catalogoAssuntosFiltro()[materia]||[];
-  return lista.some(function(a){return a.nome===conteudo});
+  if(lista.some(function(a){return a.nome===conteudo}))return true;
+  // Assunto canonico da materia vale mesmo vindo de filtro
+  // salvo em outro concurso.
+  var ci=MATERIAS_CANONICAS.indexOf(materia);
+  if(ci!==-1&&META_CONCURSOS)
+    return META_CONCURSOS.assuntos[ci].indexOf(conteudo)!==-1;
+  return false;
 }
 // Recorte novo limpo e possivel: materia so do edital, assunto
 // so do catalogo da materia marcada, situacao conhecida.
@@ -4515,9 +4798,10 @@ function specFiltroAtual(){
 function chaveSpecFiltro(f,comNome){
   var spec=limparSpecFiltro(f);
   if(spec){
+    var ordem=filtroMateriasAtuais();
     var materias=spec.materias.slice().sort(function(a,b){
-      return FILTRO_MATERIAS.findIndex(function(m){return m.nome===a})-
-        FILTRO_MATERIAS.findIndex(function(m){return m.nome===b});
+      return ordem.findIndex(function(m){return m.nome===a})-
+        ordem.findIndex(function(m){return m.nome===b});
     });
     var assuntos=spec.assuntos.map(function(a){
       return a.materia+"|"+a.conteudo;
@@ -4741,24 +5025,73 @@ function arquivoBancoPorM(m){
   return null;
 }
 function arquivoBancoDoIndice(idx){
-  if(typeof idx!=="number"||idx<0||idx>=BANCO_TOTAL)return null;
+  if(typeof idx!=="number"||idx<0)return null;
+  if(idx>=BASE_INDICE_NOVO){
+    for(var j=0;j<CONCURSO_ARQUIVOS.length;j++){
+      var arq=CONCURSO_ARQUIVOS[j];
+      if(idx>=arq.inicio&&idx<arq.inicio+arq.total)return arq;
+    }
+    return null;
+  }
+  if(idx>=BANCO_TOTAL)return null;
   for(var i=0;i<BANCO_PROVAS.length;i++){
     var a=BANCO_PROVAS[i];
     if(idx>=a.inicio&&idx<a.inicio+a.total)return a;
   }
   return null;
 }
+// Baixa a lista de questoes de um arquivo do banco. Provas do
+// INSS e produzidas continuam JSON puro. Os 12 concursos moram
+// em texto .b64 (gzip+base64) para o pacote caber na
+// publicacao: baixa o texto, desfaz o base64, descomprime o
+// gzip no aparelho e so entao le o JSON, com o mesmo
+// preenchimento de QUESTOES de antes. Navegador sem
+// DecompressionStream nao abre questao de concurso novo e
+// recebe aviso claro; o resto do aplicativo segue normal.
+function baixarListaBanco(a){
+  if(a.inicio<BASE_INDICE_NOVO){
+    return fetch("assets/dados/"+a.arquivo).then(function(r){
+      if(!r.ok)throw new Error("dados "+r.status);
+      return r.json();
+    });
+  }
+  if(typeof DecompressionStream==="undefined")
+    return Promise.reject(new Error("sem-descompressao"));
+  return fetch("assets/dados/"+a.arquivo+".b64").then(function(r){
+    if(!r.ok)throw new Error("dados "+r.status);
+    return r.text();
+  }).then(function(texto){
+    var bin=atob(texto.replace(/\s+/g,""));
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var fluxo=new Blob([bytes]).stream()
+      .pipeThrough(new DecompressionStream("gzip"));
+    return new Response(fluxo).text();
+  }).then(function(json){return JSON.parse(json)});
+}
 function carregarArquivoBanco(a){
   if(!a)return Promise.resolve();
   if(bancoCarregado[a.arquivo])return Promise.resolve();
   if(bancoPromessas[a.arquivo])return bancoPromessas[a.arquivo];
-  bancoPromessas[a.arquivo]=fetch("assets/dados/"+a.arquivo).then(function(r){
-    if(!r.ok)throw new Error("dados "+r.status);
-    return r.json();
-  }).then(function(lista){
+  bancoPromessas[a.arquivo]=baixarListaBanco(a).then(function(lista){
     lista.forEach(function(q,i){
       var alvo=QUESTOES[a.inicio+i];
-      if(alvo)Object.assign(alvo,q,{m:a.m,t:0});
+      if(!alvo)return;
+      if(a.inicio>=BASE_INDICE_NOVO){
+        // O arquivo traz o texto; materia/assunto canonicos,
+        // concurso de origem e rotulos vem da meta e nao se
+        // sobrescrevem com o rotulo bruto do arquivo.
+        var guarda={m:alvo.m,t:alvo.t,ano:alvo.ano,
+          anoRotulo:alvo.anoRotulo,banca:alvo.banca,
+          cargo:alvo.cargo,prova:alvo.prova,item:alvo.item,
+          concurso:alvo.concurso,concursoSlug:alvo.concursoSlug,
+          concursosIdx:alvo.concursosIdx,
+          materiaEdital:alvo.materiaEdital,
+          conteudoEdital:alvo.conteudoEdital,
+          classificadaEdital:true,assuntoEspecifico:alvo.assuntoEspecifico,
+          oculta:false,tipo:"real",produzida:false};
+        Object.assign(alvo,q,guarda);
+      }else Object.assign(alvo,q,{m:a.m,t:0});
     });
     bancoCarregado[a.arquivo]=true;
   }).catch(function(e){
@@ -4784,11 +5117,21 @@ function questoesCarregadas(indices){
 // o arquivo da prova dela; ja carregado, roda na hora, sem
 // piscar nem atrasar o toque.
 function comQuestoesCarregadas(indices,acao){
+  var precisaMeta=(indices||[]).some(function(idx){
+    return idx>=BASE_INDICE_NOVO&&QUESTOES[idx]&&QUESTOES[idx].oculta;
+  });
+  if(precisaMeta&&!META_CONCURSOS){
+    comMetaConcursos(function(){comQuestoesCarregadas(indices,acao)});
+    return;
+  }
   if(questoesCarregadas(indices)){acao();return}
   if(typeof mostrarToast==="function")
     mostrarToast("Carregando questões…","info");
-  carregarIndicesBanco(indices).then(function(){acao()}).catch(function(){
-    if(typeof mostrarToast==="function")
+  carregarIndicesBanco(indices).then(function(){acao()}).catch(function(e){
+    if(typeof mostrarToast!=="function")return;
+    if(e&&e.message==="sem-descompressao")
+      mostrarToast("Este navegador é antigo e não consegue abrir as questões deste concurso. Atualize o navegador ou abra em outro aparelho.","info");
+    else
       mostrarToast("Não foi possível carregar as questões. Confira a internet e tente de novo.","info");
   });
 }
@@ -4863,8 +5206,18 @@ function migrarIndices220(salvo){
 }
 
 // ---------- Estado e progresso ----------
-function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m){return m.conteudos.map(function(){return{feitas:0,acertos:0}})}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,filtroMateriasSel:[],filtroAssuntosSel:[],filtroSituacaoSel:"todas",qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:4,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,dono:"",caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true}}
+function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m,i){return i<18?m.conteudos.map(function(){return{feitas:0,acertos:0}}):[]}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,filtroMateriasSel:[],filtroAssuntosSel:[],filtroSituacaoSel:"todas",qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:4,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,dono:"",caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true,concursoAtivo:"inss",porConcurso:{}}}
 var estado=estadoInicial();
+function garantirPorAssunto(m,t){
+  if(!Array.isArray(estado.porAssunto[m]))estado.porAssunto[m]=[];
+  if(!estado.porAssunto[m][t])
+    estado.porAssunto[m][t]={feitas:0,acertos:0};
+  return estado.porAssunto[m][t];
+}
+function leituraPorAssunto(m,t){
+  var p=estado.porAssunto&&estado.porAssunto[m]&&estado.porAssunto[m][t];
+  return p||{feitas:0,acertos:0};
+}
 
 
 // ---------- Experiencia permanente e Pontos da Liga ----------
@@ -5056,7 +5409,7 @@ function limparHistoricoRespostas(lista){
       hora:typeof e.hora==="string"&&/^\d{2}:\d{2}:\d{2}$/.test(e.hora)?e.hora:"",
       sessao:texto(e.sessao,80)||"",
       origem:texto(e.origem,60)||"",
-      resposta:(e.resposta===0||e.resposta===1)?e.resposta:null,
+      resposta:(typeof e.resposta==="number"&&e.resposta>=0&&e.resposta<=4)?e.resposta:null,
       acertou:e.acertou===true,
       nova:e.nova===true,
       tempoMs:inteiroOuNulo(e.tempoMs,0,2*60*60*1000),
@@ -5187,11 +5540,12 @@ function limparConfigSimulado(c,qtdAntiga){
   if(Array.isArray(c.materias)){
     materias=[];
     c.materias.forEach(function(m){
-      if(typeof m==="number"&&Math.floor(m)===m&&PROVAS_BANCO.indexOf(m)!==-1&&
+      if(typeof m==="number"&&Math.floor(m)===m&&
+         (PROVAS_BANCO.indexOf(m)!==-1||(m>=18&&m<18+MATERIAS_CANONICAS.length))&&
          materias.indexOf(m)===-1)materias.push(m);
     });
     materias.sort(function(a,b){return a-b});
-    if(!materias.length||materias.length===PROVAS_BANCO.length)materias=null;
+    if(!materias.length)materias=null;
   }
   return{qtd:qtd,personalizado:personalizado,materias:materias,
     cronometro:c.cronometro!==false,
@@ -5231,7 +5585,7 @@ function limparSimulado(s,resultado,respondidas){
      repetidasRegistradas===null)return null;
   var respostas=fila.map(function(_,i){
     var r=Array.isArray(s.respostas)?s.respostas[i]:null;
-    return (r===0||r===1)?r:null;
+    return (typeof r==="number"&&r>=0&&r<=4)?r:null;
   });
   var cortadas=fila.map(function(){return[]});
   var totalMs=config.cronometro?fila.length*SIM_MS_POR_QUESTAO:0;
@@ -5429,9 +5783,10 @@ function mesclarEstado(outroBruto){
       var ao=lista(outro.porAssunto)[i]?lista(outro.porAssunto)[i][t]:null;
       var ab=lista(base.porAssunto)[i]?lista(base.porAssunto)[i][t]:null;
       if(ao){
-        estado.porAssunto[i][t].feitas=contador(estado.porAssunto[i][t].feitas,ab?num(ab.feitas):0,num(ao.feitas));
-        estado.porAssunto[i][t].acertos=Math.min(estado.porAssunto[i][t].feitas,
-          contador(estado.porAssunto[i][t].acertos,ab?num(ab.acertos):0,num(ao.acertos)));
+        var atual=garantirPorAssunto(i,t);
+        atual.feitas=contador(atual.feitas,ab?num(ab.feitas):0,num(ao.feitas));
+        atual.acertos=Math.min(atual.feitas,
+          contador(atual.acertos,ab?num(ab.acertos):0,num(ao.acertos)));
       }
     });
   });
@@ -5592,8 +5947,18 @@ function mesclarEstado(outroBruto){
        return item.id===estado.simResultado.id;
      }))estado.simHistorico=limparHistoricoSimulados(
        estado.simHistorico.concat([estado.simResultado]),estado.respondidas);
-  ["materiaSel","conteudoSel","anoSel","filtroMateriasSel","filtroAssuntosSel","filtroSituacaoSel","qtdSel","simQtdSel","simConfig","baseAtual","entradaRascunho","entradaApp"].forEach(function(k){
+  ["materiaSel","conteudoSel","anoSel","filtroMateriasSel","filtroAssuntosSel","filtroSituacaoSel","qtdSel","simQtdSel","simConfig","baseAtual","entradaRascunho","entradaApp","concursoAtivo"].forEach(function(k){
     if(JSON.stringify(estado[k])===JSON.stringify(base[k])&&outro[k]!==undefined)estado[k]=outro[k];
+  });
+  // Outros concursos guardados: une por concurso, sem apagar
+  // o que esta aba tem; o ativo continua sendo o estado da frente.
+  if(!estado.porConcurso||typeof estado.porConcurso!=="object")
+    estado.porConcurso={};
+  Object.keys(outro.porConcurso||{}).forEach(function(slug){
+    if(slug!==concursoAtivoSlug()&&
+       JSON.stringify(estado.porConcurso[slug]||null)===
+         JSON.stringify((base.porConcurso||{})[slug]||null))
+      estado.porConcurso[slug]=outro.porConcurso[slug];
   });
   var cadOutro=(outro.caderno&&typeof outro.caderno==="object")?outro.caderno:{assuntos:{}};
   if(!estado.caderno||typeof estado.caderno!=="object")estado.caderno={assuntos:{},sessaoSeq:0,ordemSeq:0};
@@ -5714,7 +6079,8 @@ function conferirEstadoLimpo(novo,ehInteiro,inteiro,dataLimpa,listaIndices,lista
   MATERIAS.forEach(function(m,i){
     var somaAssunto=0,somaAssuntoAcertos=0;
     m.conteudos.forEach(function(nome,t){
-      var p=novo.porAssunto[i][t];
+      var p=novo.porAssunto[i]&&novo.porAssunto[i][t];
+      if(!p)return;
       p.feitas=inteiro(p.feitas,0,1000000,0);
       p.acertos=Math.min(inteiro(p.acertos,0,1000000,0),p.feitas);
       somaAssunto+=p.feitas;somaAssuntoAcertos+=p.acertos;
@@ -6043,6 +6409,7 @@ function estadoLimpoDe(salvo){
       m.conteudos.forEach(function(nome,t){
         var p=salvo.porAssunto[i][t];
         if(p&&typeof p.feitas==="number"&&typeof p.acertos==="number"&&p.feitas>=0&&p.acertos>=0){
+          if(!Array.isArray(novo.porAssunto[i]))novo.porAssunto[i]=[];
           novo.porAssunto[i][t]={feitas:Math.floor(p.feitas),acertos:Math.min(Math.floor(p.acertos),Math.floor(p.feitas))};
         }
       });
@@ -6112,7 +6479,7 @@ function estadoLimpoDe(salvo){
       novo.suspensas.push({
         fila:fila,pos:pos,
         acertosRodada:(typeof s.acertosRodada==="number"&&s.acertosRodada>=0)?Math.floor(s.acertosRodada):0,
-        escolhaAtual:(typeof s.escolhaAtual==="number"&&s.escolhaAtual>=0&&s.escolhaAtual<2)?s.escolhaAtual:null,
+        escolhaAtual:(typeof s.escolhaAtual==="number"&&s.escolhaAtual>=0&&s.escolhaAtual<5)?s.escolhaAtual:null,
         notaAtual:typeof s.notaAtual==="string"?s.notaAtual:null,
         cortadasAtual:[],
         treinar:!!s.treinar,
@@ -6120,7 +6487,7 @@ function estadoLimpoDe(salvo){
         sessaoEstudo:typeof s.sessaoEstudo==="string"&&s.sessaoEstudo?
           s.sessaoEstudo.slice(0,80):null,
         origemSessao:limparOrigem(s.origemSessao),
-        selecaoAtual:(typeof s.selecaoAtual==="number"&&s.selecaoAtual>=0&&s.selecaoAtual<2)?s.selecaoAtual:null
+        selecaoAtual:(typeof s.selecaoAtual==="number"&&s.selecaoAtual>=0&&s.selecaoAtual<5)?s.selecaoAtual:null
       });
     });
   }
@@ -6380,7 +6747,7 @@ function estadoLimpoDe(salvo){
       // validar abaixo de 80%.
       etapa:["mini","estudo","revisaozinha","pergunta","estudo-reforco","revisao-rapida"].indexOf(info.etapa)!==-1?info.etapa:undefined,
       reforco:!!info.reforco,
-      respostas:Array.isArray(info.respostas)?info.respostas.slice(0,1000).map(function(r){return r===0||r===1?r:null}):undefined,
+      respostas:Array.isArray(info.respostas)?info.respostas.slice(0,1000).map(function(r){return (typeof r==="number"&&r>=0&&r<=4)?r:null}):undefined,
       conteudos:listaConteudos(info.conteudos),
       conteudosErrados:listaConteudos(info.conteudosErrados),
       indicesUsados:listaQuestoes(info.indicesUsados),
@@ -6497,9 +6864,9 @@ function estadoLimpoDe(salvo){
       tutorialPendente:ent.tutorialPendente===true,
       nome:entTexto(ent.nome,40)||"",
       email:entTexto(ent.email,254)||"",
-      concurso:ent.concurso==="INSS"?"INSS":(ent.concurso==="outro"?"outro":null),
-      cargo:"Técnico do Seguro Social",
-      banca:"Cebraspe",
+      concurso:ent.concurso==="INSS"?"inss":(slugConcursoValido(ent.concurso)?ent.concurso:null),
+      cargo:typeof ent.cargo==="string"?ent.cargo.slice(0,120):"",
+      banca:typeof ent.banca==="string"?ent.banca.slice(0,80):"",
       nivel:nivelNovo,
       dias:diasEnt,
       tempo:["30","60","120","mais"].indexOf(ent.tempo)!==-1?ent.tempo:(novo.plano?novo.plano.tempo:null),
@@ -6527,7 +6894,7 @@ function estadoLimpoDe(salvo){
     if(entLimpa.concluida&&entLimpa.querPlano===true&&
        entLimpa.materiasPorDia!==1&&entLimpa.materiasPorDia!==2)
       entLimpa.materiasPorDia=1;
-    var completaNova=!!(entLimpa.concurso==="INSS"&&entLimpa.nivel&&
+    var completaNova=!!(entLimpa.concurso&&entLimpa.nivel&&
       entLimpa.querPlano!==null&&
       (entLimpa.querPlano===false||(entLimpa.tempo&&
         (entLimpa.materiasPorDia===1||entLimpa.materiasPorDia===2)&&
@@ -6540,7 +6907,7 @@ function estadoLimpoDe(salvo){
     if(entLimpa.concluida&&entLimpa.passo===0)entLimpa.passo=8;
   }
   novo.origemSessao=limparOrigem(salvo.origemSessao);
-  novo.selecaoAtual=(typeof salvo.selecaoAtual==="number"&&salvo.selecaoAtual>=0&&salvo.selecaoAtual<2)?salvo.selecaoAtual:null;
+  novo.selecaoAtual=(typeof salvo.selecaoAtual==="number"&&salvo.selecaoAtual>=0&&salvo.selecaoAtual<5)?salvo.selecaoAtual:null;
   novo.simulado=limparSimulado(salvo.simulado,false,novo.respondidas);
   // Fechou o simulado sem pausar: ele volta pausado, com o tempo
   // guardado ate o ultimo registro. Tempo fora nao gasta.
@@ -6558,6 +6925,33 @@ function estadoLimpoDe(salvo){
   if(novo.pos>=novo.fila.length){novo.fila=[];novo.pos=0;novo.escolhaAtual=null}
   if(!novo.fila.length)novo.planoFila=null;
   conferirEstadoLimpo(novo,ehInteiro,inteiro,dataLimpa,listaIndices,listaPassos);
+  // Concurso ativo e os outros concursos guardados: cada um
+  // passa pela mesma limpeza inteira, sem aninhar porConcurso
+  // dentro de porConcurso. Registro antigo sem os campos e
+  // INSS, como sempre foi.
+  novo.concursoAtivo=slugConcursoValido(salvo.concursoAtivo)
+    ?salvo.concursoAtivo:"inss";
+  novo.porConcurso={};
+  if(salvo.porConcurso&&typeof salvo.porConcurso==="object"&&
+     !Array.isArray(salvo.porConcurso)){
+    Object.keys(salvo.porConcurso).forEach(function(slug){
+      if(!slugConcursoValido(slug)||slug===novo.concursoAtivo)return;
+      var bruto=salvo.porConcurso[slug];
+      if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return;
+      var copiaBruta=Object.assign({},bruto);
+      delete copiaBruta.porConcurso;
+      copiaBruta.concursoAtivo=slug;
+      copiaBruta.bancoReal220=true;copiaBruta.banco1029=true;
+      var limpoOutro=estadoLimpoDe(copiaBruta);
+      if(limpoOutro){
+        delete limpoOutro.porConcurso;
+        delete limpoOutro.concursoAtivo;
+        delete limpoOutro.dono;
+        delete limpoOutro.geracao;
+        novo.porConcurso[slug]=limpoOutro;
+      }
+    });
+  }
   return novo;
 }
 function carregar(){
@@ -6572,6 +6966,81 @@ function carregar(){
   }catch(e){}
 }
 carregar();
+// ----- Concurso ativo: trocar sem misturar nem perder -----
+// O estado da frente e sempre o do concurso ativo. Trocar
+// guarda a frente inteira (progresso, plano, caderno, filtros,
+// simulado, historico e entrada) em porConcurso[slug] e traz a
+// do destino, ou um estado novo dele. Conta (dono), geracao,
+// tema e som ficam: tema e som moram fora do estado.
+var CAMPOS_GLOBAIS_CONCURSO=["concursoAtivo","porConcurso","dono",
+  "geracao","bancoReal220","banco1029"];
+function fotoEstadoConcurso(){
+  var foto={};
+  Object.keys(estado).forEach(function(k){
+    if(CAMPOS_GLOBAIS_CONCURSO.indexOf(k)===-1)foto[k]=estado[k];
+  });
+  return JSON.parse(JSON.stringify(foto));
+}
+function trocarConcurso(slug,aoTerminar){
+  if(!slugConcursoValido(slug)||slug===concursoAtivoSlug()){
+    if(aoTerminar)aoTerminar();
+    return;
+  }
+  function aplicarTroca(){
+    if(!estado.porConcurso||typeof estado.porConcurso!=="object")
+      estado.porConcurso={};
+    estado.porConcurso[concursoAtivoSlug()]=fotoEstadoConcurso();
+    var destino=estado.porConcurso[slug];
+    delete estado.porConcurso[slug];
+    var globais={concursoAtivo:slug,porConcurso:estado.porConcurso,
+      dono:estado.dono,geracao:estado.geracao,
+      bancoReal220:true,banco1029:true};
+    var novo=estadoInicial();
+    if(destino&&typeof destino==="object"){
+      var bruto=Object.assign({},destino,globais);
+      novo=estadoLimpoDe(bruto)||novo;
+    }
+    novo.concursoAtivo=slug;
+    novo.porConcurso=globais.porConcurso;
+    novo.dono=globais.dono;novo.geracao=globais.geracao;
+    if(!destino&&novo.entradaApp){
+      // Concurso novo neste aparelho: entrada dele ja aponta
+      // para ele, sem forcar refazer as perguntas gerais.
+      var entAntes=estado.entradaApp||{};
+      novo.entradaApp.concurso=slug;
+      novo.entradaApp.nome=entAntes.nome||"";
+      novo.entradaApp.email=entAntes.email||"";
+      novo.entradaApp.concluida=!!entAntes.concluida;
+      novo.entradaApp.nivel=entAntes.nivel||null;
+      novo.entradaApp.querPlano=
+        entAntes.querPlano===undefined?null:entAntes.querPlano;
+      novo.entradaApp.passo=novo.entradaApp.concluida?8:0;
+    }
+    estado=novo;
+    catalogoAssuntosCache=null;
+    priRascunho=null;priMateriaAberta=null;
+    simMateriasModo=null;editalMateriaAtual=null;editalBusca="";
+    buscaAssuntosFiltro="";
+    salvar();
+    atualizarTextosConcurso();
+    if(typeof montarEntradaConfig==="function")montarEntradaConfig();
+    atualizarTopo();
+    if(aoTerminar)aoTerminar();
+  }
+  if(slug==="inss")aplicarTroca();
+  else comMetaConcursos(aplicarTroca);
+}
+// Abertura ja com outro concurso ativo: meta sob demanda e a
+// tela redesenha com os dados dele. INSS nao baixa nada.
+if(!ehConcursoINSS()){
+  carregarMetaConcursos().then(function(){
+    catalogoAssuntosCache=null;
+    atualizarTextosConcurso();
+    if(typeof montarEntradaConfig==="function")montarEntradaConfig();
+    atualizarTopo();
+    if(typeof telaAtual!=="undefined"&&telaAtual)ir(telaAtual,true);
+  }).catch(function(){});
+}
 function pendentesDe(fila,pos,escolhaAtual){
   return fila.slice(escolhaAtual===null?pos:pos+1);
 }
@@ -6598,17 +7067,24 @@ function novasDe(materia,conteudo,ano){
   // lugar no Continuar onde parou.
   var reservadas=(estado.simulado?estado.simulado.fila:[]).concat(pendentesSuspensas())
     .concat(pendentesDe(estado.fila,estado.pos,estado.escolhaAtual));
-  return QUESTOES.map(function(q,i){return i}).filter(function(i){
-    var q=QUESTOES[i];
-    var entApp=estado.entradaApp;
-    // O banco da 0.1 ja e so Tecnico do Seguro Social,
-    // Cebraspe e Cespe/UnB: filtrar cargo/banca pelo texto
-    // exato da entrada esconderia o curso de formacao e as
-    // provas antigas. So o concurso continua conferido.
-    return (materia===null||materia===undefined||q.m===materia)&&questaoNoConteudo(q,conteudo)&&(ano===null||ano===undefined||q.ano===ano)&&
-      (!entApp||!entApp.concurso||(q.concurso||"INSS")===entApp.concurso)&&
-      estado.respondidas.indexOf(i)===-1&&reservadas.indexOf(i)===-1;
+  var proprias=[],extras=[];
+  QUESTOES.forEach(function(q,i){
+    if(q.oculta)return;
+    if(!(materia===null||materia===undefined||q.m===materia))return;
+    if(!questaoNoConteudo(q,conteudo))return;
+    if(!(ano===null||ano===undefined||q.ano===ano))return;
+    if(estado.respondidas.indexOf(i)!==-1||reservadas.indexOf(i)!==-1)
+      return;
+    if(questaoPropriaAtivo(q,i))proprias.push(i);
+    else if(questaoExtraAtivo(q,i))extras.push(i);
   });
+  // Proprias primeiro, extras do mesmo assunto depois. No
+  // INSS produzida continua depois das reais.
+  if(ehConcursoINSS()){
+    return proprias.filter(function(i){return !QUESTOES[i].produzida})
+      .concat(proprias.filter(function(i){return QUESTOES[i].produzida}));
+  }
+  return proprias.concat(extras);
 }
 function textoNovas(n){return n===1?"1 nova":n+" novas"}
 // Trocar de fluxo no meio (atividade -> treino livre, validação -> Caderno,
@@ -7662,7 +8138,7 @@ function conjuntoErradasFiltro(){
   var erradas={};
   (estado.erros||[]).forEach(function(idx){erradas[idx]=1});
   (estado.historicoRespostas||[]).forEach(function(e){
-    if(e&&!e.acertou&&(e.resposta===0||e.resposta===1))
+    if(e&&!e.acertou&&typeof e.resposta==="number")
       erradas[e.q]=1;
   });
   return erradas;
@@ -7683,17 +8159,59 @@ function questaoNoSpecFiltro(q,spec){
     return a.conteudo===q.conteudoEdital;
   });
 }
+function contagemSeparadaFiltro(spec){
+  var proprias=0,extras=0,produzidas=0;
+  if(!spec)return{proprias:0,extras:0,produzidas:0,total:0};
+  var reservadas=indicesReservadosFiltro();
+  var erradas=spec.situacao==="errei"?conjuntoErradasFiltro():{};
+  QUESTOES.forEach(function(q,i){
+    if(q.oculta||reservadas.indexOf(i)!==-1)return;
+    if(!questaoNoSpecFiltro(q,spec))return;
+    if(!questaoNaSituacaoFiltro(i,spec.situacao,erradas))return;
+    if(q.produzida){if(ehConcursoINSS())produzidas++;return}
+    if(questaoPropriaAtivo(q,i))proprias++;
+    else if(questaoExtraAtivo(q,i))extras++;
+  });
+  return{proprias:proprias,extras:extras,produzidas:produzidas,
+    total:proprias+extras+produzidas};
+}
 function poolFiltro(spec){
   if(!spec)return[];
   var reservadas=indicesReservadosFiltro();
   var erradas=spec.situacao==="errei"?conjuntoErradasFiltro():{};
   var indices=[];
   QUESTOES.forEach(function(q,i){
-    if(reservadas.indexOf(i)!==-1)return;
+    if(q.oculta||reservadas.indexOf(i)!==-1)return;
+    if(!questaoVisivelAtivo(q,i))return;
     if(!questaoNoSpecFiltro(q,spec))return;
     if(!questaoNaSituacaoFiltro(i,spec.situacao,erradas))return;
     indices.push(i);
   });
+  if(!ehConcursoINSS()){
+    // Proprias primeiro, extras depois; dentro de cada grupo
+    // mistura as materias em rodizio, sem esgotar uma so.
+    function misturar(lista){
+      var porM={},ordem=[];
+      lista.forEach(function(i){
+        var m=QUESTOES[i].m;
+        if(!porM[m]){porM[m]=[];ordem.push(m)}
+        porM[m].push(i);
+      });
+      var saida=[],rodada=0,restam=lista.length;
+      while(restam>0){
+        ordem.forEach(function(m){
+          if(rodada<porM[m].length){saida.push(porM[m][rodada]);restam--}
+        });
+        rodada++;
+      }
+      return saida;
+    }
+    return misturar(indices.filter(function(i){
+      return questaoPropriaAtivo(QUESTOES[i],i);
+    })).concat(misturar(indices.filter(function(i){
+      return questaoExtraAtivo(QUESTOES[i],i);
+    })));
+  }
   // Todas as provas misturadas de verdade: rodada entre as
   // provas, em vez de esgotar a primeira prova do indice.
   var porProva={};
@@ -7759,10 +8277,9 @@ function montarTreino(){
   var entFiltro=estado.entradaApp;
   // O filtro nao repete concurso, cargo e banca: a linhazinha
   // so mostra o que a pessoa ja escolheu na entrada.
-  $("filtrar-escolha").textContent=[
-    (entFiltro&&entFiltro.concurso)||"INSS",
-    (entFiltro&&entFiltro.cargo)||"Técnico do Seguro Social",
-    (entFiltro&&entFiltro.banca)||"Cebraspe"].join(" \u00b7 ");
+  $("filtrar-escolha").textContent=ehConcursoINSS()
+    ?"INSS \u00b7 Técnico do Seguro Social \u00b7 Cebraspe"
+    :nomeConcursoAtivo();
   var spec=specFiltroAtual();
   var situacao=estado.filtroSituacaoSel||"todas";
   var reservadas=indicesReservadosFiltro();
@@ -7771,16 +8288,29 @@ function montarTreino(){
   // o numero de cada materia e de cada assunto e o que aquele
   // recorte entrega agora.
   var contaMateria={},contaAssunto={};
+  var contaMateriaExtra={},contaAssuntoExtra={};
   QUESTOES.forEach(function(q,i){
-    if(reservadas.indexOf(i)!==-1)return;
+    if(q.oculta||reservadas.indexOf(i)!==-1)return;
+    if(!questaoVisivelAtivo(q,i))return;
     if(!filtroMateriaInfo(q.materiaEdital))return;
     if(!questaoNaSituacaoFiltro(i,situacao,erradas))return;
-    contaMateria[q.materiaEdital]=(contaMateria[q.materiaEdital]||0)+1;
+    var extra=questaoExtraAtivo(q,i);
+    if(extra)
+      contaMateriaExtra[q.materiaEdital]=
+        (contaMateriaExtra[q.materiaEdital]||0)+1;
+    else
+      contaMateria[q.materiaEdital]=(contaMateria[q.materiaEdital]||0)+1;
     if(questaoClassificadaAssunto(q)){
       var chave=q.materiaEdital+"|"+q.conteudoEdital;
-      contaAssunto[chave]=(contaAssunto[chave]||0)+1;
+      if(extra)contaAssuntoExtra[chave]=(contaAssuntoExtra[chave]||0)+1;
+      else contaAssunto[chave]=(contaAssunto[chave]||0)+1;
     }
   });
+  function textoContagemSeparada(proprias,extras){
+    if(!extras)return textoContagem(proprias);
+    return proprias+" do seu concurso \u00b7 "+extras+
+      " de outros concursos";
+  }
   function textoContagem(n){
     return n+(n===1?" questão":" questões");
   }
@@ -7792,19 +8322,21 @@ function montarTreino(){
   // Passo 1: materias do edital, nome inteiro e quantidade.
   var listaMaterias=$("lista-materias-filtro");
   listaMaterias.innerHTML="";
-  FILTRO_MATERIAS.forEach(function(m){
+  filtroMateriasAtuais().forEach(function(m){
     var marcada=estado.filtroMateriasSel.indexOf(m.nome)!==-1;
     var n=contaMateria[m.nome]||0;
+    var nExtra=contaMateriaExtra[m.nome]||0;
     var b=document.createElement("button");
     b.className="filtrar-opcao";
     b.dataset.filtroFoco="materia:"+m.nome;
     b.setAttribute("aria-pressed",marcada?"true":"false");
-    b.setAttribute("aria-label",m.nome+", "+textoContagem(n)+
+    b.setAttribute("aria-label",m.nome+", "+
+      textoContagemSeparada(n,nExtra)+
       (marcada?". Marcada. Toque para desmarcar.":
         ". Toque para marcar."));
     b.innerHTML='<span class="icone" style="background:'+m.cor+'">'+
       m.icone+'</span><span class="textos"><span class="nome"></span>'+
-      '<span class="qtd">'+textoContagem(n)+'</span></span>'+
+      '<span class="qtd">'+textoContagemSeparada(n,nExtra)+'</span></span>'+
       '<span class="marca" aria-hidden="true">\u2713</span>';
     b.querySelector(".nome").textContent=m.nome;
     b.addEventListener("click",function(){
@@ -7866,6 +8398,7 @@ function montarTreino(){
       return a.materia===nomeMateria&&a.conteudo===assunto.nome;
     });
     var n=contaAssunto[nomeMateria+"|"+assunto.nome]||0;
+    var nExtraAssunto=contaAssuntoExtra[nomeMateria+"|"+assunto.nome]||0;
     var b=document.createElement("button");
     b.className="filtrar-opcao assunto";
     b.dataset.filtroFoco="assunto:"+nomeMateria+"|"+assunto.nome;
@@ -7874,7 +8407,7 @@ function montarTreino(){
     b.setAttribute("aria-label",facil.titulo+
       (facil.dentro.length?". Dentro: "+facil.dentro.join(", "):"")+
       (mostrarMateria?". Matéria: "+nomeMateria:"")+
-      ". "+textoContagem(n)+(marcado?
+      ". "+textoContagemSeparada(n,nExtraAssunto)+(marcado?
         ". Marcado. Toque para desmarcar.":
         ". Toque para marcar."));
     var textos=document.createElement("span");
@@ -7903,7 +8436,7 @@ function montarTreino(){
       textos.appendChild(materiaDe);
     }
     var qtd=document.createElement("span");
-    qtd.className="qtd";qtd.textContent=textoContagem(n);
+    qtd.className="qtd";qtd.textContent=textoContagemSeparada(n,nExtraAssunto);
     textos.appendChild(qtd);
     b.appendChild(textos);
     var marca=document.createElement("span");
@@ -7933,7 +8466,7 @@ function montarTreino(){
   if(consultaAssuntos){
     var materiasBusca=estado.filtroMateriasSel.length?
       estado.filtroMateriasSel.slice():
-      FILTRO_MATERIAS.map(function(m){return m.nome});
+      filtroMateriasAtuais().map(function(m){return m.nome});
     var achados=[];
     materiasBusca.forEach(function(nomeMateria){
       (catalogo[nomeMateria]||[]).forEach(function(assunto){
@@ -8077,7 +8610,11 @@ function montarTreino(){
   }else{
     resumo.innerHTML="";
     var forte=document.createElement("b");
-    forte.textContent=textoContagem(disp);
+    var separada=contagemSeparadaFiltro(spec);
+    forte.textContent=separada.extras
+      ?separada.proprias+" do seu concurso \u00b7 "+separada.extras+
+        " de outros concursos"
+      :textoContagem(disp);
     resumo.appendChild(document.createTextNode("O filtro encontra "));
     resumo.appendChild(forte);
     resumo.appendChild(document.createTextNode(
@@ -8573,6 +9110,20 @@ function aplicarTextoQuestao(raiz,baseCaixa,enunciado,texto){
   }else enunciado.textContent=texto;
   return!!sep;
 }
+function ehCertoErrado(q){
+  return q&&Array.isArray(q.a)&&q.a.length===2&&
+    q.a[0]==="Certo"&&q.a[1]==="Errado";
+}
+function classeAlternativa(q){return ehCertoErrado(q)?"alt ce":"alt ae"}
+function mioloAlternativa(q,i){
+  if(ehCertoErrado(q))
+    return '<span class="radio" aria-hidden="true"></span><span class="texto"></span>';
+  return '<span class="letra" aria-hidden="true">'+
+    "ABCDE".charAt(i)+'</span><span class="texto"></span>';
+}
+function rotuloAlternativa(q,i,texto){
+  return ehCertoErrado(q)?texto:"Alternativa "+"ABCDE".charAt(i)+": "+texto;
+}
 function mostrarQuestao(){
   var idx=estado.fila[estado.pos],q=QUESTOES[idx];
   if(q&&typeof q.q!=="string"){
@@ -8614,19 +9165,29 @@ function mostrarQuestao(){
   $("contador").textContent=rotuloSessao;
   $("contador").hidden=!rotuloSessao;
   pintarBarraQuestao();
+  var ehExtra=questaoExtraAtivo(q,idx);
   if(q.produzida){
     $("chip-materia").textContent=q.materiaEdital+" · "+q.conteudoEdital;
     $("chip-info").textContent="Questão produzida para treino · não é de prova";
-  }else{
+  }else if(ehConcursoINSS()){
     $("chip-materia").textContent=q.prova+" · item "+q.item;
     $("chip-info").textContent="INSS · "+q.banca+" · "+q.anoRotulo+" · "+q.cargo;
+  }else{
+    $("chip-materia").textContent=q.materiaEdital+" · "+q.conteudoEdital;
+    $("chip-info").textContent=(ehExtra
+      ?"De outro concurso · treino extra · "+q.concurso+" · "
+      :q.concurso+" · ")+q.banca+" · "+q.anoRotulo+" · "+q.cargo;
   }
+  $("chip-info").className="chip"+(ehExtra?" extra":"");
   // Questão já respondida antes nunca volta como nova: a etiqueta diz
   // que é refazer, no simulado reduzido e na revisãozinha.
   var ehRefazer=estado.escolhaAtual===null&&estado.respondidas.indexOf(idx)!==-1;
   $("chip-exemplo").textContent=q.produzida?
     (ehRefazer?"Questão produzida · nova tentativa":"Questão produzida"):
+    ehExtra?(ehRefazer?"De outro concurso · treino extra · nova tentativa"
+      :"De outro concurso · treino extra"):
     (ehRefazer?"Questão real · nova tentativa":"Questão real");
+  $("chip-exemplo").className="chip exemplo"+(ehExtra?" extra":"");
   // Etiqueta da revisao, nunca escondida: questao nova do
   // conteudo ou questao do Caderno de erros, na sessao de revisao,
   // na missao do Plano, nos blocos de erros e na revisao semanal.
@@ -8671,9 +9232,10 @@ function mostrarQuestao(){
   var caixa=$("alternativas");caixa.innerHTML="";
   q.a.forEach(function(texto,i){
     var linha=document.createElement("div");linha.className="alt-linha";
-    var b=document.createElement("button");b.className="alt ce";
+    var b=document.createElement("button");b.className=classeAlternativa(q);
     b.setAttribute("aria-pressed","false");
-    b.innerHTML='<span class="radio" aria-hidden="true"></span><span class="texto"></span>';
+    b.setAttribute("aria-label",rotuloAlternativa(q,i,texto));
+    b.innerHTML=mioloAlternativa(q,i);
     b.querySelector(".texto").textContent=texto;
     b.addEventListener("click",function(){
       if(estado.escolhaAtual!==null)return;
@@ -8682,7 +9244,7 @@ function mostrarQuestao(){
       caixa.querySelectorAll(".alt").forEach(function(alt,j){
         alt.classList.toggle("sel",j===i);
         alt.setAttribute("aria-pressed",j===i?"true":"false");
-        alt.querySelector(".radio").innerHTML=j===i?svgIcone('<path d="M20 6 9 17l-5-5"/>'):"";
+        var radioAlt=alt.querySelector(".radio");if(radioAlt)radioAlt.innerHTML=j===i?svgIcone('<path d="M20 6 9 17l-5-5"/>'):"";
       });
       $("btn-responder").disabled=false;
       salvar();
@@ -8695,7 +9257,7 @@ function mostrarQuestao(){
       var sel=j===selecaoAtual;
       alt.classList.toggle("sel",sel);
       alt.setAttribute("aria-pressed",sel?"true":"false");
-      alt.querySelector(".radio").innerHTML=sel?svgIcone('<path d="M20 6 9 17l-5-5"/>'):"";
+      var radioAlt2=alt.querySelector(".radio");if(radioAlt2)radioAlt2.innerHTML=sel?svgIcone('<path d="M20 6 9 17l-5-5"/>'):"";
     });
   }
   var btnResponder=$("btn-responder");
@@ -8894,9 +9456,12 @@ function pintarResposta(escolha){
   botoes.forEach(function(b){b.disabled=true;b.classList.remove("sel")});
   $("btn-responder").hidden=true;
   botoes[q.c].classList.add("certa");
-  botoes[q.c].querySelector(".radio").innerHTML=svgIcone('<path d="M20 6 9 17l-5-5"/>');
+  var radioCerta=botoes[q.c].querySelector(".radio");
+  if(radioCerta)radioCerta.innerHTML=svgIcone('<path d="M20 6 9 17l-5-5"/>');
   var acertou=escolha===q.c;
-  if(!acertou&&botoes[escolha]){botoes[escolha].classList.add("errada");botoes[escolha].querySelector(".radio").innerHTML=svgIcone('<path d="M18 6 6 18M6 6l12 12"/>')}
+  if(!acertou&&botoes[escolha]){botoes[escolha].classList.add("errada");
+    var radioErrada=botoes[escolha].querySelector(".radio");
+    if(radioErrada)radioErrada.innerHTML=svgIcone('<path d="M18 6 6 18M6 6l12 12"/>')}
   $("tela-questao").classList.add("respondida");
   var fb=$("feedback");
   fb.className="feedback mostra "+(acertou?"bom":"ruim");
@@ -8958,8 +9523,9 @@ function contarResposta(idx,escolha){
   var acertou=escolha===q.c;
   var eraNova=estado.respondidas.indexOf(idx)===-1;
   estado.feitas++;
+  if(!estado.porMateria[q.m])estado.porMateria[q.m]={feitas:0,acertos:0};
   estado.porMateria[q.m].feitas++;
-  estado.porAssunto[q.m][q.t].feitas++;
+  garantirPorAssunto(q.m,q.t).feitas++;
   // Evolução da semana: conta a resposta de verdade no dia de hoje.
   var hoje=dataStr(0);
   estado.dias[hoje]=(estado.dias[hoje]||0)+1;
@@ -8981,7 +9547,7 @@ function contarResposta(idx,escolha){
   }
   if(estado.treinarAtual&&estado.treinarRespondidas.indexOf(idx)===-1)estado.treinarRespondidas.push(idx);
   if(acertou){
-    estado.acertos++;estado.acertosRodada++;estado.porMateria[q.m].acertos++;estado.porAssunto[q.m][q.t].acertos++;
+    estado.acertos++;estado.acertosRodada++;estado.porMateria[q.m].acertos++;garantirPorAssunto(q.m,q.t).acertos++;
   }
   // Erro entra sozinho no Caderno de erros e acerto conta prova
   // do conteudo, de qualquer origem, sem contagem dupla.
@@ -9015,7 +9581,7 @@ function responderSemCorrecao(escolha){
   var info=estado.planoFila;
   if(!info||!(info.tipo==="missao"||
      (info.tipo==="revisao-semana"&&info.etapa==="mini")))return;
-  if(escolha!==0&&escolha!==1)return;
+  if(typeof escolha!=="number"||escolha<0||escolha>4)return;
   if(!Array.isArray(info.respostas))info.respostas=[];
   var jaContada=estado.escolhaAtual!==null||
     (info.respostas[estado.pos]!==null&&info.respostas[estado.pos]!==undefined);
@@ -9546,7 +10112,7 @@ function montarConteudoCaderno(){
   caixa.appendChild(criterio);
   var desempenho=document.createElement("p");desempenho.className="cad-desempenho";
   var linhas=[];
-  var porAssunto=estado.porAssunto[m][t];
+  var porAssunto=leituraPorAssunto(m,t);
   if(porAssunto.feitas>0)
     linhas.push("Questões respondidas neste conteúdo: "+porAssunto.acertos+
       " acertos em "+porAssunto.feitas+".");
@@ -11208,7 +11774,7 @@ function dadosConteudoRaioX(m,t){
   var reg=registroAssunto(m,t,false);
   var novas=reg?reg.novasFeitas:0;
   var novasAcertos=reg?Math.min(reg.novasAcertos,novas):0;
-  var respondidas=estado.porAssunto[m][t].feitas;
+  var respondidas=leituraPorAssunto(m,t).feitas;
   var errosCaderno=errosDe(m,t).length;
   var est=estadoAssunto(m,t);
   var eventos=eventosRaioX(m,t);
@@ -11223,7 +11789,7 @@ function dadosConteudoRaioX(m,t){
   return{m:m,t:t,reg:reg,novas:novas,novasAcertos:novasAcertos,
     pct:novas>=10?Math.round(novasAcertos/novas*100):null,
     respondidas:respondidas,
-    acertosRespondidas:estado.porAssunto[m][t].acertos,
+    acertosRespondidas:leituraPorAssunto(m,t).acertos,
     errosCaderno:errosCaderno,
     errosTotal:reg?reg.errosTotal:0,estado:est,
     ativo:est.codigo!=="sem-erro"&&est.codigo!=="dominado",
@@ -13384,7 +13950,7 @@ function montarRaioXConteudoCorpo(){
 // sem tirar informacao.
 function dadosDesempenho(){
   var eventos=eventosRaioX().filter(function(e){
-    return e.resposta===0||e.resposta===1;
+    return typeof e.resposta==="number"&&e.resposta>=0&&e.resposta<=4;
   });
   var materias={},ordem=[];
   eventos.forEach(function(e){
@@ -13666,16 +14232,28 @@ function configSimuladoAtual(){
 function qtdSolicitadaSimulado(config){
   return config.qtd==="personalizado"?config.personalizado:config.qtd;
 }
+function materiasSimuladoAtuais(){
+  if(ehConcursoINSS())return PROVAS_BANCO.slice();
+  var cache=cacheConcurso[concursoAtivoSlug()];
+  return cache?cache.materias.slice():[];
+}
 function materiasConfigSimulado(config){
-  if(!config.materias||config.materias.length===PROVAS_BANCO.length)
-    return PROVAS_BANCO.slice();
-  return config.materias.slice();
+  var atuais=materiasSimuladoAtuais();
+  if(!config.materias)return atuais;
+  var escolhidas=config.materias.filter(function(m){
+    return atuais.indexOf(m)!==-1;
+  });
+  return escolhidas.length?escolhidas:atuais;
 }
 function textoMateriasSimulado(config){
   var materias=materiasConfigSimulado(config);
-  if(materias.length===PROVAS_BANCO.length)return "9 provas do INSS";
+  var atuais=materiasSimuladoAtuais();
+  if(materias.length===atuais.length)
+    return ehConcursoINSS()?"9 provas do INSS"
+      :"Todas as matérias do "+nomeConcursoAtivo();
   if(materias.length===1)return MATERIAS[materias[0]].nome;
-  return materias.length+" provas selecionadas";
+  return materias.length+(ehConcursoINSS()
+    ?" provas selecionadas":" matérias selecionadas");
 }
 function chipsConfigSimulado(config,qtdEfetiva){
   var qtd=qtdEfetiva||qtdSolicitadaSimulado(config);
@@ -13698,6 +14276,10 @@ function simElegiveis(config){
   var materias=materiasConfigSimulado(config),reservadas=simReservadas();
   var novas=[],repetidas=[];
   QUESTOES.forEach(function(q,idx){
+    if(q.oculta||q.produzida)return;
+    // Simulado: so reais do proprio concurso ativo. Extra de
+    // outro concurso e produzida nunca entram.
+    if(!questaoPropriaAtivo(q,idx))return;
     if(materias.indexOf(q.m)===-1||reservadas.indexOf(idx)!==-1)return;
     if(estado.respondidas.indexOf(idx)===-1)novas.push(idx);
     else repetidas.push(idx);
@@ -13784,9 +14366,14 @@ function resumoNumerosSimulado(config,qtdEfetiva){
     [config.cronometro?formatarDuracao(qtd*SIM_MS_POR_QUESTAO):"Sem",
       config.cronometro?"cronômetro oficial":"cronômetro"],
     [String(materias.length),
-      materias.length===PROVAS_BANCO.length?"provas do INSS":
-      materias.length===1?MATERIAS[materias[0]].nome:
-      "provas selecionadas"]
+      ehConcursoINSS()
+        ?(materias.length===PROVAS_BANCO.length?"provas do INSS":
+          materias.length===1?MATERIAS[materias[0]].nome:
+          "provas selecionadas")
+        :(materias.length===materiasSimuladoAtuais().length
+          ?"matérias do seu concurso":
+          materias.length===1?MATERIAS[materias[0]].nome:
+          "matérias selecionadas")]
   ].forEach(function(par){
     var item=elementoSim("span","sim-numero-caixa");
     item.appendChild(elementoSim("b","",par[0]));
@@ -13794,7 +14381,8 @@ function resumoNumerosSimulado(config,qtdEfetiva){
     caixa.appendChild(item);
   });
   caixa.appendChild(elementoSim("p","sim-resumo-linha",
-    "Certo ou Errado · "+(config.evitarRepetidas?
+    (ehConcursoINSS()?"Certo ou Errado":"No formato da prova")+" · "+
+    (config.evitarRepetidas?
       "Evitar repetidas":"Repetidas podem entrar")));
   return caixa;
 }
@@ -13866,7 +14454,8 @@ function montarSimulado(){
     "Simulado em andamento":"Novo simulado"));
   var descricao=elementoSim("p","",ativo?
     textoContinuarSim()+".":
-    "Certo ou Errado, com em branco. Erros e brancos vão ao Caderno de erros.");
+    (ehConcursoINSS()?"Certo ou Errado":"No formato da prova")+
+      ", com em branco. Só questões do seu concurso. Erros e brancos vão ao Caderno de erros.");
   if(ativo)descricao.id="sim-home-continuar-sub";
   textos.appendChild(descricao);
   topo.appendChild(textos);
@@ -13883,8 +14472,8 @@ function montarSimulado(){
     ativo?ativo.fila.length:previsao.efetiva));
   if(!ativo&&previsao.efetiva<qtdSolicitadaSimulado(config)){
     var aviso=elementoSim("p","sim-aviso-banco",
-      "Nesta fatia do banco real há "+previsao.elegiveis.total+
-      " questões disponíveis nestas provas. O simulado começará com "+
+      "Neste banco real há "+previsao.elegiveis.total+
+      " questões disponíveis do seu concurso. O simulado começará com "+
       previsao.efetiva+".");
     card.appendChild(aviso);
   }
@@ -13910,7 +14499,7 @@ function montarSimulado(){
     card.appendChild(excluir);
   }else{
     var alterar=elementoSim("button","sim-alterar",
-      "Alterar quantidade e provas");
+      ehConcursoINSS()?"Alterar quantidade e provas":"Alterar quantidade e matérias");
     alterar.type="button";
     alterar.addEventListener("click",function(){ir("simulado-montar")});
     card.appendChild(alterar);
@@ -13957,7 +14546,7 @@ function textoResumoMontarSimulado(){
   if(previsao.efetiva<solicitada)
     texto+=" Foram pedidas "+solicitada+
       ", mas há "+previsao.elegiveis.total+
-      " questões disponíveis nestas provas.";
+      " questões disponíveis do seu concurso.";
   return texto;
 }
 function atualizarResumoMontarSimulado(){
@@ -14048,18 +14637,25 @@ function montarMontarSimulado(focoChave){
   grupoQtd.appendChild(personalizado);
   caixa.appendChild(grupoQtd);
 
-  var grupoMaterias=grupoMontarSimulado("Quais provas?","1.029 questões conferidas de 9 provas do INSS.");
+  var grupoMaterias=grupoMontarSimulado(
+    ehConcursoINSS()?"Quais provas?":"Quais matérias?",
+    ehConcursoINSS()?"1.029 questões conferidas de 9 provas do INSS."
+      :fmtNumero(concursoInfo(concursoAtivoSlug()).proprias)+
+        " questões reais do concurso "+nomeConcursoAtivo()+
+        ". Só entram questões do seu concurso.");
   var opcoesMaterias=elementoSim("div","sim-opcoes");
   if(simMateriasModo===null)
     simMateriasModo=config.materias?"selecionadas":"completo";
   var editalCompleto=simMateriasModo!=="selecionadas";
-  opcoesMaterias.appendChild(opcaoSimulado("As 9 provas",
-    "inclui curso de formação",editalCompleto,"materias-completo",function(){
+  opcoesMaterias.appendChild(opcaoSimulado(
+    ehConcursoINSS()?"As 9 provas":"Todas as matérias",
+    ehConcursoINSS()?"inclui curso de formação":"do seu concurso",editalCompleto,"materias-completo",function(){
       simMateriasModo="completo";config.materias=null;salvarConfigSimulado();
       montarMontarSimulado("materias-completo");
     }));
-  opcoesMaterias.appendChild(opcaoSimulado("Prova selecionada",
-    "marcar prova",!editalCompleto,"materias-selecionadas",function(){
+  opcoesMaterias.appendChild(opcaoSimulado(
+    ehConcursoINSS()?"Prova selecionada":"Matéria selecionada",
+    ehConcursoINSS()?"marcar prova":"marcar matéria",!editalCompleto,"materias-selecionadas",function(){
       /* Todas marcadas continua sendo edital completo no
          progresso; o modo só abre a lista para desmarcar. */
       simMateriasModo="selecionadas";
@@ -14068,7 +14664,7 @@ function montarMontarSimulado(focoChave){
   grupoMaterias.appendChild(opcoesMaterias);
   var listaMaterias=elementoSim("div","sim-materias-lista");
   listaMaterias.hidden=editalCompleto;
-  PROVAS_BANCO.forEach(function(m){
+  materiasSimuladoAtuais().forEach(function(m){
     var mat=MATERIAS[m];
     var selecionada=!config.materias||config.materias.indexOf(m)!==-1;
     var elegiveis=simElegiveis({qtd:30,personalizado:10,materias:[m],
@@ -14083,12 +14679,12 @@ function montarMontarSimulado(focoChave){
     b.appendChild(textos);
     b.addEventListener("click",function(){
       if(!config.materias)
-        config.materias=PROVAS_BANCO.slice();
+        config.materias=materiasSimuladoAtuais();
       var pos=config.materias.indexOf(m);
       if(pos===-1)config.materias.push(m);
       else if(config.materias.length>1)config.materias.splice(pos,1);
       else{
-        mostrarToast("Escolha pelo menos uma prova","info");
+        mostrarToast(ehConcursoINSS()?"Escolha pelo menos uma prova":"Escolha pelo menos uma matéria","info");
         return;
       }
       config.materias.sort(function(a,b){return a-b});
@@ -14214,15 +14810,15 @@ function mostrarQuestaoSimulado(){
     return;
   }
   aplicarTextoQuestao($("tela-simulado-questao"),$("sim-questao-base"),$("sim-enunciado"),q.q);
-  $("sim-fonte").textContent=q.prova+" · item "+q.item+" · INSS · "+q.banca+" · "+q.anoRotulo+" · "+q.cargo;
+  $("sim-fonte").textContent=q.prova+" · item "+q.item+" · "+(ehConcursoINSS()?"INSS":q.concurso)+" · "+q.banca+" · "+q.anoRotulo+" · "+q.cargo;
   var caixa=$("sim-alternativas");caixa.innerHTML="";
   q.a.forEach(function(texto,i){
     var linha=document.createElement("div");linha.className="alt-linha";
-    var b=document.createElement("button");b.className="alt ce";
+    var b=document.createElement("button");b.className=classeAlternativa(q);
     b.type="button";
-    b.innerHTML='<span class="radio" aria-hidden="true"></span><span class="texto"></span>';
+    b.innerHTML=mioloAlternativa(q,i);
     b.querySelector(".texto").textContent=texto;
-    b.setAttribute("aria-label",texto);
+    b.setAttribute("aria-label",rotuloAlternativa(q,i,texto));
     b.addEventListener("click",function(){selecionarSim(i)});
     linha.appendChild(b);
     caixa.appendChild(linha);
@@ -14452,7 +15048,7 @@ function assinaturaProgresso(e){
   return JSON.stringify([e.feitas,e.acertos,e.erros,e.respondidas,e.anotacoes,e.caderno,e.historicoNovas,e.historicoRespostas,
     e.reportes,e.filtrosSalvos,e.dias,e.fila,e.pos,e.escolhaAtual,
     e.suspensas.map(function(s){return[s.fila,s.pos,s.escolhaAtual,!!s.treinar,s.planoFila,s.origemSessao]}),
-    e.plano,e.planoPendente,e.entradaRascunho,e.entradaApp,e.simConfig,resumoSim(e.simulado),resumoSim(e.simResultado),(e.simHistorico||[]).map(resumoSim)]);
+    e.plano,e.planoPendente,e.entradaRascunho,e.entradaApp,e.simConfig,e.concursoAtivo,e.porConcurso,resumoSim(e.simulado),resumoSim(e.simResultado),(e.simHistorico||[]).map(resumoSim)]);
 }
 function temProgresso(e){
   return !!(e.feitas||e.respondidas.length||e.erros.length||e.plano||
@@ -14484,6 +15080,12 @@ function resetarProgresso(){
   // que ja estava guardado neste aparelho.
   var limpoNovo=estadoInicial();
   limpoNovo.geracao=novaGeracao(geracaoAnterior);
+  // So o concurso ativo recomeca; os outros ficam guardados.
+  limpoNovo.concursoAtivo=concursoAtivoSlug();
+  limpoNovo.porConcurso=JSON.parse(JSON.stringify(estado.porConcurso||{}));
+  delete limpoNovo.porConcurso[limpoNovo.concursoAtivo];
+  if(limpoNovo.entradaApp)
+    limpoNovo.entradaApp.concurso=limpoNovo.concursoAtivo;
   limpoNovo.dono=(typeof contaUsuario!=="undefined"&&contaUsuario)?contaUsuario.uid:"";
   var nomeGuardado=(typeof contaUsuario!=="undefined"&&contaUsuario&&
       contaUsuario.displayName)||
@@ -14550,9 +15152,9 @@ function pedirReset(deNovo){
   assinaturaAoPedirReset=assinaturaProgresso(estado);
   geracaoAoPedirReset=estado.geracao;
   var comConta=typeof contaUsuario!=="undefined"&&!!contaUsuario;
-  abrirConfirmar("Apagar progresso e plano?",
+  abrirConfirmar("Apagar progresso e plano do concurso "+nomeConcursoAtivo()+"?",
     (deNovo===true?"O registro de progresso foi atualizado fora desta tela e contém progresso que não estava exibido quando a exclusão foi solicitada. Confirmar novamente apaga também esse progresso. ":"")+
-    "Você começa do zero. Serão apagados, sem possibilidade de recuperação: suas respostas, acertos e erros, o Caderno de erros, o plano de estudos e as atividades, a sequência de dias estudados, os simulados (o em andamento, o histórico e os resultados), o desempenho, os filtros salvos e as anotações. "+
+    "Você começa do zero só neste concurso. Serão apagados, sem possibilidade de recuperação: suas respostas, acertos e erros, o Caderno de erros, o plano de estudos e as atividades, a sequência de dias estudados, os simulados (o em andamento, o histórico e os resultados), o desempenho, os filtros salvos e as anotações deste concurso. O progresso dos outros concursos fica guardado. "+
     (comConta
       ?"Apaga deste aparelho e da nuvem da sua conta. Se a nuvem não confirmar, nada é apagado e você pode tentar de novo. "
       :"Apaga deste aparelho. ")+
@@ -14604,11 +15206,12 @@ function finalizarSimulado(tempoEncerrado){
     var q=QUESTOES[idx],resposta=s.respostas[i],acertou=resposta===q.c;
     var eraNova=estado.respondidas.indexOf(idx)===-1;
     if(acertou)certas++;
+    if(!estado.porMateria[q.m])estado.porMateria[q.m]={feitas:0,acertos:0};
     estado.porMateria[q.m].feitas++;
-    estado.porAssunto[q.m][q.t].feitas++;
+    garantirPorAssunto(q.m,q.t).feitas++;
     if(acertou){
       estado.porMateria[q.m].acertos++;
-      estado.porAssunto[q.m][q.t].acertos++;
+      garantirPorAssunto(q.m,q.t).acertos++;
     }
     registrarRespostaCompleta(idx,resposta,acertou,eraNova,
       sessaoSimulado,"simulado",null,i+1);
@@ -15025,7 +15628,7 @@ function montarResolucoesSimulado(){
     q.a.forEach(function(texto,j){
       var linha=document.createElement("div");linha.className="alt-linha";
       var alt=document.createElement("div");
-      alt.className="alt ce"+(j===q.c?" certa":(j===resposta?" errada":""));
+      alt.className=classeAlternativa(q)+(j===q.c?" certa":(j===resposta?" errada":""));
       alt.innerHTML='<span class="radio" aria-hidden="true">'+
         (j===q.c?svgIcone('<path d="M20 6 9 17l-5-5"/>'):
           (j===resposta?svgIcone('<path d="M18 6 6 18M6 6l12 12"/>'):""))+
@@ -15318,13 +15921,36 @@ var ASSUNTOS_PLANO=[
  [{t:0,assunto:"Princípios da Administração Pública",peso:2},{t:1,assunto:"Atos administrativos",peso:2}]
 ];
 var RODIZIO_MATERIAS=[3,2,0,1,4,5];
+function rodizioMateriasAtuais(){
+  if(ehConcursoINSS())return RODIZIO_MATERIAS;
+  var cache=cacheConcurso[concursoAtivoSlug()];
+  return cache?cache.rodizio:RODIZIO_MATERIAS;
+}
+function materiasPlanoAtuais(){
+  var vistas=[],saida=[];
+  rodizioMateriasAtuais().forEach(function(m){
+    if(!vistas[m]){vistas[m]=1;saida.push(m)}
+  });
+  return saida;
+}
 function missaoDoPasso(passo){
   if(typeof passo!=="number"||passo>=TOTAL_MISSOES)return null;
-  var total=RODIZIO_MATERIAS.length;
-  var m=RODIZIO_MATERIAS[((passo%total)+total)%total];
+  if(!ehConcursoINSS()&&META_CONCURSOS&&
+     !ASSUNTOS_PLANO[rodizioMateriasAtuais()[0]])
+    construirCacheConcursos();
+  var rodizio=rodizioMateriasAtuais();
+  var total=rodizio.length;
+  var vaga=((passo%total)+total)%total;
+  var m=rodizio[vaga];
   var volta=Math.floor(passo/total);
-  var lista=ASSUNTOS_PLANO[m];
-  var item=lista[((volta%lista.length)+lista.length)%lista.length];
+  var lista=ASSUNTOS_PLANO[m]||[{t:0,assunto:MATERIAS[m].nome,peso:2}];
+  // INSS: ordem de sempre. Outro concurso: a vaga desloca o
+  // assunto, para materia repetida no rodizio nao repetir o
+  // mesmo assunto no mesmo dia.
+  var indiceItem=ehConcursoINSS()
+    ?((volta%lista.length)+lista.length)%lista.length
+    :(((volta+vaga)%lista.length)+lista.length)%lista.length;
+  var item=lista[indiceItem];
   return missaoPlano(m,item.t,item.assunto,detalheDe(m,item.t,item.assunto).sub.map(function(x){return x[0]}),item.peso||2);
 }
 var MISSOES=[];
@@ -15943,6 +16569,11 @@ var PRI_MATERIAS=[
  {m:5,nome:"Noções de Direito Administrativo"},
  {m:3,nome:"Conhecimentos Específicos",sub:"Legislação Previdenciária"}
 ];
+function priMateriasAtuais(){
+  if(ehConcursoINSS())return PRI_MATERIAS;
+  var cache=cacheConcurso[concursoAtivoSlug()];
+  return cache?cache.priMaterias:PRI_MATERIAS;
+}
 function prioridadesPlano(){
   var pri=estado.plano&&estado.plano.prioridades;
   if(!pri||typeof pri!=="object")return{materias:{},assuntos:{}};
@@ -16002,7 +16633,7 @@ function passoEfetivo(base,excluirMateria){
   if(livre===null)return null;
   var missao=missaoDoPasso(livre);
   if(!missao)return null;
-  var focos=PRI_MATERIAS.map(function(x){return x.m}).filter(function(m){
+  var focos=priMateriasAtuais().map(function(x){return x.m}).filter(function(m){
     return materiaFoco(m)&&m!==excluirMateria;
   });
   // Foco ganha mais espaco sem comer tudo: a cada 3 dias de
@@ -16038,7 +16669,7 @@ function passoEfetivo(base,excluirMateria){
 // tempo sem estudar a materia no plano. So sugere; quem aplica
 // e a pessoa, no botao, e ainda confirma no Salvar plano.
 function sugestaoPrioriza(rascunho){
-  var importancia={3:3,0:2,5:2,4:1,1:1,2:1};
+  var importancia=ehConcursoINSS()?{3:3,0:2,5:2,4:1,1:1,2:1}:{};
   var ultimoDiaMateria={};
   var feitos=estado.plano&&estado.plano.feitosPorDia||{};
   Object.keys(feitos).forEach(function(data){
@@ -16049,11 +16680,12 @@ function sugestaoPrioriza(rascunho){
     });
   });
   var melhor=null;
-  PRI_MATERIAS.forEach(function(item){
+  priMateriasAtuais().forEach(function(item){
     var m=item.m;
     if(rascunho.materias[m]==="pausar")return;
     var pontos=importancia[m]||1,motivos=[];
-    if(m===3)motivos.push("mais peso no edital");
+    if(ehConcursoINSS()&&m===3)motivos.push("mais peso no edital");
+    if(!ehConcursoINSS()&&priMateriasAtuais()[0]&&priMateriasAtuais()[0].m===m)motivos.push("é a matéria que mais cai no seu concurso");
     var pm=estado.porMateria&&estado.porMateria[m];
     if(pm&&pm.feitas>=5){
       var taxa=(pm.feitas-pm.acertos)/pm.feitas;
@@ -16143,7 +16775,7 @@ function montarPrioriza(){
     return nota;
   }
   var lista=el("div","pri-lista");
-  PRI_MATERIAS.forEach(function(item){
+  priMateriasAtuais().forEach(function(item){
     var m=item.m,valor=priRascunho.materias[m]||"normal";
     var aberta=priMateriaAberta===m;
     var cardM=el("div","pri-materia"+(aberta?" aberta":""));
@@ -16179,7 +16811,7 @@ function montarPrioriza(){
     if(valor==="pausar")cardM.appendChild(notaSalvo());
     if(aberta){
       var assuntos=el("div","pri-assuntos");
-      ASSUNTOS_PLANO[m].forEach(function(assuntoItem){
+      (ASSUNTOS_PLANO[m]||[]).forEach(function(assuntoItem){
         var chave=m+"|"+assuntoItem.assunto;
         var valorA=priRascunho.assuntos[chave]||"normal";
         var linha=el("div","pri-assunto");
@@ -16197,7 +16829,7 @@ function montarPrioriza(){
     lista.appendChild(cardM);
   });
   caixa.appendChild(lista);
-  var ativas=PRI_MATERIAS.filter(function(item){
+  var ativas=priMateriasAtuais().filter(function(item){
     return priRascunho.materias[item.m]!=="pausar";
   }).length;
   if(!ativas)
@@ -16951,6 +17583,46 @@ function indicesClassificados(m,assunto,somenteNovas){
   });
 }
 function filaDaMissao(missao,alvo){
+  if(!ehConcursoINSS()){
+    // Proprias do assunto, extras do mesmo assunto, depois
+    // proprias da materia. Sem fingir assunto onde nao ha.
+    var reservadasNovo=(estado.simulado?estado.simulado.fila:[])
+      .concat(pendentesSuspensas())
+      .concat(pendentesDe(estado.fila,estado.pos,estado.escolhaAtual));
+    function poolNovo(propria,mesmoAssunto,somenteNovas){
+      var saida=[];
+      QUESTOES.forEach(function(q,i){
+        if(q.oculta||q.m!==missao.m)return;
+        if(mesmoAssunto&&missao.t!==null&&missao.t!==undefined&&
+           q.t!==missao.t)return;
+        if(propria?!questaoPropriaAtivo(q,i):!questaoExtraAtivo(q,i))
+          return;
+        if(reservadasNovo.indexOf(i)!==-1)return;
+        if(somenteNovas&&estado.respondidas.indexOf(i)!==-1)return;
+        saida.push(i);
+      });
+      return saida;
+    }
+    var filaNovo=[];
+    [poolNovo(true,true,true),poolNovo(false,true,true),
+     poolNovo(true,false,true)].forEach(function(lista){
+      lista.forEach(function(i){
+        if(filaNovo.length<alvo&&filaNovo.indexOf(i)===-1)
+          filaNovo.push(i);
+      });
+    });
+    if(filaNovo.length)
+      return{indices:filaNovo,novas:filaNovo.length,refacao:false,
+        classificada:true};
+    var refazerNovo=poolNovo(true,true,false)
+      .concat(poolNovo(false,true,false))
+      .concat(poolNovo(true,false,false));
+    var unicasNovo=[];
+    refazerNovo.forEach(function(i){
+      if(unicasNovo.indexOf(i)===-1)unicasNovo.push(i);
+    });
+    return{indices:unicasNovo.slice(0,alvo),novas:0,refacao:true};
+  }
   var doConteudo=indicesClassificados(missao.m,missao.assunto,true);
   var daDisciplina=indicesClassificados(missao.m,null,true);
   if(doConteudo.length){
@@ -16992,7 +17664,7 @@ function textoQtdMissao(fila,alvo){
     if(temProduzida)return fila.novas+(fila.novas===1?" questão nova":" questões novas")+", Certo ou Errado, com questão produzida marcada como produzida. Sem questão nova classificada nesta disciplina, elas não medem só este conteúdo.";
     return fila.novas+(fila.novas===1?" questão real nova":" questões reais novas")+" das 9 provas do INSS, Certo ou Errado. Sem questão nova classificada nesta disciplina, elas não medem só este conteúdo.";
   }
-  return fila.novas+(fila.novas===1?" questão nova":" questões novas")+", Certo ou Errado."+(fila.novas<alvo?" O padrão estabelecido é de "+alvo+" questões.":"");
+  return fila.novas+(fila.novas===1?" questão nova":" questões novas")+(ehConcursoINSS()?", Certo ou Errado.":", no formato da prova.")+(fila.novas<alvo?" O padrão estabelecido é de "+alvo+" questões.":"");
 }
 function botaoSaida(texto,acao){
   var b=el("button","",texto);
@@ -17125,7 +17797,7 @@ function proximoBloco(){
       // Conteúdo novo só quando firme: erro recente pendente volta
       // para o reforço, sem travar o plano nem virar cobrança.
       if(recentes.length)return blocoReforco();
-      var missao=MISSOES[plano.missaoAtual];
+      var missao=missaoDoPasso(plano.missaoAtual);
       var fila=filaDaMissao(missao,10);
       if(!fila.indices.length)return null;
       return{tipoBloco:"proximo-assunto",missao:plano.missaoAtual,indices:fila.indices,refacao:fila.refacao,
@@ -17210,7 +17882,7 @@ function anexarOpcoesDiaFechado(caixa,info,confirmando,redesenhar,origem){
       // nem abre a atividade do próximo dia.
       if(estado.fila.length>0&&estado.pos<estado.fila.length){mostrarQuestao();ir("questao");return}
       estado.baseAtual="questoes";
-      var missaoFeita=MISSOES[info.missao];
+      var missaoFeita=missaoDoPasso(info.missao);
       var filaLivre=(info.tipo==="revisao-dia"||info.tipo==="revisao-semana")?{indices:[]}:filaDaMissao(missaoFeita,10);
       if(filaLivre.indices.length)comecar(filaLivre.indices.slice(),null);
       else{salvar();ir("estudar")}
@@ -17320,9 +17992,21 @@ var EDITAL_MATERIAS=[
 ];
 var editalVista="mapa",editalMateriaAtual=null,editalBusca="";
 var editalTeste=[],editalFocarTitulo=false;
+function editalMateriasAtuais(){
+  if(ehConcursoINSS())return EDITAL_MATERIAS;
+  var cache=cacheConcurso[concursoAtivoSlug()];
+  if(!cache)return[];
+  // Mapa com as 6 materias de maior incidencia; a lista e o
+  // filtro continuam com todas as materias do concurso.
+  return cache.materias.slice(0,6).map(function(m){
+    return{id:"materia-"+m,nome:MATERIAS[m].nome,m:m,
+      icone:MATERIAS[m].icone};
+  });
+}
 function materiaEdital(id){
-  for(var i=0;i<EDITAL_MATERIAS.length;i++)
-    if(EDITAL_MATERIAS[i].id===id)return EDITAL_MATERIAS[i];
+  var atuais=editalMateriasAtuais();
+  for(var i=0;i<atuais.length;i++)
+    if(atuais[i].id===id)return atuais[i];
   return null;
 }
 function testeConcluidaEdital(id){return editalTeste.indexOf(id)!==-1}
@@ -17378,10 +18062,20 @@ function dadosConteudoEdital(mat,item,rec){
   // questao (disciplina e, quando o assunto casa, conteudo):
   // questao sem classificacao nao entra forcada em item
   // nenhum, e o mapa nao mostra zero falso.
-  var indices=indicesClassificados(m,item.assunto,false)
-    .filter(function(i){return !QUESTOES[i].produzida});
-  if(!indices.length)indices=indicesClassificados(m,null,false)
-    .filter(function(i){return !QUESTOES[i].produzida});
+  var indices;
+  if(ehConcursoINSS()){
+    indices=indicesClassificados(m,item.assunto,false)
+      .filter(function(i){return !QUESTOES[i].produzida});
+    if(!indices.length)indices=indicesClassificados(m,null,false)
+      .filter(function(i){return !QUESTOES[i].produzida});
+  }else{
+    indices=[];
+    QUESTOES.forEach(function(q,i){
+      if(q.oculta||q.m!==m)return;
+      if(item.t!==null&&item.t!==undefined&&q.t!==item.t)return;
+      if(questaoVisivelAtivo(q,i))indices.push(i);
+    });
+  }
   var conjunto={};
   indices.forEach(function(i){
     conjunto[i]=1;total++;
@@ -17597,7 +18291,7 @@ function renderMapaEdital(caixa,matAtual,rec){
         conteudo:true,acao:function(){abrirFolhaEdital(matAtual,d.item)}};
     });
   }else{
-    itens=EDITAL_MATERIAS.map(function(mat){
+    itens=editalMateriasAtuais().map(function(mat){
       return{mat:mat,dados:dadosMateriaEdital(mat,rec),nome:mat.nome,
         icone:mat.icone,conteudo:false,
         acao:function(){abrirMateriaEdital(mat.id)}};
@@ -17651,7 +18345,7 @@ function renderListaEdital(caixa,matAtual,rec){
         function(){abrirFolhaEdital(matAtual,d.item)}));
     });
   }else{
-    EDITAL_MATERIAS.forEach(function(mat){
+    editalMateriasAtuais().forEach(function(mat){
       var dados=dadosMateriaEdital(mat,rec);
       if(combina(mat.nome)){
         achou++;
@@ -17712,10 +18406,10 @@ function pintarTesteEdital(){
   });
   var status=$("ed-teste-status");
   if(status)status.textContent=editalTeste.length+" de "+
-    EDITAL_MATERIAS.length+" concluídas na simulação";
+    editalMateriasAtuais().length+" concluídas na simulação";
   var concluir=$("ed-teste-concluir");
   if(concluir){
-    concluir.disabled=editalTeste.length>=EDITAL_MATERIAS.length;
+    concluir.disabled=editalTeste.length>=editalMateriasAtuais().length;
     concluir.textContent=concluir.disabled?
       "Simulação concluída":"Concluir próxima";
     concluir.setAttribute("aria-label",concluir.disabled?
@@ -17747,7 +18441,7 @@ function montarEdital(){
   var titulo=el("h2","",matAtual?matAtual.nome:"Edital");
   titulo.id="edital-titulo";titulo.tabIndex=-1;
   cabeca.appendChild(titulo);
-  cabeca.appendChild(el("p","ed-referencia","Referência: edital de 2022"));
+  cabeca.appendChild(el("p","ed-referencia",ehConcursoINSS()?"Referência: edital de 2022":"Matérias que mais caem no banco do seu concurso"));
   cabeca.appendChild(el("p","ed-subtitulo",matAtual?
     "Conteúdos desta disciplina, um nível por vez.":
     "Mapa completo do concurso, um nível por vez."));
@@ -17836,7 +18530,7 @@ function resolverQuestoesEdital(mat,item){
 }
 function filtrarQuestoesEdital(mat,item){
   var nomeMateria=mat.m===null?"Ética no Serviço Público":
-    MATERIA_EDITAL_DA_MISSAO[mat.m];
+    ehConcursoINSS()?MATERIA_EDITAL_DA_MISSAO[mat.m]:MATERIAS[mat.m].nome;
   estado.filtroMateriasSel=nomeMateria?[nomeMateria]:[];
   estado.filtroAssuntosSel=[];
   estado.filtroSituacaoSel="todas";
@@ -18355,7 +19049,7 @@ function montarPlano(confirmandoAdiantar){
         botao:"Visualizar o dia"};
     }
   }else{
-    var missao=MISSOES[plano.missaoAtual];
+    var missao=missaoDoPasso(plano.missaoAtual);
     // Revisão semanal (padrão de 22/12/2026): no dia de revisão
     // escolhido, a atividade vira revisão do conteúdo da semana inteira,
     // sem conteúdo novo e sem depender de erro guardado. Revisão já
@@ -19718,14 +20412,14 @@ var entradaEditandoResumo=false;
 var filaPassosMontarPlano=null;
 var querPlanoAntesMontar=null;
 var origemConfirmacaoPlano=null;
-var CONCURSOS_ENTRADA=[
-  {valor:"INSS",nome:"INSS",cor:"var(--azul)",
-   icone:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/>',
-   kitsu:"Vou preparar o aplicativo para o edital do INSS."},
-  {valor:"outro",nome:"Outro concurso (em breve)",cor:"var(--cinza)",
-   icone:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/>',
-   kitsu:"Outros concursos serão adicionados em breve."}
-];
+var CONCURSOS_ENTRADA=CONCURSOS_INFO.map(function(info){
+  return{valor:info.slug,nome:info.nomeInteiro,
+    detalhe:fmtNumero(info.proprias)+" questões reais"+
+      (info.extras?" · "+fmtNumero(info.extras)+" de outros concursos":""),
+    cor:"var(--azul)",
+    icone:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/>',
+    kitsu:"Vou preparar o aplicativo para o concurso "+info.nome+"."};
+});
 var NIVEIS_ENTRADA=[
   {valor:"nao-comecei",nome:"Ainda não comecei.",cor:"var(--azul)",
    icone:'<path d="M12 21c-4 0-7-3-7-7 0-5 4-9 7-11 3 2 7 6 7 11 0 4-3 7-7 7z"/><path d="M12 21v-8"/>',
@@ -19797,7 +20491,7 @@ function nomeEntradaApp(){
   return ent.nome.trim().split(/\s+/)[0];
 }
 function passoEntradaRespondido(ent,passo){
-  if(passo===0)return ent.concurso==="INSS";
+  if(passo===0)return slugConcursoValido(ent.concurso);
   if(passo===1)return !!ent.nivel;
   if(passo===2)return ent.querPlano!==null&&ent.querPlano!==undefined;
   if(passo===3)return !!ent.tempo;
@@ -19826,11 +20520,52 @@ function primeiroPassoIncompletoEntrada(ent){
 function totalPerguntasEntrada(ent){
   return ent.querPlano===true?8:3;
 }
+function montarListaMeuConcurso(){
+  var lista=$("lista-meu-concurso");if(!lista)return;
+  lista.innerHTML="";
+  CONCURSOS_INFO.forEach(function(info){
+    var atual=info.slug===concursoAtivoSlug();
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="meu-concurso-opcao"+(atual?" atual":"");
+    b.setAttribute("aria-pressed",atual?"true":"false");
+    var textos=document.createElement("span");
+    var nome=document.createElement("span");nome.className="nome";
+    nome.textContent=info.nomeInteiro;
+    var qtd=document.createElement("span");qtd.className="qtd";
+    qtd.textContent=fmtNumero(info.proprias)+" questões reais"+
+      (info.extras?" \u00b7 "+fmtNumero(info.extras)+
+        " de outros concursos":"");
+    textos.appendChild(nome);textos.appendChild(qtd);
+    b.appendChild(textos);
+    if(atual){
+      var selo=document.createElement("span");
+      selo.className="selo-atual";selo.textContent="Atual";
+      b.appendChild(selo);
+    }
+    b.addEventListener("click",function(){
+      if(atual)return;
+      b.disabled=true;
+      trocarConcurso(info.slug,function(){
+        montarListaMeuConcurso();
+        montarEntradaConfig();
+        atualizarTextosConcurso();
+        atualizarTopo();
+        mostrarToast("Agora o seu concurso é "+info.nome+
+          ". O progresso do outro ficou guardado.","ok");
+      });
+    });
+    lista.appendChild(b);
+  });
+  var sub=$("meu-concurso-sub");
+  if(sub)sub.textContent=nomeConcursoAtivo()+
+    " \u00b7 trocar sem apagar o progresso";
+}
 function montarEntradaConfig(){
   var sub=$("entrada-config-sub");
   var ent=estado.entradaApp;
   if(sub)sub.textContent=ent&&ent.concluida
-    ?(ent.concurso||"INSS")+" · "+(rotuloEntrada(NIVEIS_ENTRADA,ent.nivel)||"")+
+    ?(ent.concurso?concursoInfo(ent.concurso).nome:"INSS")+" · "+(rotuloEntrada(NIVEIS_ENTRADA,ent.nivel)||"")+
       (ent.querPlano&&ent.tempo?" · "+rotuloTempoPlano(ent.tempo)+" por dia":"")+
       (ent.querPlano&&(ent.materiasPorDia===1||ent.materiasPorDia===2)
         ?" · "+ent.materiasPorDia+(ent.materiasPorDia===2?" matérias":" matéria")+" por dia":"")+
@@ -19934,6 +20669,16 @@ function sairEntradaApp(){
 }
 function concluirEntradaApp(){
   var ent=garantirEntradaApp();
+  if(ent.concurso&&ent.concurso!==concursoAtivoSlug()){
+    // Escolheu outro concurso nas perguntas: troca guardando
+    // o atual e trazendo o dele, com as respostas da entrada.
+    var respostas=JSON.parse(JSON.stringify(ent));
+    trocarConcurso(ent.concurso,function(){
+      estado.entradaApp=Object.assign({},estado.entradaApp,respostas);
+      concluirEntradaApp();
+    });
+    return;
+  }
   var jaConcluida=ent.concluida;
   ent.concluida=true;
   ent.aberta=false;ent.retomar=false;
@@ -20274,12 +21019,13 @@ function renderEntradaApp(){
     perguntaOpcoes(CONCURSOS_ENTRADA,ent.concurso,function(op){
       ent.concurso=op.valor;
       mostrarMsgKitsu(op.kitsu,true);
-      liberarContinuar(op.valor==="INSS",
-        op.valor==="INSS"?"":"Escolha o INSS para continuar agora.");
+      liberarContinuar(true,"");
+      // Meta so sob demanda: escolher outro concurso ja
+      // comeca a baixar o indice dele.
+      if(op.valor!=="inss")carregarMetaConcursos().catch(function(){});
     },atualConcurso?atualConcurso.kitsu:"");
-    prepararContinuar("Continuar",ent.concurso==="INSS",
-      ent.concurso==="outro"?"Escolha o INSS para continuar agora."
-        :"Escolha o concurso para continuar.",avancar);
+    prepararContinuar("Continuar",slugConcursoValido(ent.concurso),
+      "Escolha o concurso para continuar.",avancar);
   }else if(ent.passo===1){
     fala("assets/kitsu-r-escada.webp","Kitsu subindo uma escada",
       "Quanto você já estudou para este concurso?",
@@ -20454,7 +21200,7 @@ function renderEntradaApp(){
       ?ent.dataProva.slice(8,10)+"/"+ent.dataProva.slice(5,7)+"/"+ent.dataProva.slice(0,4)
       :"Ainda não sei";
     var linhas=[
-      {passo:0,rotulo:"Concurso",valor:ent.concurso||"Não informado",
+      {passo:0,rotulo:"Concurso",valor:ent.concurso?concursoInfo(ent.concurso).nomeInteiro:"Não informado",
        cor:"var(--azul)",icone:CONCURSOS_ENTRADA[0].icone},
       {passo:1,rotulo:"Quanto você já estudou",
        valor:rotuloEntrada(NIVEIS_ENTRADA,ent.nivel)||"Não informado",
@@ -20513,6 +21259,17 @@ function renderEntradaApp(){
   }
   if(titulo)titulo.focus({preventScroll:true});
 }
+$("btn-meu-concurso-config").addEventListener("click",function(){
+  var corpo=$("config-meu-concurso-corpo");
+  var abrir=corpo.hidden;
+  corpo.hidden=!abrir;
+  this.setAttribute("aria-expanded",abrir?"true":"false");
+  if(abrir){
+    montarListaMeuConcurso();
+    carregarMetaConcursos().then(montarListaMeuConcurso)
+      .catch(function(){});
+  }
+});
 $("btn-entrada-config").addEventListener("click",function(){
   abrirEntradaApp(null,"configuracoes");
 });
@@ -20707,7 +21464,7 @@ function nomesConteudos(lista){
 }
 function aplicarSelos(info){
   if((info.tipo==="missao"||info.tipo==="validacao")&&
-     missaoSemQuestoesProprias(MISSOES[info.missao]))return;
+     missaoSemQuestoesProprias(missaoDoPasso(info.missao)))return;
   (info.conteudosNaoFirmes||[]).forEach(tirarSelo);
   (info.conteudosFirmes||[]).forEach(marcarFirme);
   (info.conteudosDominados||[]).forEach(marcarDominado);
@@ -20888,7 +21645,7 @@ function finalizarMissaoPlano(info){
   // O dia fecha aqui: guarda o placar para a tela de dia concluído e
   // encerra qualquer adiantamento. A próxima atividade só abre no próximo
   // dia de estudo, ou hoje de novo só com nova confirmação de adiantar.
-  if(missaoSemQuestoesProprias(MISSOES[info.missao])){
+  if(missaoSemQuestoesProprias(missaoDoPasso(info.missao))){
     info.conteudosFirmes=[];info.conteudosNaoFirmes=[];
   }
   plano.ultimoDia={data:hoje,total:info.total||0,acertos:info.acertos||0,missao:info.missao,tipo:info.tipo,
@@ -20944,7 +21701,7 @@ function filaValidacao(info){
   // Até 5 questões novas só dos tópicos errados, rodando entre eles.
   // Sem questão nova desses tópicos neste esboço, refaz as erradas,
   // rotulado como refação. Respondida nunca volta como nova.
-  var missao=MISSOES[info.missao],ts=[];
+  var missao=missaoDoPasso(info.missao),ts=[];
   (info.erradas||[]).forEach(function(idx){
     var t=QUESTOES[idx].t;
     if(ts.indexOf(t)===-1)ts.push(t);
@@ -21269,7 +22026,7 @@ function renderDiagnostico(info){
   window.scrollTo(0,0);
   var caixa=$("concluir-conteudo");
   caixa.innerHTML="";
-  var missao=MISSOES[info.missao];
+  var missao=missaoDoPasso(info.missao);
   var topo=el("div","diag-topo");
   var img=el("img");img.src="assets/kitsu-r-binoculos.webp";img.alt="Kitsu com binóculos, olhando o diagnóstico";
   topo.appendChild(img);
@@ -21340,7 +22097,7 @@ function fecharMissaoSemReforco(info){
   fecharMissao(info);
 }
 function renderMissaoPergunta(info){
-  var missao=MISSOES[info.missao];
+  var missao=missaoDoPasso(info.missao);
   renderPerguntaReforco(info,MATERIAS[missao.m].nome+" \u00b7 "+missao.assunto,
     info.valAcertos,info.valTotal,
     function(){
@@ -21357,7 +22114,7 @@ function renderMissaoEstudoReforco(info){
   window.scrollTo(0,0);
   var caixa=$("concluir-conteudo");
   caixa.innerHTML="";
-  var missao=MISSOES[info.missao];
+  var missao=missaoDoPasso(info.missao);
   var topo=el("div","diag-topo");
   var img=el("img");img.src="assets/kitsu-r-lendo-livro.webp";img.alt="Kitsu lendo um livro";
   topo.appendChild(img);
@@ -21692,7 +22449,7 @@ function renderResultadoRevisaoRapida(info){
   window.scrollTo(0,0);
   var caixa=$("concluir-conteudo");
   caixa.innerHTML="";
-  var missao=MISSOES[info.missao];
+  var missao=missaoDoPasso(info.missao);
   var topo=el("div","diag-topo");
   var img=el("img");
   img.src=(info.revisaoRapidaAcertos>=info.revisaoRapidaTotal)?
@@ -21795,7 +22552,7 @@ function conteudosDaSemana(){
   // da selo a ele. Erro real do Caderno entra abaixo.
   var desde=typeof plano.missoesDesdeRevisao==="number"?plano.missoesDesdeRevisao:Math.max(0,plano.concluidas.length-6);
   plano.concluidas.slice(desde).forEach(function(i){
-    var missao=MISSOES[i];
+    var missao=missaoDoPasso(i);
     if(!missao||missao.t===null)return;
     adicionar(missao.m,missao.t,8,"semana");
   });
@@ -21803,7 +22560,7 @@ function conteudosDaSemana(){
   // semana passada, retrasada e esfriando, peso caindo.
   plano.concluidas.slice(0,desde).slice().reverse()
   .forEach(function(i,posicao){
-    var missao=MISSOES[i];
+    var missao=missaoDoPasso(i);
     if(!missao||missao.t===null)return;
     if(posicao<6)adicionar(missao.m,missao.t,4,"semana-passada");
     else if(posicao<12)adicionar(missao.m,missao.t,2,"retrasada");
@@ -21813,7 +22570,7 @@ function conteudosDaSemana(){
   // semanal para confirmação: só vira Dominado acertando aqui, com
   // questoes do proprio conteudo.
   (plano.aguardandoConfirmacao||[]).forEach(function(i){
-    var missao=MISSOES[i];
+    var missao=missaoDoPasso(i);
     if(!missao||missao.t===null)return;
     adicionar(missao.m,missao.t,10,"semana");
   });
@@ -21844,9 +22601,10 @@ function conteudosDaSemana(){
   });
   if(!lista.length){
     // Sem atividade concluída ainda: vale o que a pessoa já respondeu.
-    MATERIAS.forEach(function(mat,m){
-      mat.conteudos.forEach(function(_,t){
-        if(estado.porAssunto[m][t].feitas>0)adicionar(m,t,4,"semana");
+    materiasPlanoAtuais().forEach(function(m){
+      (ASSUNTOS_PLANO[m]||[]).forEach(function(item){
+        if(item.t!==null&&leituraPorAssunto(m,item.t).feitas>0)
+          adicionar(m,item.t,4,"semana");
       });
     });
   }
@@ -21856,12 +22614,12 @@ function conteudosDaSemana(){
 function pesoDoConteudo(c){
   // Aguardando confirmação tem prioridade na fila da revisão.
   var aguardando=(estado.plano.aguardandoConfirmacao||[]).some(function(i){
-    var missao=MISSOES[i];
+    var missao=missaoDoPasso(i);
     return missao&&missao.m===c.m&&missao.t===c.t;
   });
   if(aguardando)return 10+(c.pesoFila||0);
   var noCaderno=estado.erros.filter(function(idx){return QUESTOES[idx].m===c.m&&QUESTOES[idx].t===c.t}).length;
-  var desempenho=estado.porAssunto[c.m][c.t];
+  var desempenho=leituraPorAssunto(c.m,c.t);
   var errouAntes=desempenho.feitas-desempenho.acertos>0?1:0;
   // Peso da faixa da semana (semana maior, esfriando menor)
   // somado ao risco do conteúdo.
@@ -22038,7 +22796,7 @@ function finalizarRevisao(info){
   (info.conteudosDominados||[]).concat(info.conteudosFirmes||[],info.conteudosNaoFirmes||[])
     .forEach(function(c){avaliados[c.m+"-"+c.t]=1});
   plano.aguardandoConfirmacao=(plano.aguardandoConfirmacao||[]).filter(function(i){
-    var missao=MISSOES[i];
+    var missao=missaoDoPasso(i);
     if(!missao)return false;
     if(missao.t!==null)return !avaliados[missao.m+"-"+missao.t];
     return !MATERIAS[missao.m].conteudos.every(function(_,t){return avaliados[missao.m+"-"+t]});
@@ -22263,7 +23021,7 @@ function renderConcluir(info,confirmandoAdiantar){
     placar.appendChild(el("b","",info.acertos+"/"+info.total));
     topo.appendChild(placar);
   }
-  var missaoConcluida=MISSOES[info.missao];
+  var missaoConcluida=missaoDoPasso(info.missao);
   if(missaoConcluida&&info.tipo!=="bloco"){
     topo.appendChild(el("div","concluido-assunto",MATERIAS[missaoConcluida.m].nome+" · "+missaoConcluida.assunto));
   }
@@ -23879,6 +24637,7 @@ if(!estado.fila.length&&estado.suspensas.length)restaurarSuspensa();
 // Plano ja montado se ajeita sozinho ao abrir: rodizio da semana
 // certo, sem apagar progresso nem questoes ja feitas.
 if(estado.plano)sincronizarRodizio();
+atualizarTextosConcurso();
 montarTreino();
 atualizarTopo();
 // Ajuste recarregado no meio (tela do ajuste aberta ao fechar ou

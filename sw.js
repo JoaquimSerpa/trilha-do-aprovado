@@ -23,12 +23,17 @@
    Este arquivo e o par do sw.js publicado no trilha-teste; a
    unica diferenca e a lista de guardar, que aqui aponta para
    os icones PNG que ja moram em assets/ no esboco. */
-var VERSAO = "trilha-0.1-v9";
+var VERSAO = "trilha-0.1-v10";
 var COPIA = VERSAO + "-copia";
 var GUARDAR = ["./", "./manifest.webmanifest", "./assets/manifest.webmanifest",
   "./assets/icone-app-192.png", "./assets/icone-app-512.png",
   "./assets/icone-app-maskable-512.png", "./assets/apple-touch-icon.png",
-  "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
+  "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png",
+  "./assets/dados/prova-2003.json","./assets/dados/prova-2008.json",
+  "./assets/dados/prova-2015-2016.json","./assets/dados/prova-2022-guarulhos.json",
+  "./assets/dados/prova-2022-nacional.json","./assets/dados/prova-cf-2023.json",
+  "./assets/dados/prova-cf-2024.json","./assets/dados/prova-cf-2025.json",
+  "./assets/dados/prova-cf-2026.json","./assets/dados/produzidas.json"];
 
 self.addEventListener("install", function (evento) {
   evento.waitUntil(

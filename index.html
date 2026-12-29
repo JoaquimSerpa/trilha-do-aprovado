@@ -4863,7 +4863,7 @@ function migrarIndices220(salvo){
 }
 
 // ---------- Estado e progresso ----------
-function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m){return m.conteudos.map(function(){return{feitas:0,acertos:0}})}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,filtroMateriasSel:[],filtroAssuntosSel:[],filtroSituacaoSel:"todas",qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:4,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true}}
+function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m){return m.conteudos.map(function(){return{feitas:0,acertos:0}})}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,filtroMateriasSel:[],filtroAssuntosSel:[],filtroSituacaoSel:"todas",qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:4,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,dono:"",caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true}}
 var estado=estadoInicial();
 
 
@@ -5210,7 +5210,7 @@ function limparSimulado(s,resultado,respondidas){
   if(!s||typeof s!=="object"||!Array.isArray(s.fila)||!s.fila.length)return null;
   var fila=[],ok=true;
   s.fila.forEach(function(idx){
-    if(typeof idx!=="number"||Math.floor(idx)!==idx||!QUESTOES[idx]||fila.indexOf(idx)!==-1)ok=false;
+    if(typeof idx!=="number"||Math.floor(idx)!==idx||!QUESTOES[idx]||QUESTOES[idx].tipo!=="real"||fila.indexOf(idx)!==-1)ok=false;
     else fila.push(idx);
   });
   if(!ok)return null;
@@ -6181,6 +6181,7 @@ function estadoLimpoDe(salvo){
   // geracaoDe limita ao teto sao: gigante, texto, negativa ou
   // fracionaria nao entra como geracao valida (ver TETO_GERACAO).
   novo.geracao=geracaoDe(salvo.geracao);
+  novo.dono=typeof salvo.dono==="string"?salvo.dono.slice(0,128):"";
   if(salvo.plano&&typeof salvo.plano==="object"&&!Array.isArray(salvo.plano)){
     var pl=salvo.plano;
     var puladasPl=Array.isArray(pl.puladas)?pl.puladas.filter(function(i){return typeof i==="number"&&i>=0&&i<67}):[];
@@ -8575,6 +8576,10 @@ function aplicarTextoQuestao(raiz,baseCaixa,enunciado,texto){
 function mostrarQuestao(){
   var idx=estado.fila[estado.pos],q=QUESTOES[idx];
   if(q&&typeof q.q!=="string"){
+    $("enunciado").textContent="Carregando a questão…";
+    $("alternativas").innerHTML="";
+    $("feedback").hidden=true;
+    $("btn-responder").disabled=true;
     comQuestoesCarregadas([idx],function(){
       if(estado.fila[estado.pos]===idx)mostrarQuestao();
     });
@@ -9631,7 +9636,7 @@ function montarConteudoCaderno(){
       enunciado.className="enunciado-curto";enunciado.textContent=q.q;
       textos.appendChild(enunciado);
       var meta=document.createElement("span");meta.className="meta";
-      meta.textContent=String(q.ano);
+      meta.textContent=q.tipo==="produzida"?"Questão produzida · não é de prova":String(q.ano);
       textos.appendChild(meta);
       if(estado.anotacoes[idx]){
         var anot=document.createElement("span");anot.className="anot";
@@ -14200,6 +14205,8 @@ function mostrarQuestaoSimulado(){
   if(!s)return;
   var idx=s.fila[s.pos],q=QUESTOES[idx];
   if(q&&typeof q.q!=="string"){
+    $("sim-enunciado").textContent="Carregando a questão…";
+    $("sim-alternativas").innerHTML="";
     comQuestoesCarregadas([idx],function(){
       if(estado.simulado&&estado.simulado.fila[estado.simulado.pos]===idx)
         mostrarQuestaoSimulado();
@@ -14477,6 +14484,7 @@ function resetarProgresso(){
   // que ja estava guardado neste aparelho.
   var limpoNovo=estadoInicial();
   limpoNovo.geracao=novaGeracao(geracaoAnterior);
+  limpoNovo.dono=(typeof contaUsuario!=="undefined"&&contaUsuario)?contaUsuario.uid:"";
   var nomeGuardado=(typeof contaUsuario!=="undefined"&&contaUsuario&&
       contaUsuario.displayName)||
     (estado.entradaApp&&estado.entradaApp.nome)||"";
@@ -14578,6 +14586,15 @@ function pluralSimulado(n,singular,plural){
 function finalizarSimulado(tempoEncerrado){
   var s=estado.simulado;
   if(!s)return;
+  var faltando=s.fila.filter(function(idx){
+    return typeof QUESTOES[idx].c!=="number"});
+  if(faltando.length){
+    mostrarToast("Carregando as questões do simulado…","info");
+    comQuestoesCarregadas(faltando,function(){
+      if(estado.simulado===s)finalizarSimulado(tempoEncerrado);
+    });
+    return;
+  }
   var usado=tempoEncerrado&&s.config.cronometro?s.totalMs:simUsadoAgora();
   var xpAntes=calcularXP(estado.historicoRespostas);
   var cadernoAntes=estado.erros.slice();
@@ -16893,16 +16910,16 @@ var MATERIA_EDITAL_DA_MISSAO={0:"Língua Portuguesa",
 function termosDoAssunto(assunto){
   var a=String(assunto||"").toLowerCase();
   if(a.indexOf("interpreta")!==-1)return["interpreta"];
-  if(a.indexOf("plural")!==-1)return["plural"];
+  if(a.indexOf("plural")!==-1)return["plural","classes de palavras"];
   if(a.indexOf("sinônimo")!==-1||a.indexOf("antônimo")!==-1)
     return["sinônimo","antônimo","significação","sentido"];
   if(a.indexOf("sequência")!==-1)return["sequência","sequencia"];
-  if(a.indexOf("porcentagem")!==-1)return["porcentagem","percentual"];
+  if(a.indexOf("porcentagem")!==-1)return["porcentag","percentual"];
   if(a.indexOf("windows")!==-1)return["windows"];
   if(a.indexOf("atalho")!==-1)return["atalho"];
   if(a.indexOf("internet")!==-1||a.indexOf("navegador")!==-1)
     return["internet","navegador"];
-  if(a.indexOf("seguridade")!==-1)return["seguridade"];
+  if(a.indexOf("seguridade")!==-1)return["seguridade","origem e evolução","conceituação"];
   if(a.indexOf("segurado")!==-1)return["segurado"];
   if(a.indexOf("inss")!==-1||a.indexOf("estrutura")!==-1)
     return["inss","estrutura","competência"];
@@ -16916,7 +16933,7 @@ function termosDoAssunto(assunto){
   if(a.indexOf("poder")!==-1)return["poder"];
   if(a.indexOf("princípios da administração")!==-1)
     return["princípios da administração","princípios"];
-  if(a.indexOf("atos administrativos")!==-1)return["atos administrativos"];
+  if(a.indexOf("atos administrativos")!==-1)return["ato administrativo","atos administrativos"];
   return[];
 }
 function indicesClassificados(m,assunto,somenteNovas){
@@ -20660,8 +20677,8 @@ function missaoSemQuestoesProprias(missao){
   return !!missao&&missao.t===null;
 }
 function avisoSemQuestoesProprias(missao){
-  return "As questões são reais das 9 provas do INSS e seguem a classificação do edital quando ela existe. "+
-    "Sem classificação correspondente, entram questões reais do banco, sem medir só o conteúdo da atividade; nenhum selo de aprendizado consolidado ou Dominado será registrado por elas.";
+  return "As questões seguem a classificação do edital quando ela existe; questão produzida de treino vem marcada como produzida. "+
+    "Sem classificação correspondente, entram questões do banco, sem medir só o conteúdo da atividade; nenhum selo de aprendizado consolidado ou Dominado será registrado por elas.";
 }
 function niveisPlano(){
   if(!estado.plano.niveis)estado.plano.niveis={};
@@ -22951,6 +22968,20 @@ function juntarProgressoConta(outroBruto,ehBackup){
   var outro=estadoLimpoDe(outroBruto);
   if(!outro)return null;
   if(ehBackup)outro.geracao=estado.geracao;
+  if(!ehBackup&&typeof contaUsuario!=="undefined"&&contaUsuario){
+    if(estado.dono&&estado.dono!==contaUsuario.uid){
+      // Progresso de outra conta neste aparelho: nao mistura e
+      // nao apaga a nuvem de quem entrou. Vale a nuvem inteira.
+      estado=outro;estado.dono=contaUsuario.uid;
+      ultimaTextoSalvo=textoGuardadoConta();salvar();
+      return{excluiu:false,feitasAntes:antes.feitas,
+        feitasDepois:estado.feitas||0,
+        respondidasAntes:antes.respondidas,
+        respondidasDepois:(estado.respondidas||[]).length,
+        entradaRecuperada:!antes.entrada&&!!(estado.entradaApp&&estado.entradaApp.concluida)};
+    }
+    if(!estado.dono)estado.geracao=outro.geracao;
+  }
   var geracaoAntes=estado.geracao;
   var entradaAntes=estado.entradaApp?JSON.parse(JSON.stringify(estado.entradaApp)):null;
   var localAntes=JSON.parse(JSON.stringify(estado));
@@ -22998,6 +23029,8 @@ function juntarProgressoConta(outroBruto,ehBackup){
     var limpo=estadoLimpoDe(estado);
     if(limpo)estado=limpo;
   }
+  if(!ehBackup&&typeof contaUsuario!=="undefined"&&contaUsuario)
+    estado.dono=contaUsuario.uid;
   ultimaTextoSalvo=textoAntes;
   salvar();
   return{excluiu:excluiu,
@@ -23073,7 +23106,9 @@ function sincronizarNuvem(aoEntrar){
         try{nuvem=JSON.parse(dados.estadoTexto)}catch(e){nuvem=null}
       }else if(dados.estado&&typeof dados.estado==="object")nuvem=dados.estado;
       if(nuvem)resumo=juntarProgressoConta(nuvem,false);
-    }
+    }else if(estado.dono&&estado.dono!==contaUsuario.uid){
+      estado=estadoInicial();estado.dono=contaUsuario.uid;salvar();
+    }else estado.dono=contaUsuario.uid;
     contaSincronizando=false;
     pintarDepoisDaNuvem(resumo);
     return enviarNuvemAgora().then(function(ok){
@@ -23304,13 +23339,14 @@ function verificarCodigoLogin(codigo){
     });
   });
 }
-function limparAparelhoDepoisDeSair(geracaoAntes){
+function limparAparelhoDepoisDeSair(geracaoAntes,uidAntes){
   // Nome, e-mail e progresso saem deste aparelho para outra
   // conta nao misturar. A geracao fica a mesma de antes de
   // sair: voltar na mesma conta junta a nuvem de volta, sem
   // o registro limpo parecer exclusao e apagar a nuvem.
   estado=estadoInicial();
   estado.geracao=geracaoAntes||0;
+  estado.dono=uidAntes||"";
   var texto=JSON.stringify(estado);
   try{
     localStorage.setItem(CHAVE,texto);
@@ -23344,7 +23380,7 @@ function sairConta(){
     return (contaAuth?contaAuth.signOut():Promise.resolve()).then(function(){
       contaUsuario=null;
       btn.disabled=false;
-      limparAparelhoDepoisDeSair(geracaoAntes);
+      limparAparelhoDepoisDeSair(geracaoAntes,contaUsuario?contaUsuario.uid:"");
       setContaEstado("Você saiu da conta. O progresso ficou guardado na nuvem e este aparelho foi limpo.");
       montarConta();
       mostrarToast("Você saiu da conta","info");

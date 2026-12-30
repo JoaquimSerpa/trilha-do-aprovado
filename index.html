@@ -3643,9 +3643,6 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 .trilha-atual .rotulo{font-family:var(--fonte-titulo);font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--roxo-texto)}
 .trilha-atual .nome{display:block;font-family:var(--fonte-titulo);font-size:20px;font-weight:800;line-height:1.2;margin-top:3px}
 .trilha-atual .cargo{display:block;color:var(--suave);font-size:14px;font-weight:650;margin-top:2px}
-.trilha-etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.trilha-etiquetas span{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-pilula);padding:6px 11px;font-size:13px;font-weight:750;line-height:1.2}
-.trilha-etiquetas .mais{color:var(--roxo-texto);border-color:var(--roxo-contorno)}
 .trilha-secao{font-family:var(--fonte-titulo);font-size:17px;font-weight:800;margin:20px 0 10px}
 .trilha-opcao{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-card-menor);padding:15px 16px;margin-bottom:10px;color:var(--texto);cursor:pointer;min-height:68px}
 .trilha-opcao:active{transform:translateY(1px)}
@@ -4791,9 +4788,15 @@ function questaoClassificadaAssunto(q){
   return !q.oculta&&!q.produzida&&!!q.classificadaEdital&&
     !!q.materiaEdital&&!!q.conteudoEdital;
 }
-var catalogoAssuntosCache=null;
+var catalogoAssuntosCache=null,catalogoAssuntosChave="";
 function catalogoAssuntosFiltro(){
-  if(catalogoAssuntosCache)return catalogoAssuntosCache;
+  // O catalogo vale so para o concurso ativo com a meta dele ja
+  // carregada. Cache de outro concurso, ou nascido antes da meta
+  // baixar, nunca responde pela lista: era isso que deixava os
+  // assuntos vazios sem aviso ao trocar de concurso.
+  var chave=concursoAtivoSlug()+"|"+(META_CONCURSOS?"meta":"sem-meta");
+  if(catalogoAssuntosCache&&catalogoAssuntosChave===chave)
+    return catalogoAssuntosCache;
   var porMateria={};
   filtroMateriasAtuais().forEach(function(m){porMateria[m.nome]={}});
   QUESTOES.forEach(function(q,idx){
@@ -4802,15 +4805,28 @@ function catalogoAssuntosFiltro(){
     porMateria[q.materiaEdital][q.conteudoEdital]=
       (porMateria[q.materiaEdital][q.conteudoEdital]||0)+1;
   });
-  catalogoAssuntosCache={};
+  var catalogo={};
   filtroMateriasAtuais().forEach(function(m){
-    catalogoAssuntosCache[m.nome]=Object.keys(porMateria[m.nome])
+    catalogo[m.nome]=Object.keys(porMateria[m.nome])
       .map(function(nome){return{nome:nome,total:porMateria[m.nome][nome]}})
       .sort(function(a,b){
         return (b.total-a.total)||a.nome.localeCompare(b.nome,"pt-BR");
       });
   });
-  return catalogoAssuntosCache;
+  // Sem meta de concurso novo, nao guarda: a proxima chamada,
+  // ja com a meta, monta o catalogo de verdade.
+  if(ehConcursoINSS()||META_CONCURSOS){
+    catalogoAssuntosCache=catalogo;
+    catalogoAssuntosChave=chave;
+  }
+  return catalogo;
+}
+// Assunto guardado com o proprio nome da materia nao e assunto
+// separado: e questao ainda sem ligacao fina. Ele nao vira botao
+// repetido na lista; a materia entra inteira e a tela avisa.
+function assuntoGenericoFiltro(materia,conteudo){
+  return normalizarBuscaFiltro(materia)===
+    normalizarBuscaFiltro(conteudo);
 }
 function assuntoExisteFiltro(materia,conteudo){
   if(typeof conteudo!=="string"||!conteudo||conteudo.length>300)
@@ -8546,6 +8562,7 @@ function montarTreino(){
     var achados=[];
     materiasBusca.forEach(function(nomeMateria){
       (catalogo[nomeMateria]||[]).forEach(function(assunto){
+        if(assuntoGenericoFiltro(nomeMateria,assunto.nome))return;
         var nota=notaBuscaAssuntoFiltro(
           nomeMateria,assunto.nome,consultaAssuntos);
         if(nota>=0)achados.push({materia:nomeMateria,
@@ -8604,10 +8621,28 @@ function montarTreino(){
         var lista=document.createElement("div");
         lista.className="filtrar-lista";
         lista.style.marginTop="0";
-        (catalogo[nomeMateria]||[]).forEach(function(assunto){
+        var assuntosMateria=(catalogo[nomeMateria]||[]).filter(
+          function(assunto){
+            return !assuntoGenericoFiltro(nomeMateria,assunto.nome);
+          });
+        assuntosMateria.forEach(function(assunto){
           lista.appendChild(botaoAssuntoFiltro(
             nomeMateria,assunto,false));
         });
+        if(!assuntosMateria.length){
+          var semAssunto=document.createElement("p");
+          semAssunto.className="filtrar-esperando";
+          semAssunto.textContent=!ehConcursoINSS()&&!META_CONCURSOS
+            ?"Carregando os assuntos…"
+            :"Neste concurso, as questões de "+nomeMateria+
+              " ainda não estão separadas por assunto. "+
+              "A matéria entra inteira no filtro.";
+          lista.appendChild(semAssunto);
+          if(!ehConcursoINSS()&&!META_CONCURSOS)
+            carregarMetaConcursos().then(function(){
+              if(telaAtual==="montar")montarTreino();
+            }).catch(function(){});
+        }
         grupo.appendChild(lista);
         caixaAssuntos.appendChild(grupo);
       });
@@ -20656,12 +20691,6 @@ function trilhasAdicionadas(){
   Object.keys(estado.porConcurso||{}).forEach(somar);
   return lista;
 }
-function materiasDoConcurso(slug){
-  if(slug==="inss")return FILTRO_MATERIAS.map(function(m){return m.nome});
-  var cache=cacheConcurso[slug];
-  if(!cache)return null;
-  return cache.materias.map(function(m){return MATERIAS[m].nome});
-}
 function fecharFolhaConcurso(){
   var fundo=$("fundo-concurso");
   if(!fundo.classList.contains("aberta"))return;
@@ -20710,27 +20739,6 @@ function montarFolhaConcurso(modoAdicionar){
     card.appendChild(el("span","cargo",cargoConcurso(atual.slug)+
       " · "+fmtNumero(atual.proprias)+" questões reais"+
       (atual.extras?" · "+fmtNumero(atual.extras)+" de outros concursos":"")));
-    var etiquetas=el("div","trilha-etiquetas");
-    var materias=materiasDoConcurso(atual.slug);
-    if(materias===null){
-      etiquetas.appendChild(el("span","","Carregando as matérias…"));
-      carregarMetaConcursos().then(function(){
-        if($("fundo-concurso").classList.contains("aberta")&&!modoAdicionar)
-          montarFolhaConcurso(false);
-      }).catch(function(){
-        etiquetas.innerHTML="";
-        etiquetas.appendChild(el("span","",
-          "Sem internet para mostrar as matérias agora"));
-      });
-    }else{
-      materias.slice(0,6).forEach(function(nome){
-        etiquetas.appendChild(el("span","",nome));
-      });
-      if(materias.length>6)
-        etiquetas.appendChild(el("span","mais",
-          "+"+(materias.length-6)+(materias.length-6===1?" matéria":" matérias")));
-    }
-    card.appendChild(etiquetas);
     corpo.appendChild(card);
     var outras=trilhasAdicionadas().filter(function(slug){
       return slug!==atual.slug;

@@ -23,7 +23,7 @@
    Este arquivo e o par do sw.js publicado no trilha-teste; a
    unica diferenca e a lista de guardar, que aqui aponta para
    os icones PNG que ja moram em assets/ no esboco. */
-var VERSAO = "trilha-0.1-v13";
+var VERSAO = "trilha-0.1-v14";
 var COPIA = VERSAO + "-copia";
 var GUARDAR = ["./", "./manifest.webmanifest", "./assets/manifest.webmanifest",
   "./assets/icone-app-192.png", "./assets/icone-app-512.png",

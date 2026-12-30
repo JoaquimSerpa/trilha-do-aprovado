@@ -1866,11 +1866,11 @@ html[data-modo-leve="ligado"] button.btn-roxo.rx-premium-conhecer,html.modo-leve
    centrada, como ja era; so o topo compartilhado acompanha a
    largura, para nao pular ao trocar de aba. */
 @media (min-width:900px){
- .app .saudacao{margin-bottom:18px}
- .app .saudacao-titulo{font-size:40px}
- .app .saudacao-frase{font-size:16px;max-width:42ch}
- .app .saudacao-kitsu{width:138px}
- .troca-base{margin-bottom:18px}
+ 
+ 
+ 
+ 
+ 
  .ini-atividade{padding:2px 2px 0;margin-bottom:16px}
  .ini-semana-grade{max-width:640px}
  .ini-dia .circulo{width:34px;height:34px}
@@ -3074,7 +3074,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
  #nav-inicio{order:1}
  #nav-revisao{order:2}
  #nav-edital{order:3}
- #nav-configuracoes{order:4;margin-top:auto}
+ 
  .nav-icone{height:36px;width:36px;flex:none;filter:none;color:var(--suave)}
  .nav-rotulo,.nav-rotulo-config{font-size:17px;font-weight:750;letter-spacing:0;text-align:left;color:var(--texto)}
  .menu__item.active .nav-rotulo,.menu__item.active .nav-rotulo-config{color:var(--roxo-texto);font-weight:800}
@@ -3082,8 +3082,8 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
  /* --- Estrutura: conteudo usa a largura de verdade --- */
  .app{max-width:1280px!important;margin:0 auto;padding:28px 40px 0!important}
  main{padding-bottom:56px}
- .app>.saudacao,.app>.troca-base,.app>.ini-atividade,.app>#ini-estudo-pendente,.app>.aviso-salvar{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}
- .troca-base{max-width:520px!important;margin-left:max(0px,calc((100% - 1120px)/2))!important}
+ .app>.topo-app,.app>.ini-atividade,.app>#ini-estudo-pendente,.app>.aviso-salvar{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}
+ 
  .tela{width:100%;margin-left:auto;margin-right:auto}
  /* Grades de cards: largura toda sem esticar */
  #tela-estudar,#tela-plano,#tela-inicio,#tela-desempenho,#tela-raiox,#tela-ranking,#tela-revisao,#tela-simulado{max-width:1120px}
@@ -3161,11 +3161,11 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     reorganiza o que ja existe, sem card nem dado novo. */
  .app{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:30px;align-items:center;align-content:start}
  .app>.aviso-salvar,.app>.ini-atividade,.app>#ini-estudo-pendente,.app>main{grid-column:1/-1}
- .app>.saudacao{grid-column:1;width:auto;margin-left:0;align-items:center;column-gap:28px}
+ .app>.topo-app{grid-column:1/-1;width:auto;margin-left:0;align-items:center;column-gap:28px}
  /* Kitsu afastado da frase, encostado no lado do botao
     Questoes/Plano e centrado na altura da frase */
- .app .saudacao-kitsu{justify-self:end;align-self:center}
- .app>.troca-base{grid-column:2;width:360px;max-width:360px!important;margin:0 0 18px;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-pilula);padding:4px;box-shadow:var(--flutua)}
+ 
+ .app>.ini-atividade .troca-base{width:360px;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-pilula);padding:4px;box-shadow:var(--flutua)}
  .troca-base button{border-bottom:0;border-radius:var(--raio-pilula);min-height:48px}
  .troca-base button.ativo{background:var(--roxo);color:#fff}
  .troca-base .troca-barrinha{display:none}
@@ -3197,7 +3197,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
  .ini-principal{height:auto}
  #tela-estudar .ini-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
  #tela-estudar .ini-lado{display:contents}
- .app>.troca-base{width:300px;max-width:300px!important}
+ .ini-atividade .troca-base{width:300px}
 }
 /* ===== Pagina inicial do computador: so a ORGANIZACAO do
    arquivo enviado pelo Joaquim (28/12/2026) =====
@@ -3584,6 +3584,93 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 @media (min-width:900px) and (max-width:980px){
  #tela-estudar .ini-pequeno{min-height:164px}
 }
+
+/* ===== Mudancas da noite de 29/12/2026 (pedido do Joaquim) =====
+   Topo com perfil do concurso e Configuracoes, sem saudacao;
+   pilula Questoes/Plano dentro do card de atividade, a direita;
+   folha de troca de concurso; pergunta de concurso com busca;
+   Configuracoes com Aparencia no topo e linhas mais bonitas. */
+.topo-app{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.topo-app[hidden]{display:none}
+.perfil-concurso{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-pilula);padding:7px 14px 7px 7px;min-height:56px;box-shadow:var(--flutua);color:var(--texto);cursor:pointer}
+.perfil-concurso:active{transform:translateY(1px)}
+.perfil-concurso:focus-visible,.btn-config-topo:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.perfil-avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--roxo);color:#fff;display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800;font-size:18px;overflow:hidden}
+.perfil-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.perfil-textos{flex:1;min-width:0}
+.perfil-nome{display:block;font-family:var(--fonte-titulo);font-weight:800;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perfil-cargo{display:block;color:var(--suave);font-size:13px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.perfil-seta{flex:none;color:var(--suave);display:grid;place-items:center}
+.perfil-seta svg{width:20px;height:20px}
+.btn-config-topo{flex:none;display:flex;align-items:center;gap:8px;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-pilula);min-height:56px;padding:7px 16px 7px 12px;box-shadow:var(--flutua);color:var(--texto);font-family:var(--fonte-titulo);font-weight:800;font-size:15px;cursor:pointer}
+.btn-config-topo:active{transform:translateY(1px)}
+.btn-config-topo img{width:30px;height:30px;object-fit:contain;display:block}
+.btn-config-topo.ativa{border-color:var(--roxo-contorno);background:var(--roxo-claro);color:var(--roxo-texto)}
+@media (max-width:430px){.btn-config-topo .rotulo{display:none}.btn-config-topo{padding:7px 12px}}
+/* Atividade semanal vira card nos dois tamanhos, com a pilula
+   Questoes/Plano a direita, alinhada com os cards da direita. */
+.ini-atividade{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-card);padding:16px 18px 14px;margin:0 0 14px;box-shadow:var(--flutua)}
+.ini-atividade-cabeca{display:flex;align-items:flex-start;gap:14px}
+.ini-resumo-semana{flex:1;min-width:0}
+.ini-atividade-topo{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap;text-align:left}
+.ini-semana-numero{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.ini-semana-numero b{font-family:var(--fonte-titulo);font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.ini-semana-numero span{color:var(--suave);font-size:14px;font-weight:700;line-height:1.25}
+.ini-atividade .ini-sequencia{margin-left:0;margin-top:6px}
+.ini-atividade .troca-base{flex:none;width:min(300px,52%);margin:0;background:var(--cartao2);border:1px solid var(--borda);border-radius:var(--raio-pilula);padding:4px}
+.ini-atividade .troca-base button{border-bottom:0;border-radius:var(--raio-pilula);min-height:48px;padding:10px 6px;font-size:15px}
+.ini-atividade .troca-base button.ativo{background:var(--roxo);color:#fff;box-shadow:var(--roxo-flutua-meio)}
+.ini-atividade .troca-barrinha{display:none}
+.ini-atividade .ini-semana{margin-top:14px}
+@media (max-width:560px){
+ .ini-atividade-cabeca{align-items:center}
+ .ini-atividade .troca-base{width:56%}
+ .ini-semana-numero span{max-width:9ch}
+}
+/* Configuracoes: Aparencia primeiro e linhas com respiro. */
+.config-opcoes{display:flex;flex-direction:column}
+.config-aparencia{order:-1;margin-top:0;margin-bottom:16px}
+.config-lista{border-radius:var(--raio-grande)}
+.config-linha{min-height:84px;padding:18px 20px;gap:16px}
+.config-icone{width:50px;height:50px;border-radius:16px;background:var(--roxo-claro);border-color:transparent}
+.config-linha .nome{font-size:17px}
+.config-linha .base{font-size:14px}
+.config-apagar .config-icone{background:var(--erro-fundo)}
+/* Folha de troca de concurso (perfil do topo). */
+.trilha-folha h2{font-family:var(--fonte-titulo);font-size:24px;font-weight:800;line-height:1.15;margin:2px 0 4px}
+.trilha-folha .trilha-sub{color:var(--suave);font-size:14.5px;font-weight:650;line-height:1.45;margin:0 0 14px}
+.trilha-atual{border:2px solid var(--roxo-contorno);background:var(--roxo-claro);border-radius:var(--raio-card);padding:16px}
+.trilha-atual .rotulo{font-family:var(--fonte-titulo);font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--roxo-texto)}
+.trilha-atual .nome{display:block;font-family:var(--fonte-titulo);font-size:20px;font-weight:800;line-height:1.2;margin-top:3px}
+.trilha-atual .cargo{display:block;color:var(--suave);font-size:14px;font-weight:650;margin-top:2px}
+.trilha-etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.trilha-etiquetas span{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-pilula);padding:6px 11px;font-size:13px;font-weight:750;line-height:1.2}
+.trilha-etiquetas .mais{color:var(--roxo-texto);border-color:var(--roxo-contorno)}
+.trilha-secao{font-family:var(--fonte-titulo);font-size:17px;font-weight:800;margin:20px 0 10px}
+.trilha-opcao{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio-card-menor);padding:15px 16px;margin-bottom:10px;color:var(--texto);cursor:pointer;min-height:68px}
+.trilha-opcao:active{transform:translateY(1px)}
+.trilha-opcao:focus-visible,.trilha-adicionar:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.trilha-opcao .textos{flex:1;min-width:0}
+.trilha-opcao .nome{display:block;font-family:var(--fonte-titulo);font-weight:800;font-size:16.5px;line-height:1.2}
+.trilha-opcao .cargo{display:block;color:var(--suave);font-size:13.5px;font-weight:650;margin-top:2px}
+.trilha-opcao .qtd{flex:none;color:var(--suave);font-size:13px;font-weight:750;text-align:right}
+.trilha-adicionar{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed var(--roxo-contorno);background:transparent;color:var(--roxo-texto);border-radius:var(--raio-card-menor);padding:17px 16px;font-family:var(--fonte-titulo);font-weight:800;font-size:17px;cursor:pointer;min-height:64px;margin-top:4px}
+.trilha-adicionar svg{width:22px;height:22px}
+.trilha-busca{width:100%;border:2px solid var(--borda);border-radius:var(--raio-botao);background:var(--cartao);color:var(--texto);font:inherit;font-size:16px;font-weight:650;padding:14px 16px;min-height:56px;margin-bottom:12px}
+.trilha-busca:focus{outline:none;border-color:var(--roxo-contorno)}
+.trilha-vazia{color:var(--suave);font-size:15px;font-weight:650;text-align:center;padding:18px 8px}
+.selo-novo{flex:none;background:var(--verde-claro);color:var(--verde-texto);border-radius:var(--raio-pilula);padding:5px 10px;font-family:var(--fonte-titulo);font-size:12.5px;font-weight:800}
+/* Pergunta de concurso com busca, organizacao do video. */
+.ent-busca{width:100%;border:2px solid var(--borda);border-radius:var(--raio-botao);background:var(--cartao);color:var(--texto);font:inherit;font-size:16px;font-weight:650;padding:14px 16px;min-height:56px;margin:2px 0 12px}
+.ent-busca:focus{outline:none;border-color:var(--roxo-contorno)}
+.pesquisa-opcao[hidden],.trilha-opcao[hidden]{display:none!important}
+@media (min-width:900px){
+ .app>.topo-app{grid-column:1/-1;width:100%;max-width:1120px;margin-left:auto;margin-right:auto}
+ .app>.ini-atividade{grid-column:1/-1}
+ .ini-atividade{display:block}
+ .ini-atividade .troca-base{width:360px}
+ .ini-semana-grade{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -3592,28 +3679,36 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
     <span>Não foi possível salvar o progresso neste aparelho. O estudo continua nesta tela, mas pode se perder ao fechar.</span>
     <button type="button" id="btn-tentar-salvar">Tentar de novo</button>
   </div>
-  <section class="saudacao" id="saudacao" aria-label="Saudação">
-    <h1 class="saudacao-titulo" id="saudacao-titulo">Boa noite!</h1>
-    <div class="saudacao-textos">
-      <p class="saudacao-frase" id="saudacao-frase">Sem comparação: ritmo próprio, vitória própria.</p>
-      <button class="saudacao-alternar" id="btn-alternar-frase" type="button">Outra frase</button>
-    </div>
-    <span class="saudacao-kitsu" id="btn-saudacao-kitsu" aria-hidden="true">
-      <img id="saudacao-kitsu-img" src="assets/kitsu-reacao-cansado-v2.webp" alt="">
-    </span>
-  </section>
-
-  <div class="troca-base sem-arraste neutra" id="troca-base" role="tablist" aria-label="Questões ou plano">
-    <button id="troca-questoes" role="tab" aria-selected="false">QUESTÕES</button>
-    <button id="troca-plano" role="tab" aria-selected="false">PLANO</button>
-    <span class="troca-barrinha" aria-hidden="true"></span>
-  </div>
+  <header class="topo-app" id="topo-app">
+    <button class="perfil-concurso" id="btn-perfil-concurso" type="button" aria-haspopup="dialog" aria-label="Trocar de concurso">
+      <span class="perfil-avatar" id="perfil-avatar" aria-hidden="true">J</span>
+      <span class="perfil-textos">
+        <span class="perfil-nome" id="perfil-concurso-nome">INSS</span>
+        <span class="perfil-cargo" id="perfil-concurso-cargo">Técnico do Seguro Social</span>
+      </span>
+      <span class="perfil-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <button class="btn-config-topo" id="btn-config-topo" type="button" aria-label="Configurações">
+      <img src="assets/icone-nav-configuracoes.png" alt="" aria-hidden="true">
+      <span class="rotulo">Configurações</span>
+    </button>
+  </header>
 
     <section class="ini-atividade" id="ini-atividade" aria-label="Calendário semanal">
-      <div class="ini-atividade-topo">
-        <span class="ini-atividade-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10.5h18"/><path d="M7.5 14.5h.01M12 14.5h.01M16.5 14.5h.01M7.5 17.5h.01M12 17.5h.01"/></svg></span>
-        <h2 class="ini-atividade-titulo">Atividade semanal</h2>
-        <span class="ini-sequencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-.7 5-2.1 6.7C8.5 11 7.4 12.4 7.4 14.6a4.9 4.9 0 0 0 9.8 0c0-1.5-.6-2.8-1.4-4-.4 1-1 1.7-1.9 2.2.3-3.4-.5-7-1.9-10.3z"/></svg>Sequência: <b id="ini-sequencia-valor">0 dias</b></span>
+      <div class="ini-atividade-cabeca">
+        <div class="ini-resumo-semana">
+          <div class="ini-atividade-topo">
+            <span class="ini-atividade-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10.5h18"/><path d="M7.5 14.5h.01M12 14.5h.01M16.5 14.5h.01M7.5 17.5h.01M12 17.5h.01"/></svg></span>
+            <h2 class="ini-atividade-titulo">Atividade semanal</h2>
+          </div>
+          <div class="ini-semana-numero"><b id="ini-semana-numero">0</b><span>questões<br>nesta semana</span></div>
+          <span class="ini-sequencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-.7 5-2.1 6.7C8.5 11 7.4 12.4 7.4 14.6a4.9 4.9 0 0 0 9.8 0c0-1.5-.6-2.8-1.4-4-.4 1-1 1.7-1.9 2.2.3-3.4-.5-7-1.9-10.3z"/></svg>Sequência: <b id="ini-sequencia-valor">0 dias</b></span>
+        </div>
+        <div class="troca-base sem-arraste neutra" id="troca-base" role="tablist" aria-label="Questões ou plano">
+          <button id="troca-questoes" role="tab" aria-selected="false">Questões</button>
+          <button id="troca-plano" role="tab" aria-selected="false">Plano</button>
+          <span class="troca-barrinha" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="ini-semana" id="ini-semana" role="img" aria-label="Semana de estudo"></div>
     </section>
@@ -4008,50 +4103,6 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
             </div>
           </div>
           <div class="config-item">
-            <button class="config-linha" id="btn-meu-concurso-config" type="button" aria-expanded="false" aria-controls="config-meu-concurso-corpo">
-              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
-              <span class="textos">
-                <span class="nome">Meu concurso</span>
-                <span class="base" id="meu-concurso-sub">Instituto Nacional do Seguro Social. Toque para trocar; o progresso de cada concurso fica guardado separado.</span>
-              </span>
-              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
-            </button>
-            <div class="config-expandido" id="config-meu-concurso-corpo" hidden>
-              <p>Trocar de concurso não apaga nada: progresso, plano, caderno, filtros e simulados de cada concurso ficam guardados separados.</p>
-              <div id="lista-meu-concurso"></div>
-            </div>
-          </div>
-          <div class="config-item">
-            <button class="config-linha" id="btn-entrada-config" type="button">
-              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
-              <span class="textos">
-                <span class="nome">Perguntas de entrada</span>
-                <span class="base" id="entrada-config-sub">Concurso, estudo, tempo e plano.</span>
-              </span>
-              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
-            </button>
-          </div>
-          <div class="config-item">
-            <button class="config-linha" id="btn-plano-config" type="button">
-              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4"/></svg></span>
-              <span class="textos">
-                <span class="nome">Plano de estudos</span>
-                <span class="base" id="plano-config-sub">Monte um plano de estudos quando quiser.</span>
-              </span>
-              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
-            </button>
-          </div>
-          <div class="config-item">
-            <button class="config-linha" id="btn-prioriza-config" type="button">
-              <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
-              <span class="textos">
-                <span class="nome">Priorizar matérias</span>
-                <span class="base">No plano, escolha o que estudar mais, normal ou pausar.</span>
-              </span>
-              <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
-            </button>
-          </div>
-          <div class="config-item">
             <button class="config-linha" id="btn-instalar-app" type="button" aria-expanded="false" aria-controls="config-instalar-passos">
               <img class="config-instalar-icone" src="assets/icone-app-192.png" alt="">
               <span class="textos">
@@ -4122,7 +4173,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
               <span class="config-icone" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>
               <span class="textos">
                 <span class="nome">Apagar progresso e plano</span>
-                <span class="base">Começar do zero, mantendo sua conta, nome e e-mail.</span>
+                <span class="base">Apaga só o concurso atual e volta para a tela de entrada. Conta e outros concursos ficam.</span>
               </span>
               <span class="config-seta" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
             </button>
@@ -4146,7 +4197,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
             </div>
           </div>
         </section>
-        <p class="config-versao" id="config-versao">Versão 0.1 · 29/12/2026</p>
+        <p class="config-versao" id="config-versao">Versão 0.1 · 30/12/2026</p>
       </div>
     </section>
   </main>
@@ -4321,12 +4372,17 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
   <span id="toast-texto"></span>
 </div>
 
-<nav id="nav-principal" aria-label="Revisão, Início, Edital ou Configurações">
+<div class="fundo-escolha" id="fundo-concurso">
+  <div class="folha trilha-folha" role="dialog" aria-modal="true" aria-labelledby="trilha-titulo">
+    <div class="alca" aria-hidden="true"></div>
+    <div id="trilha-corpo"></div>
+  </div>
+</div>
+<nav id="nav-principal" aria-label="Revisão, Início ou Edital">
   <menu class="menu">
     <button class="menu__item" id="nav-revisao" aria-label="Revisão do Caderno de erros" style="--bgColorItem:var(--verde)"><span class="nav-icone nav-icone-revisao" aria-hidden="true"><img src="assets/icone-nav-revisao.png" alt=""><img class="icone-anim anim-nav-setas" src="assets/icone-nav-revisao-setas.png" alt=""></span><span class="nav-rotulo">Revisão</span></button>
     <button class="menu__item active" id="nav-inicio" aria-label="Início" aria-current="page" style="--bgColorItem:var(--roxo)"><span class="nav-icone nav-icone-inicio" aria-hidden="true"><img class="icone-anim anim-nav-casinha" src="assets/icone-nav-inicio.png" alt=""></span><span class="nav-rotulo">Início</span></button>
     <button class="menu__item" id="nav-edital" aria-label="Edital" style="--bgColorItem:var(--roxo)"><span class="nav-icone nav-icone-edital" aria-hidden="true"><img src="assets/icone-nav-edital.png" alt=""></span><span class="nav-rotulo">Edital</span></button>
-    <button class="menu__item" id="nav-configuracoes" aria-label="Configurações" style="--bgColorItem:var(--cinza)"><span class="nav-icone nav-icone-configuracoes" aria-hidden="true"><img class="icone-anim anim-nav-engrenagem" src="assets/icone-nav-configuracoes.png" alt=""><img src="assets/icone-nav-configuracoes-brilhos.png" alt=""></span><span class="nav-rotulo nav-rotulo-config">Configurações</span></button>
     <div class="menu__border" aria-hidden="true"></div>
   </menu>
   <div class="svg-container" aria-hidden="true">
@@ -4454,6 +4510,10 @@ var QUESTOES=BANCO_INDICE.map(function(x){
 // dos 12 sao texto .b64 (gzip+base64), descomprimidos no
 // aparelho (ver baixarListaBanco).
 var CONCURSOS_INFO=[{"slug":"inss","nome":"INSS","nomeInteiro":"INSS — Instituto Nacional do Seguro Social","proprias":1029,"extras":0},{"slug":"prf","nome":"Polícia Rodoviária Federal","nomeInteiro":"Polícia Rodoviária Federal","proprias":907,"extras":388},{"slug":"caixa","nome":"Caixa Econômica Federal","nomeInteiro":"Caixa Econômica Federal","proprias":1511,"extras":370},{"slug":"correios","nome":"Correios","nomeInteiro":"Empresa Brasileira de Correios e Telégrafos","proprias":549,"extras":753},{"slug":"banco-do-brasil","nome":"Banco do Brasil","nomeInteiro":"Banco do Brasil","proprias":2018,"extras":57},{"slug":"cnu","nome":"Concurso Nacional Unificado","nomeInteiro":"Concurso Nacional Unificado","proprias":901,"extras":866},{"slug":"receita-federal","nome":"Receita Federal","nomeInteiro":"Receita Federal do Brasil","proprias":2068,"extras":398},{"slug":"mpu","nome":"Ministério Público da União","nomeInteiro":"Ministério Público da União","proprias":1760,"extras":845},{"slug":"tribunais-federais","nome":"Tribunais federais","nomeInteiro":"Tribunais federais","proprias":3470,"extras":375},{"slug":"pf-policial","nome":"Polícia Federal — policial","nomeInteiro":"Polícia Federal, cargos policiais","proprias":7446,"extras":614},{"slug":"pf-administrativo","nome":"Polícia Federal — administrativo","nomeInteiro":"Polícia Federal, cargos administrativos","proprias":4116,"extras":1038},{"slug":"banco-central","nome":"Banco Central","nomeInteiro":"Banco Central do Brasil","proprias":1616,"extras":124},{"slug":"ibge","nome":"Instituto Brasileiro de Geografia e Estatística","nomeInteiro":"IBGE — Instituto Brasileiro de Geografia e Estatística","proprias":2932,"extras":410}];
+var CONCURSO_CARGO={inss:"Técnico do Seguro Social",prf:"Policial Rodoviário Federal",caixa:"Técnico Bancário Novo",correios:"Carteiro e Atendente Comercial","banco-do-brasil":"Escriturário",cnu:"Cargos de nível superior e médio","receita-federal":"Auditor-Fiscal e Analista-Tributário",mpu:"Analista e Técnico do Ministério Público","tribunais-federais":"Técnico e Analista Judiciário","pf-policial":"Agente, Escrivão, Delegado e Perito","pf-administrativo":"Agente Administrativo e cargos de apoio","banco-central":"Analista e Técnico",ibge:"Técnico, Analista e Tecnologista"};
+var CONCURSO_CURTO={inss:"INSS",prf:"Polícia Rodoviária Federal",caixa:"Caixa Econômica Federal",correios:"Correios","banco-do-brasil":"Banco do Brasil",cnu:"Concurso Nacional Unificado","receita-federal":"Receita Federal",mpu:"Ministério Público da União","tribunais-federais":"Tribunais federais","pf-policial":"Polícia Federal — policial","pf-administrativo":"Polícia Federal — administrativo","banco-central":"Banco Central",ibge:"IBGE"};
+function cargoConcurso(slug){return CONCURSO_CARGO[slug]||""}
+function nomeCurtoConcurso(slug){return CONCURSO_CURTO[slug]||concursoInfo(slug).nome}
 var MATERIAS_CANONICAS=["Administração Financeira e Orçamentária","Administração e Gestão Pública","Arquitetura","Arquivologia","Atualidades e Conhecimentos Gerais","Comunicação Social","Conhecimentos Bancários","Conhecimentos Específicos","Contabilidade e Auditoria","Criminalística e Identificação","Direito Administrativo","Direito Ambiental","Direito Civil","Direito Constitucional","Direito Eleitoral","Direito Empresarial","Direito Financeiro","Direito Internacional","Direito Penal","Direito Previdenciário","Direito Processual Civil","Direito Processual Penal","Direito Processual do Trabalho","Direito Tributário","Direito do Trabalho","Direitos Humanos","Economia","Engenharia","Engenharia Elétrica","Engenharia Mecânica","Estatística","Informática","Legislação Específica","Legislação de Trânsito","Língua Espanhola","Língua Inglesa","Língua Portuguesa","Matemática","Matemática Financeira","Raciocínio Lógico","Redação Oficial","Saúde e Áreas Sociais","Vendas, Negociação e Atendimento","Ética no Serviço Público"];
 var ASSUNTOS_QTD_CANON=[18,97,9,12,63,47,1,1321,102,5,73,124,72,83,1,17,14,1,116,14,33,48,11,39,13,10,35,73,8,1,11,84,60,3,1,1,141,101,6,31,1,198,4,4];
 var BASE_INDICE_NOVO=1449,TOTAL_QUESTOES_NOVAS=29293;
@@ -4654,13 +4714,19 @@ function atualizarTextosConcurso(){
       (info.extras?" e "+fmtNumero(info.extras)+" questões de outros concursos, do mesmo assunto, como treino extra depois das do seu concurso":"")+
       ". Questões anuladas não entram. O simulado usa só questões reais do seu concurso.";
   var versao=$("config-versao");
-  if(versao)versao.textContent="Versão 0.1 · 29/12/2026 · "+
+  if(versao)versao.textContent="Versão 0.1 · 30/12/2026 · "+
     info.nome+": "+fmtNumero(info.proprias)+" questões reais"+
     (info.extras?" · "+fmtNumero(info.extras)+" de outros concursos":"")+
     (inss?" · 420 produzidas":"");
-  var meuSub=$("meu-concurso-sub");
-  if(meuSub)meuSub.textContent=info.nomeInteiro+
-    ". Toque para trocar; o progresso de cada concurso fica guardado separado.";
+  var perfilNome=$("perfil-concurso-nome");
+  if(perfilNome)perfilNome.textContent=nomeCurtoConcurso(info.slug);
+  var perfilCargo=$("perfil-concurso-cargo");
+  if(perfilCargo)perfilCargo.textContent=cargoConcurso(info.slug);
+  var perfilBtn=$("btn-perfil-concurso");
+  if(perfilBtn)perfilBtn.setAttribute("aria-label",
+    "Concurso atual: "+info.nomeInteiro+", "+cargoConcurso(info.slug)+
+    ". Toque para trocar de concurso");
+  montarAvatarPerfil();
   document.title=inss?"Questões do INSS — grátis":
     "Questões — "+info.nome;
 }
@@ -5206,7 +5272,7 @@ function migrarIndices220(salvo){
 }
 
 // ---------- Estado e progresso ----------
-function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m,i){return i<18?m.conteudos.map(function(){return{feitas:0,acertos:0}}):[]}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,filtroMateriasSel:[],filtroAssuntosSel:[],filtroSituacaoSel:"todas",qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:4,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,dono:"",caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true,concursoAtivo:"inss",porConcurso:{}}}
+function estadoInicial(){return{feitas:0,acertos:0,erros:[],respondidas:[],porMateria:MATERIAS.map(function(){return{feitas:0,acertos:0}}),porAssunto:MATERIAS.map(function(m,i){return i<18?m.conteudos.map(function(){return{feitas:0,acertos:0}}):[]}),fila:[],pos:0,acertosRodada:0,escolhaAtual:null,notaAtual:null,cortadasAtual:[],anotacoes:{},reportes:[],filtrosSalvos:[],materiaSel:null,conteudoSel:null,anoSel:null,filtroMateriasSel:[],filtroAssuntosSel:[],filtroSituacaoSel:"todas",qtdSel:10,dias:{},tempoTotalMs:0,tempoQtd:0,simQtdSel:30,simConfig:{qtd:30,personalizado:10,materias:null,cronometro:true,evitarRepetidas:true},simulado:null,simResultado:null,simHistorico:[],suspensas:[],treinarAtual:false,treinarRespondidas:[],plano:null,planoFila:null,planoPendente:null,ataquePendente:null,entradaRascunho:null,entradaApp:{versao:4,passo:0,aberta:false,concluida:false,retomar:false,tutorialPendente:false,nome:"",email:"",concurso:null,cargo:"Técnico do Seguro Social",banca:"Cebraspe",nivel:null,dias:[],tempo:null,meta:null,querPlano:null,querRevisao:null,materiasPorDia:null,revisaoDia:null,dataProva:"",dataProvaNaoSei:false,recomecar:false},baseAtual:"questoes",origemSessao:null,selecaoAtual:null,geracao:0,dono:"",caderno:{assuntos:{},sessaoSeq:0,ordemSeq:0},sessaoEstudo:null,historicoNovas:[],historicoRespostas:[],bancoReal220:true,banco1029:true,concursoAtivo:"inss",porConcurso:{},trilhasAdicionadas:["inss"]}}
 var estado=estadoInicial();
 function garantirPorAssunto(m,t){
   if(!Array.isArray(estado.porAssunto[m]))estado.porAssunto[m]=[];
@@ -6881,7 +6947,8 @@ function estadoLimpoDe(salvo){
         :(novo.plano&&(novo.plano.revisaoDia===6||novo.plano.revisaoDia===0)?novo.plano.revisaoDia:null),
       dataProva:(typeof ent.dataProva==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(ent.dataProva))?ent.dataProva
         :(novo.plano&&typeof novo.plano.dataProva==="string"?novo.plano.dataProva:""),
-      dataProvaNaoSei:ent.dataProvaNaoSei===true
+      dataProvaNaoSei:ent.dataProvaNaoSei===true,
+      recomecar:ent.recomecar===true
     };
     if(novo.entradaApp.dataProva)novo.entradaApp.dataProvaNaoSei=false;
     // Concluida so vale com as respostas da versao nova presentes;
@@ -6945,6 +7012,7 @@ function estadoLimpoDe(salvo){
       var limpoOutro=estadoLimpoDe(copiaBruta);
       if(limpoOutro){
         delete limpoOutro.porConcurso;
+        delete limpoOutro.trilhasAdicionadas;
         delete limpoOutro.concursoAtivo;
         delete limpoOutro.dono;
         delete limpoOutro.geracao;
@@ -6952,6 +7020,15 @@ function estadoLimpoDe(salvo){
       }
     });
   }
+  var trilhas=[];
+  function somarTrilha(slug){
+    if(slugConcursoValido(slug)&&trilhas.indexOf(slug)===-1)trilhas.push(slug);
+  }
+  if(Array.isArray(salvo.trilhasAdicionadas))
+    salvo.trilhasAdicionadas.forEach(somarTrilha);
+  somarTrilha(novo.concursoAtivo);
+  Object.keys(novo.porConcurso).forEach(somarTrilha);
+  novo.trilhasAdicionadas=trilhas;
   return novo;
 }
 function carregar(){
@@ -6973,7 +7050,7 @@ carregar();
 // do destino, ou um estado novo dele. Conta (dono), geracao,
 // tema e som ficam: tema e som moram fora do estado.
 var CAMPOS_GLOBAIS_CONCURSO=["concursoAtivo","porConcurso","dono",
-  "geracao","bancoReal220","banco1029"];
+  "geracao","bancoReal220","banco1029","trilhasAdicionadas"];
 function fotoEstadoConcurso(){
   var foto={};
   Object.keys(estado).forEach(function(k){
@@ -6992,9 +7069,11 @@ function trocarConcurso(slug,aoTerminar){
     estado.porConcurso[concursoAtivoSlug()]=fotoEstadoConcurso();
     var destino=estado.porConcurso[slug];
     delete estado.porConcurso[slug];
+    var trilhas=(estado.trilhasAdicionadas||[]).slice();
+    if(trilhas.indexOf(slug)===-1)trilhas.push(slug);
     var globais={concursoAtivo:slug,porConcurso:estado.porConcurso,
       dono:estado.dono,geracao:estado.geracao,
-      bancoReal220:true,banco1029:true};
+      bancoReal220:true,banco1029:true,trilhasAdicionadas:trilhas};
     var novo=estadoInicial();
     if(destino&&typeof destino==="object"){
       var bruto=Object.assign({},destino,globais);
@@ -7002,6 +7081,7 @@ function trocarConcurso(slug,aoTerminar){
     }
     novo.concursoAtivo=slug;
     novo.porConcurso=globais.porConcurso;
+    novo.trilhasAdicionadas=trilhas;
     novo.dono=globais.dono;novo.geracao=globais.geracao;
     if(!destino&&novo.entradaApp){
       // Concurso novo neste aparelho: entrada dele ja aponta
@@ -7499,7 +7579,7 @@ document.addEventListener("focusin",function(e){
 // original, que desliga a transicao pelo --timeOut) nem quando a
 // barra esta escondida durante a questao: ai a corcova se acerta
 // quando a barra volta.
-var NAV_ABAS=["revisao","inicio","edital","configuracoes"];
+var NAV_ABAS=["revisao","inicio","edital"];
 var navDestino="inicio";
 var menu=document.querySelector(".menu");
 var menuBorder=menu.querySelector(".menu__border");
@@ -7519,7 +7599,9 @@ function moverNav(destino,animar){
     if(ativa)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
     if(ativa)activeItem=b;
   });
-  if(menu.clientWidth)offsetMenuBorder(activeItem,menuBorder);
+  menuBorder.style.opacity=NAV_ABAS.indexOf(destino)===-1?"0":"";
+  if(menu.clientWidth&&NAV_ABAS.indexOf(destino)!==-1)
+    offsetMenuBorder(activeItem,menuBorder);
 }
 window.addEventListener("resize",function(){
   if(menu.clientWidth)offsetMenuBorder(activeItem,menuBorder);
@@ -7571,6 +7653,7 @@ function modalAbertoTopo(){
   if($("fundo-salvar").classList.contains("aberta"))return $("fundo-salvar");
   if($("fundo-edital").classList.contains("aberta"))return $("fundo-edital");
   if($("fundo-acao").classList.contains("aberta"))return $("fundo-acao");
+  if($("fundo-concurso").classList.contains("aberta"))return $("fundo-concurso");
   if($("fundo-escolha").classList.contains("aberta"))return $("fundo-escolha");
   return document.querySelector(".dia-veu:not([hidden])");
 }
@@ -7596,6 +7679,7 @@ function fecharModalTopo(){
   if(modal.id==="fundo-edital"){fecharFolhaEdital();return true}
   if(modal.id==="fundo-salvar"){fecharSalvarFiltro();return true}
   if(modal.id==="fundo-acao"){fecharAcao();return true}
+  if(modal.id==="fundo-concurso"){fecharFolhaConcurso();return true}
   if(modal.id==="fundo-escolha"){fecharEscolha();return true}
   if(modal.classList.contains("dia-veu")){
     var fecharDia=modal.querySelector(".fechar-dia");
@@ -7730,7 +7814,8 @@ function ir(tela,semHistorico){
   var ehBaseEstudo=tela==="estudar"||tela==="plano";
   var ehInicial=tela==="inicio"||ehBaseEstudo;
   troca.hidden=!ehInicial;
-  $("saudacao").hidden=!ehInicial;
+  $("topo-app").hidden=!ehInicial&&tela!=="configuracoes"&&tela!=="revisao"&&tela!=="edital";
+  $("btn-config-topo").classList.toggle("ativa",tela==="configuracoes");
   $("ini-atividade").hidden=!ehInicial;
   $("ini-estudo-pendente").hidden=!ehInicial;
   $("tela-inicio").classList.toggle("ativa",tela==="estudar");
@@ -7940,7 +8025,7 @@ $("nav-edital").addEventListener("click",function(){
   if(telaAtual==="edital"&&editalMateriaAtual)voltarEditalRaiz();
   else ir("edital");
 });
-$("nav-configuracoes").addEventListener("click",function(){ir("configuracoes")});
+$("btn-config-topo").addEventListener("click",function(){ir("configuracoes")});
 $("btn-escolher").addEventListener("click",function(){
   // Direto para o filtro, sem tela de disciplinas no meio: a disciplina se
   // troca dentro do próprio filtro. Abre tudo resetado, nada
@@ -8003,6 +8088,11 @@ function montarSemana(){
   caixa.innerHTML=html;
   caixa.setAttribute("aria-label","Atividade semanal: sequência de "+sequencia+(sequencia===1?" dia":" dias")+". "+resumo.join(", "));
   $("ini-sequencia-valor").textContent=sequencia+(sequencia===1?" dia":" dias");
+  var totalSemana=0;
+  for(var dSem=0;dSem<7;dSem++)
+    totalSemana+=estado.dias[dataStr(dSem-desdeSegunda)]||0;
+  var numeroSemana=$("ini-semana-numero");
+  if(numeroSemana)numeroSemana.textContent=totalSemana;
   return sequencia;
 }
 /* Tema claro/escuro: botoes de escolha no card Aparencia das
@@ -8049,7 +8139,7 @@ var CHAVE_RANKING_ATIVO="trilha-so-o-basico-ranking-ativo";
 var rankingAtivo=false;
 function aplicarRankingAtivo(){
   $("nav-principal").setAttribute("aria-label",
-    "Revisão, Início, Edital ou Configurações");
+    "Revisão, Início ou Edital");
   moverNav(navDestino,false);
 }
 aplicarRankingAtivo();
@@ -8069,8 +8159,9 @@ function atualizarTopo(){
   $("btn-erros").disabled=false;
   $("simulado-sub").textContent=estado.simulado
     ?"Em andamento \u00b7 "+estado.simulado.respostas.filter(function(r){return r!==null}).length+" de "+estado.simulado.fila.length+" respondidas"
-    :"Questões reais das 9 provas do INSS, com limite de tempo";
-  montarSaudacao(sequenciaAtual);
+    :(ehConcursoINSS()?"Questões reais das 9 provas do INSS, com limite de tempo"
+      :"Questões reais do concurso "+nomeConcursoAtivo()+", com limite de tempo");
+  montarAvatarPerfil();
   var feitasDesempenho=estado.feitas;
   $("desempenho-sub").textContent=feitasDesempenho
     ?feitasDesempenho+(feitasDesempenho===1?" questão respondida":" questões respondidas")
@@ -8083,41 +8174,26 @@ function atualizarTopo(){
   $("filtros-sub").textContent=nf===0?"Nenhum filtro salvo":(nf===1?"1 filtro salvo":nf+" filtros salvos");
   salvar();
 }
-var FRASES_SAUDACAO=[
-  "Sem comparação: ritmo próprio, vitória própria.",
-  "Hoje o Kitsu trouxe lápis, livro e coragem."
-];
-var fraseSaudacaoAtual=0;
-var ultimaSequenciaSaudacao=0;
-function montarSaudacao(sequencia){
-  if(typeof sequencia==="number")ultimaSequenciaSaudacao=sequencia;
-  sequencia=ultimaSequenciaSaudacao;
-  var hora=new Date().getHours();
-  // Reacao pelo momento: sequencia forte comemora com fogo,
-  // sequencia comecando corre com a mochila; sem sequencia, o
-  // horario manda (cafe de manha, oculos de tarde, cansado a
-  // noite, dormindo de madrugada).
-  var imgSaudacao=$("saudacao-kitsu-img");
-  if(imgSaudacao){
-    imgSaudacao.src=(sequencia>=7?"assets/kitsu-r-fogo.webp":
-      sequencia>=3?"assets/kitsu-r-correndo.webp":
-      hora<5?"assets/kitsu-r-dormindo.webp":
-      hora<12?"assets/kitsu-r-cafe.webp":
-      hora<18?"assets/kitsu-r-oculos-sol.webp":
-      hora<23?"assets/kitsu-reacao-cansado-v2.webp":
-      "assets/kitsu-r-exausto.webp");
-  }
+function montarAvatarPerfil(){
+  var avatar=$("perfil-avatar");
+  if(!avatar)return;
   var nome=nomeEntradaApp();
-  $("saudacao-titulo").textContent=
-    (hora<12?"Bom dia":hora<18?"Boa tarde":"Boa noite")+(nome?", "+nome+"!":"!");
-  $("btn-saudacao-kitsu").setAttribute("aria-label",
-    nome?"Abrir o perfil de "+nome:"Abrir o perfil");
-  $("saudacao-frase").textContent=FRASES_SAUDACAO[fraseSaudacaoAtual];
+  var foto=(typeof contaUsuario!=="undefined"&&contaUsuario&&
+    contaUsuario.photoURL)||"";
+  if(foto){
+    if(avatar.dataset.foto!==foto){
+      avatar.dataset.foto=foto;
+      avatar.innerHTML="";
+      var img=document.createElement("img");
+      img.src=foto;img.alt="";
+      img.onerror=function(){avatar.textContent=(nome||"K").charAt(0).toUpperCase()};
+      avatar.appendChild(img);
+    }
+  }else{
+    delete avatar.dataset.foto;
+    avatar.textContent=(nome||"K").charAt(0).toUpperCase();
+  }
 }
-$("btn-alternar-frase").addEventListener("click",function(){
-  fraseSaudacaoAtual=(fraseSaudacaoAtual+1)%FRASES_SAUDACAO.length;
-  montarSaudacao();
-});
 $("btn-erros").addEventListener("click",function(){ir("revisao")});
 $("btn-voltar-caderno").addEventListener("click",function(){voltarAnterior("inicio")});
 $("btn-voltar-conteudo-caderno").addEventListener("click",function(){
@@ -15013,14 +15089,16 @@ function voltarAoInicioLimpo(){
   avisoMontar=null;avisoFiltros=null;ultimoApagado=null;filtroPendente=null;
   selecaoAtual=null;inicioQuestao=null;entradaTemp=null;rxConteudoAtual=null;rxTodos=false;
   anotacaoPendente=null;editalTeste=[];editalMateriaAtual=null;editalBusca="";
-  ["fundo-escolha","fundo-acao","fundo-edital","fundo-salvar","fundo-confirmar"].forEach(function(id){var el=$(id);if(el)el.classList.remove("aberta")});
+  ["fundo-escolha","fundo-acao","fundo-edital","fundo-salvar","fundo-confirmar","fundo-concurso"].forEach(function(id){var el=$(id);if(el)el.classList.remove("aberta")});
   sincronizarTravaFundo();
   simComparacaoIds=[];simComparacaoMostrada=false;
   destinoRaioX=null;
-  // Progresso excluido e pessoa nova: as perguntas de entrada voltam.
-  if(typeof abrirEntradaApp==="function"&&!(estado.entradaApp&&estado.entradaApp.concluida))
-    abrirEntradaApp();
-  else{ir("inicio",true);atualizarTopo()}
+  // Progresso excluido: volta para o inicio do login, como
+  // pessoa nova, e refaz todo o caminho e as perguntas.
+  ir("estudar",true);atualizarTopo();
+  if(!(estado.entradaApp&&estado.entradaApp.concluida)&&
+     typeof abrirLoginFrente==="function")
+    abrirLoginFrente("abertura");
 }
 // Reset só do esboço, para testar repetindo: exclui o estado salvo inteiro
 // (plano, atividade, blocos, Caderno de erros, desempenho, questões feitas,
@@ -15084,9 +15162,20 @@ function resetarProgresso(){
   limpoNovo.concursoAtivo=concursoAtivoSlug();
   limpoNovo.porConcurso=JSON.parse(JSON.stringify(estado.porConcurso||{}));
   delete limpoNovo.porConcurso[limpoNovo.concursoAtivo];
-  if(limpoNovo.entradaApp)
-    limpoNovo.entradaApp.concurso=limpoNovo.concursoAtivo;
-  limpoNovo.dono=(typeof contaUsuario!=="undefined"&&contaUsuario)?contaUsuario.uid:"";
+  limpoNovo.trilhasAdicionadas=(estado.trilhasAdicionadas||[])
+    .filter(function(slug){return slug!==limpoNovo.concursoAtivo});
+  Object.keys(limpoNovo.porConcurso).forEach(function(slug){
+    if(limpoNovo.trilhasAdicionadas.indexOf(slug)===-1)
+      limpoNovo.trilhasAdicionadas.push(slug);
+  });
+  if(limpoNovo.entradaApp){
+    limpoNovo.entradaApp.concurso=null;
+    limpoNovo.entradaApp.passo=0;
+    limpoNovo.entradaApp.concluida=false;
+    limpoNovo.entradaApp.recomecar=true;
+  }
+  limpoNovo.dono=(typeof contaUsuario!=="undefined"&&contaUsuario)?
+    contaUsuario.uid:(estado.dono||"");
   var nomeGuardado=(typeof contaUsuario!=="undefined"&&contaUsuario&&
       contaUsuario.displayName)||
     (estado.entradaApp&&estado.entradaApp.nome)||"";
@@ -15116,7 +15205,10 @@ function resetarProgresso(){
     if(typeof montarEntradaConfig==="function")montarEntradaConfig();
     if(typeof montarConta==="function")montarConta();
     voltarAoInicioLimpo();
-    mostrarToast("Progresso e plano apagados. Sua conta continua.","info");
+    if(typeof setContaEstado==="function")
+      setContaEstado("Progresso e plano apagados. Sua conta continua. "+
+        "Toque em Continuar e responda as perguntas de novo.","ok");
+    else mostrarToast("Progresso e plano apagados. Sua conta continua.","info");
   }
   var comConta=typeof contaUsuario!=="undefined"&&!!contaUsuario&&
     typeof contaDb!=="undefined"&&!!contaDb&&
@@ -15138,29 +15230,61 @@ function resetarProgresso(){
       "Entendi",null,false,{ocultarCancelar:true,kitsu:"assets/kitsu-r-escudo.webp"});
   });
 }
+var resetCapturado=null;
 function pedirReset(deNovo){
-  // Na primeira abertura, o registro conhecido e o ultimo que esta
-  // aba salvou ou leu: progresso gravado por outra aba depois
-  // disso, mesmo antes da confirmacao abrir, ainda nao foi
-  // exibido. No aviso de novo, o conhecido passa a ser o registro
-  // atual, ja avisado: confirmar outra vez exclui, e mudanca
-  // posterior a esse aviso pede aviso outra vez.
   if(deNovo===true){
     try{registroConhecidoAoPedirReset=localStorage.getItem(CHAVE)}
     catch(e){registroConhecidoAoPedirReset=ultimaTextoSalvo}
   }else registroConhecidoAoPedirReset=ultimaTextoSalvo;
   assinaturaAoPedirReset=assinaturaProgresso(estado);
   geracaoAoPedirReset=estado.geracao;
-  var comConta=typeof contaUsuario!=="undefined"&&!!contaUsuario;
-  abrirConfirmar("Apagar progresso e plano do concurso "+nomeConcursoAtivo()+"?",
-    (deNovo===true?"O registro de progresso foi atualizado fora desta tela e contém progresso que não estava exibido quando a exclusão foi solicitada. Confirmar novamente apaga também esse progresso. ":"")+
-    "Você começa do zero só neste concurso. Serão apagados, sem possibilidade de recuperação: suas respostas, acertos e erros, o Caderno de erros, o plano de estudos e as atividades, a sequência de dias estudados, os simulados (o em andamento, o histórico e os resultados), o desempenho, os filtros salvos e as anotações deste concurso. O progresso dos outros concursos fica guardado. "+
-    (comConta
-      ?"Apaga deste aparelho e da nuvem da sua conta. Se a nuvem não confirmar, nada é apagado e você pode tentar de novo. "
-      :"Apaga deste aparelho. ")+
-    "Sua conta não é apagada: login, nome e e-mail continuam, e o modo claro ou escuro escolhido permanece. Depois, você volta para as perguntas de entrada, como pessoa nova.",
-    "Apagar tudo",resetarProgresso,true,
-    {cancelarTexto:"Não apagar",kitsu:"assets/kitsu-r-coracao-partido.webp"});
+  function abrirAviso(){
+    var comConta=typeof contaUsuario!=="undefined"&&!!contaUsuario;
+    resetCapturado={uid:comConta?contaUsuario.uid:(estado.dono||""),
+      concurso:concursoAtivoSlug(),geracao:estado.geracao};
+    abrirConfirmar("Apagar progresso e plano do concurso "+nomeConcursoAtivo()+"?",
+      (deNovo===true?"O registro de progresso foi atualizado fora desta tela e contém progresso que não estava exibido quando a exclusão foi solicitada. Confirmar novamente apaga também esse progresso. ":"")+
+      "Você começa do zero só neste concurso. Serão apagados, sem possibilidade de recuperação: suas respostas, acertos e erros, o Caderno de erros, o plano de estudos e as atividades, a sequência de dias estudados, os simulados, o desempenho, os filtros salvos e as anotações deste concurso. "+
+      "Não apaga sua conta nem o progresso dos outros concursos. "+
+      (comConta
+        ?"Apaga deste aparelho e da nuvem da sua conta. Se a nuvem não confirmar, nada é apagado e você pode tentar de novo. "
+        :"Apaga só deste aparelho. Se entrar depois numa conta com progresso guardado, esse progresso volta; para apagar da nuvem, entre na conta antes de apagar. ")+
+      "Depois, você volta para a tela de entrada e responde as perguntas de novo, como pessoa nova. Se quiser guardar uma cópia, baixe um backup antes, em Backup do progresso.",
+      "Apagar tudo",function(){
+        var agoraUid=(typeof contaUsuario!=="undefined"&&contaUsuario)?
+          contaUsuario.uid:(estado.dono||"");
+        if(resetCapturado&&(resetCapturado.uid!==agoraUid||
+           resetCapturado.concurso!==concursoAtivoSlug())){
+          pedirReset(true);return;
+        }
+        resetarProgresso();
+      },true,
+      {cancelarTexto:"Não apagar",kitsu:"assets/kitsu-r-coracao-partido.webp"});
+  }
+  // Com dono guardado e conta ainda nao carregada, conferir a
+  // conta antes: apagar so do aparelho faria a nuvem antiga
+  // trazer o progresso de volta ao entrar.
+  if(estado.dono&&!(typeof contaUsuario!=="undefined"&&contaUsuario)&&
+     typeof garantirConta==="function"){
+    mostrarToast("Conferindo sua conta…","info");
+    garantirConta().then(function(){
+      return typeof contaPrimeiraResposta!=="undefined"&&contaPrimeiraResposta?
+        contaPrimeiraResposta:Promise.resolve();
+    }).then(function(){
+      if(!contaUsuario||contaUsuario.uid!==estado.dono){
+        abrirConfirmar("Entre na sua conta antes de apagar",
+          "Este progresso pertence a uma conta e a nuvem dela ainda guarda uma cópia. "+
+          "Entre na conta em Conta e progresso na nuvem e apague depois, "+
+          "para apagar do aparelho e da nuvem de uma vez. Nada foi apagado.",
+          "Entendi",null,false,
+          {ocultarCancelar:true,kitsu:"assets/kitsu-r-escudo.webp"});
+        return;
+      }
+      abrirAviso();
+    });
+    return;
+  }
+  abrirAviso();
 }
 function atualizarExcluirConfig(){
   var caixa=$("config-excluir");
@@ -20414,8 +20538,10 @@ var querPlanoAntesMontar=null;
 var origemConfirmacaoPlano=null;
 var CONCURSOS_ENTRADA=CONCURSOS_INFO.map(function(info){
   return{valor:info.slug,nome:info.nomeInteiro,
-    detalhe:fmtNumero(info.proprias)+" questões reais"+
+    detalhe:cargoConcurso(info.slug)+" · "+fmtNumero(info.proprias)+
+      " questões reais"+
       (info.extras?" · "+fmtNumero(info.extras)+" de outros concursos":""),
+    selo:info.slug==="inss"?null:"Novo",
     cor:"var(--azul)",
     icone:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/>',
     kitsu:"Vou preparar o aplicativo para o concurso "+info.nome+"."};
@@ -20520,63 +20646,164 @@ function primeiroPassoIncompletoEntrada(ent){
 function totalPerguntasEntrada(ent){
   return ent.querPlano===true?8:3;
 }
-function montarListaMeuConcurso(){
-  var lista=$("lista-meu-concurso");if(!lista)return;
-  lista.innerHTML="";
-  CONCURSOS_INFO.forEach(function(info){
-    var atual=info.slug===concursoAtivoSlug();
-    var b=document.createElement("button");
-    b.type="button";
-    b.className="meu-concurso-opcao"+(atual?" atual":"");
-    b.setAttribute("aria-pressed",atual?"true":"false");
-    var textos=document.createElement("span");
-    var nome=document.createElement("span");nome.className="nome";
-    nome.textContent=info.nomeInteiro;
-    var qtd=document.createElement("span");qtd.className="qtd";
-    qtd.textContent=fmtNumero(info.proprias)+" questões reais"+
-      (info.extras?" \u00b7 "+fmtNumero(info.extras)+
-        " de outros concursos":"");
-    textos.appendChild(nome);textos.appendChild(qtd);
-    b.appendChild(textos);
-    if(atual){
-      var selo=document.createElement("span");
-      selo.className="selo-atual";selo.textContent="Atual";
-      b.appendChild(selo);
-    }
-    b.addEventListener("click",function(){
-      if(atual)return;
-      b.disabled=true;
-      trocarConcurso(info.slug,function(){
-        montarListaMeuConcurso();
-        montarEntradaConfig();
-        atualizarTextosConcurso();
-        atualizarTopo();
-        mostrarToast("Agora o seu concurso é "+info.nome+
-          ". O progresso do outro ficou guardado.","ok");
-      });
-    });
-    lista.appendChild(b);
-  });
-  var sub=$("meu-concurso-sub");
-  if(sub)sub.textContent=nomeConcursoAtivo()+
-    " \u00b7 trocar sem apagar o progresso";
+function trilhasAdicionadas(){
+  var lista=[];
+  function somar(slug){
+    if(slugConcursoValido(slug)&&lista.indexOf(slug)===-1)lista.push(slug);
+  }
+  (estado.trilhasAdicionadas||[]).forEach(somar);
+  somar(concursoAtivoSlug());
+  Object.keys(estado.porConcurso||{}).forEach(somar);
+  return lista;
 }
+function materiasDoConcurso(slug){
+  if(slug==="inss")return FILTRO_MATERIAS.map(function(m){return m.nome});
+  var cache=cacheConcurso[slug];
+  if(!cache)return null;
+  return cache.materias.map(function(m){return MATERIAS[m].nome});
+}
+function fecharFolhaConcurso(){
+  var fundo=$("fundo-concurso");
+  if(!fundo.classList.contains("aberta"))return;
+  fundo.classList.remove("aberta");
+  sincronizarTravaFundo();
+  devolverFoco("concurso","btn-perfil-concurso");
+}
+function trocarPelaFolha(slug,botao){
+  if(botao)botao.disabled=true;
+  trocarConcurso(slug,function(){
+    fecharFolhaConcurso();
+    atualizarTextosConcurso();
+    ir(estado.plano&&estado.baseAtual==="plano"?"plano":"estudar",true);
+    atualizarTopo();
+    mostrarToast("Agora o seu concurso é "+nomeCurtoConcurso(slug)+
+      ". O progresso do outro ficou guardado.","ok");
+  });
+  // Sem rede para baixar o concurso, o botao volta a funcionar.
+  setTimeout(function(){if(botao)botao.disabled=false},4000);
+}
+function opcaoTrilha(info,aoTocar){
+  var b=el("button","trilha-opcao");b.type="button";
+  var textos=el("span","textos");
+  textos.appendChild(el("span","nome",info.nomeInteiro));
+  textos.appendChild(el("span","cargo",cargoConcurso(info.slug)));
+  b.appendChild(textos);
+  if(info.slug!=="inss")b.appendChild(el("span","selo-novo","Novo"));
+  b.appendChild(el("span","qtd",fmtNumero(info.proprias)+" questões"));
+  b.addEventListener("click",function(){aoTocar(info,b)});
+  return b;
+}
+function montarFolhaConcurso(modoAdicionar){
+  var corpo=$("trilha-corpo");if(!corpo)return;
+  corpo.innerHTML="";
+  var atual=concursoInfo(concursoAtivoSlug());
+  var titulo=el("h2","",modoAdicionar?"Adicionar nova trilha":"Selecionar trilha");
+  titulo.id="trilha-titulo";titulo.tabIndex=-1;
+  corpo.appendChild(titulo);
+  if(!modoAdicionar){
+    corpo.appendChild(el("p","trilha-sub",
+      "Você pode ter os 13 concursos ao mesmo tempo. "+
+      "Trocar não apaga nada: o progresso de cada um fica guardado."));
+    var card=el("div","trilha-atual");
+    card.appendChild(el("span","rotulo","Concurso atual"));
+    card.appendChild(el("span","nome",atual.nomeInteiro));
+    card.appendChild(el("span","cargo",cargoConcurso(atual.slug)+
+      " · "+fmtNumero(atual.proprias)+" questões reais"+
+      (atual.extras?" · "+fmtNumero(atual.extras)+" de outros concursos":"")));
+    var etiquetas=el("div","trilha-etiquetas");
+    var materias=materiasDoConcurso(atual.slug);
+    if(materias===null){
+      etiquetas.appendChild(el("span","","Carregando as matérias…"));
+      carregarMetaConcursos().then(function(){
+        if($("fundo-concurso").classList.contains("aberta")&&!modoAdicionar)
+          montarFolhaConcurso(false);
+      }).catch(function(){
+        etiquetas.innerHTML="";
+        etiquetas.appendChild(el("span","",
+          "Sem internet para mostrar as matérias agora"));
+      });
+    }else{
+      materias.slice(0,6).forEach(function(nome){
+        etiquetas.appendChild(el("span","",nome));
+      });
+      if(materias.length>6)
+        etiquetas.appendChild(el("span","mais",
+          "+"+(materias.length-6)+(materias.length-6===1?" matéria":" matérias")));
+    }
+    card.appendChild(etiquetas);
+    corpo.appendChild(card);
+    var outras=trilhasAdicionadas().filter(function(slug){
+      return slug!==atual.slug;
+    });
+    if(outras.length){
+      corpo.appendChild(el("h3","trilha-secao","Seus outros concursos"));
+      outras.forEach(function(slug){
+        corpo.appendChild(opcaoTrilha(concursoInfo(slug),
+          function(info,b){trocarPelaFolha(info.slug,b)}));
+      });
+    }
+    var adicionar=el("button","trilha-adicionar");
+    adicionar.type="button";
+    adicionar.innerHTML=svgIcone('<path d="M12 5v14M5 12h14"/>')+
+      "<span>Adicionar nova trilha</span>";
+    adicionar.addEventListener("click",function(){
+      montarFolhaConcurso(true);
+      var busca=$("trilha-busca");
+      if(busca)busca.focus({preventScroll:true});
+    });
+    corpo.appendChild(adicionar);
+  }else{
+    corpo.appendChild(el("p","trilha-sub",
+      "Escolha outro concurso para estudar junto. "+
+      "O atual continua guardado, com todo o progresso."));
+    var busca=el("input","trilha-busca");
+    busca.id="trilha-busca";busca.type="search";
+    busca.placeholder="Concurso ou cargo";
+    busca.setAttribute("aria-label","Buscar concurso ou cargo");
+    corpo.appendChild(busca);
+    var lista=el("div","");
+    corpo.appendChild(lista);
+    var jaTem=trilhasAdicionadas();
+    function desenhar(){
+      lista.innerHTML="";
+      var termo=normalizarBusca(busca.value||"");
+      var achou=0;
+      CONCURSOS_INFO.forEach(function(info){
+        if(jaTem.indexOf(info.slug)!==-1)return;
+        var texto=normalizarBusca(info.nomeInteiro+" "+
+          cargoConcurso(info.slug)+" "+info.slug);
+        if(termo&&texto.indexOf(termo)===-1)return;
+        achou++;
+        lista.appendChild(opcaoTrilha(info,function(i,b){
+          trocarPelaFolha(i.slug,b);
+        }));
+      });
+      if(!achou)lista.appendChild(el("p","trilha-vazia",
+        jaTem.length>=13?"Você já tem os 13 concursos.":
+        "Nenhum concurso com esse nome."));
+    }
+    busca.addEventListener("input",desenhar);
+    desenhar();
+    var voltar=el("button","link-discreto","Voltar");
+    voltar.type="button";
+    voltar.addEventListener("click",function(){montarFolhaConcurso(false)});
+    corpo.appendChild(voltar);
+  }
+}
+function abrirFolhaConcurso(){
+  guardarFoco("concurso");
+  montarFolhaConcurso(false);
+  $("fundo-concurso").classList.add("aberta");
+  sincronizarTravaFundo();
+  var titulo=$("trilha-titulo");
+  if(titulo)titulo.focus({preventScroll:true});
+}
+$("btn-perfil-concurso").addEventListener("click",abrirFolhaConcurso);
+$("fundo-concurso").addEventListener("click",function(e){
+  if(e.target===this)fecharFolhaConcurso();
+});
 function montarEntradaConfig(){
-  var sub=$("entrada-config-sub");
-  var ent=estado.entradaApp;
-  if(sub)sub.textContent=ent&&ent.concluida
-    ?(ent.concurso?concursoInfo(ent.concurso).nome:"INSS")+" · "+(rotuloEntrada(NIVEIS_ENTRADA,ent.nivel)||"")+
-      (ent.querPlano&&ent.tempo?" · "+rotuloTempoPlano(ent.tempo)+" por dia":"")+
-      (ent.querPlano&&(ent.materiasPorDia===1||ent.materiasPorDia===2)
-        ?" · "+ent.materiasPorDia+(ent.materiasPorDia===2?" matérias":" matéria")+" por dia":"")+
-      " · "+(ent.querPlano?"com plano de estudos":"por conta própria")
-    :"Concurso, estudo e plano.";
-  var subPlano=$("plano-config-sub");
-  if(subPlano)subPlano.textContent=estado.plano
-    ?"Plano ativo. Toque para ver a missão e a semana."
-    :(ent&&ent.querPlano===false
-      ?"Você preferiu estudar por conta própria. Ative o plano quando quiser."
-      :"Monte um plano de estudos quando quiser.");
+  atualizarTextosConcurso();
 }
 // Respostas alteradas valem tambem para o plano ja montado, sem
 // apagar progresso nem questoes feitas.
@@ -20669,18 +20896,47 @@ function sairEntradaApp(){
 }
 function concluirEntradaApp(){
   var ent=garantirEntradaApp();
+  if(ent.concurso&&ent.concurso!==concursoAtivoSlug()&&
+     estado.porConcurso&&estado.porConcurso[ent.concurso]&&
+     temProgresso(estado.porConcurso[ent.concurso])&&
+     !concluirEntradaApp.confirmadoDestino){
+    var destinoNome=nomeCurtoConcurso(ent.concurso);
+    abrirConfirmar("Entrar no concurso "+destinoNome+"?",
+      "Esse concurso já tem progresso guardado. Entrar nele não apaga nada, "+
+      "e as respostas novas não mudam o plano dele.",
+      "Entrar sem apagar",function(){
+        concluirEntradaApp.confirmadoDestino=true;
+        concluirEntradaApp();
+        concluirEntradaApp.confirmadoDestino=false;
+      },false,{cancelarTexto:"Escolher outro"});
+    return;
+  }
   if(ent.concurso&&ent.concurso!==concursoAtivoSlug()){
     // Escolheu outro concurso nas perguntas: troca guardando
     // o atual e trazendo o dele, com as respostas da entrada.
     var respostas=JSON.parse(JSON.stringify(ent));
+    var destinoComProgresso=!!(estado.porConcurso&&
+      estado.porConcurso[ent.concurso]&&
+      temProgresso(estado.porConcurso[ent.concurso]));
     trocarConcurso(ent.concurso,function(){
-      estado.entradaApp=Object.assign({},estado.entradaApp,respostas);
+      if(destinoComProgresso){
+        // Outro concurso intacto: so nome e e-mail acompanham.
+        estado.entradaApp.nome=respostas.nome||estado.entradaApp.nome;
+        estado.entradaApp.email=respostas.email||estado.entradaApp.email;
+        estado.entradaApp.recomecar=false;
+        if(!estado.entradaApp.concluida)
+          estado.entradaApp=Object.assign({},estado.entradaApp,respostas,
+            {recomecar:false});
+      }else{
+        estado.entradaApp=Object.assign({},estado.entradaApp,respostas);
+      }
       concluirEntradaApp();
     });
     return;
   }
   var jaConcluida=ent.concluida;
   ent.concluida=true;
+  ent.recomecar=false;
   ent.aberta=false;ent.retomar=false;
   entradaEditandoResumo=false;
   if(ent.querPlano===true)montarPlanoDaEntrada();
@@ -21013,8 +21269,13 @@ function renderEntradaApp(){
   }
   if(ent.passo===0){
     fala("assets/kitsu-r-bussola.webp","Kitsu com uma bússola",
-      "Qual concurso você está estudando?",
+      "Para qual concurso você está estudando?",
       "Escolha o concurso para preparar seu ambiente de estudo.");
+    var buscaConcurso=el("input","ent-busca");
+    buscaConcurso.type="search";
+    buscaConcurso.placeholder="Concurso ou cargo";
+    buscaConcurso.setAttribute("aria-label","Buscar concurso ou cargo");
+    corpo.appendChild(buscaConcurso);
     var atualConcurso=CONCURSOS_ENTRADA.filter(function(o){return o.valor===ent.concurso})[0];
     perguntaOpcoes(CONCURSOS_ENTRADA,ent.concurso,function(op){
       ent.concurso=op.valor;
@@ -21024,6 +21285,24 @@ function renderEntradaApp(){
       // comeca a baixar o indice dele.
       if(op.valor!=="inss")carregarMetaConcursos().catch(function(){});
     },atualConcurso?atualConcurso.kitsu:"");
+    var caixaOpcoesConcurso=corpo.querySelector(".pesquisa-opcoes");
+    var vaziaConcurso=el("p","trilha-vazia","Nenhum concurso com esse nome.");
+    vaziaConcurso.hidden=true;
+    corpo.appendChild(vaziaConcurso);
+    buscaConcurso.addEventListener("input",function(){
+      var termo=normalizarBusca(buscaConcurso.value||"");
+      var visiveis=0;
+      Array.prototype.forEach.call(
+        caixaOpcoesConcurso.querySelectorAll(".pesquisa-opcao"),
+        function(botao,i){
+          var op=CONCURSOS_ENTRADA[i];
+          var texto=normalizarBusca(op.nome+" "+op.detalhe+" "+op.valor);
+          var mostrar=!termo||texto.indexOf(termo)!==-1;
+          botao.hidden=!mostrar;
+          if(mostrar)visiveis++;
+        });
+      vaziaConcurso.hidden=visiveis>0;
+    });
     prepararContinuar("Continuar",slugConcursoValido(ent.concurso),
       "Escolha o concurso para continuar.",avancar);
   }else if(ent.passo===1){
@@ -21259,25 +21538,6 @@ function renderEntradaApp(){
   }
   if(titulo)titulo.focus({preventScroll:true});
 }
-$("btn-meu-concurso-config").addEventListener("click",function(){
-  var corpo=$("config-meu-concurso-corpo");
-  var abrir=corpo.hidden;
-  corpo.hidden=!abrir;
-  this.setAttribute("aria-expanded",abrir?"true":"false");
-  if(abrir){
-    montarListaMeuConcurso();
-    carregarMetaConcursos().then(montarListaMeuConcurso)
-      .catch(function(){});
-  }
-});
-$("btn-entrada-config").addEventListener("click",function(){
-  abrirEntradaApp(null,"configuracoes");
-});
-$("btn-plano-config").addEventListener("click",function(){
-  if(estado.plano)ir("plano");
-  else abrirConfirmacaoMontarPlano("configuracoes");
-});
-$("btn-prioriza-config").addEventListener("click",function(){ir("prioriza")});
 $("btn-ajuda-config").addEventListener("click",function(){
   var corpo=$("config-ajuda-corpo"),aberto=corpo.hidden;
   corpo.hidden=!aberto;
@@ -23624,6 +23884,7 @@ function carregarScriptConta(src){
     document.head.appendChild(s);
   });
 }
+var contaPrimeiraResposta=null,contaPrimeiraResolve=null;
 function garantirConta(){
   if(contaAuth&&contaDb)return Promise.resolve(true);
   if(contaCarregando)return contaCarregando;
@@ -23647,8 +23908,17 @@ function garantirConta(){
       contaAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
         .catch(function(){});
       contaAuth.getRedirectResult().catch(function(e){erroConta(e)});
+      if(!contaPrimeiraResposta)
+        contaPrimeiraResposta=new Promise(function(resolve){
+          contaPrimeiraResolve=resolve;
+        });
       contaAuth.onAuthStateChanged(function(user){
         contaUsuario=user;
+        if(contaPrimeiraResolve){
+          var resolver=contaPrimeiraResolve;
+          contaPrimeiraResolve=null;
+          resolver(user);
+        }
         if(!user){
           contaSincronizadoPara=null;contaUltimoEnviado=null;
           if(!contaConfirmandoEmail)
@@ -23822,8 +24092,29 @@ function enviarNuvemAgora(textoExplicito){
   }
   setContaEstado("Salvando na nuvem…");
   montarConta();
-  contaEnviando=refNuvemConta().set({
-    estadoTexto:texto,atualizadoEm:Date.now(),versao:1,origem:CONTA_DOC
+  var geracaoTexto=0;
+  try{geracaoTexto=JSON.parse(texto).geracao||0}catch(e){}
+  var refNuvem=refNuvemConta();
+  contaEnviando=contaDb.runTransaction(function(transacao){
+    return transacao.get(refNuvem).then(function(doc){
+      if(doc.exists){
+        var dados=doc.data()||{};
+        var geracaoNuvem=0;
+        try{
+          geracaoNuvem=(typeof dados.estadoTexto==="string"?
+            JSON.parse(dados.estadoTexto).geracao:
+            (dados.estado&&dados.estado.geracao))||0;
+        }catch(e){}
+        if(geracaoNuvem>geracaoTexto){
+          var erro=new Error("geracao-antiga");
+          erro.geracaoAntiga=true;
+          throw erro;
+        }
+      }
+      transacao.set(refNuvem,{
+        estadoTexto:texto,atualizadoEm:Date.now(),versao:1,origem:CONTA_DOC
+      });
+    });
   }).then(function(){
     contaUltimoEnviado=texto;
     contaUltimaHora=Date.now();
@@ -23835,6 +24126,13 @@ function enviarNuvemAgora(textoExplicito){
     return true;
   }).catch(function(e){
     contaEnviando=null;
+    if(e&&e.geracaoAntiga){
+      // Outro aparelho apagou ou avancou mais: vale a nuvem,
+      // sem subir o registro velho por cima.
+      contaUltimoEnviado=null;
+      sincronizarNuvem(false);
+      return false;
+    }
     if(navigator.onLine===false)
       setContaEstado("Sem internet: salvo neste aparelho. Quando a conexão voltar, sobe para a nuvem.","erro");
     else erroConta(e);
@@ -24122,6 +24420,7 @@ function limparAparelhoDepoisDeSair(geracaoAntes,uidAntes){
   montarConta();
 }
 function sairConta(){
+  var uidAntesSair=contaUsuario?contaUsuario.uid:"";
   var btn=$("btn-conta-sair");
   btn.disabled=true;
   if(contaTimerEnvio){clearTimeout(contaTimerEnvio);contaTimerEnvio=null}
@@ -24138,7 +24437,7 @@ function sairConta(){
     return (contaAuth?contaAuth.signOut():Promise.resolve()).then(function(){
       contaUsuario=null;
       btn.disabled=false;
-      limparAparelhoDepoisDeSair(geracaoAntes,contaUsuario?contaUsuario.uid:"");
+      limparAparelhoDepoisDeSair(geracaoAntes,uidAntesSair);
       setContaEstado("Você saiu da conta. O progresso ficou guardado na nuvem e este aparelho foi limpo.");
       montarConta();
       mostrarToast("Você saiu da conta","info");
@@ -24254,7 +24553,7 @@ var loginFechandoVoluntario=false,loginInfoOrigem=null;
 var loginVoltarPendente=false,loginAbrirPendente=false;
 var LOGIN_INFO={
   privacidade:{titulo:"Privacidade",
-    texto:"O progresso fica salvo neste aparelho. Ao entrar com Google ou pelo link no e-mail, sem senha, ele também fica guardado na nuvem do Firebase, junto do nome e do e-mail da conta, só para recuperar seu estudo em outro aparelho. Sair da conta limpa nome, e-mail e progresso deste aparelho; o que está na nuvem continua guardado para quando você voltar. O backup é um arquivo seu, baixado e importado por você. Não há cobrança, anúncios nem venda dos seus dados nesta versão. Apagar progresso e plano nas Configurações apaga deste aparelho e, com a conta aberta, também da nuvem, mantendo login, nome e e-mail; se a nuvem não confirmar, nada é apagado."},
+    texto:"O progresso fica salvo neste aparelho. Ao entrar com Google ou pelo link no e-mail, sem senha, ele também fica guardado na nuvem do Firebase, junto do nome e do e-mail da conta, só para recuperar seu estudo em outro aparelho. Sair da conta limpa nome, e-mail e progresso deste aparelho; o que está na nuvem continua guardado para quando você voltar. O backup é um arquivo seu, baixado e importado por você. Não há cobrança, anúncios nem venda dos seus dados nesta versão. Apagar progresso e plano nas Configurações apaga só o concurso atual deste aparelho e, com a conta aberta, também da nuvem daquela conta, mantendo a conta, nome, e-mail e os outros concursos; se a nuvem não confirmar, nada é apagado. Depois a pessoa volta para a tela de entrada e responde as perguntas de novo."},
   termos:{titulo:"Termos",
     texto:"Versão 0.1, grátis e sem cobrança: 1.029 questões reais de 9 provas do INSS para Técnico do Seguro Social, Cebraspe e Cespe/UnB, Certo ou Errado, incluindo as provas do curso de formação, e 420 questões produzidas para treino, sempre marcadas como produzidas e separadas das reais. Ainda não são todas as questões do concurso. Questões anuladas não entram. Prova antiga pode ter lei que mudou: quando isso é conhecido, o aviso aparece junto da resolução, e a prova do curso de formação foi respondida à luz das apostilas do curso. Confira sempre a legislação vigente. Errou, aprende e revisa até acertar."}
 };
@@ -24317,7 +24616,7 @@ function animarMassaLogin(alvo,duracao,aoTerminar){
 function avancarDepoisDaConta(forcarPerguntas){
   var ent=garantirEntradaApp();
   if(ent.concluida){ir("estudar",true);atualizarTopo();return}
-  if(forcarPerguntas||ent.retomar||ent.passo>0||
+  if(forcarPerguntas||ent.recomecar||ent.retomar||ent.passo>0||
      !temProgressoNesteAparelho()){
     abrirEntradaApp(null,"login",true);
     return;
@@ -24723,6 +25022,9 @@ talvezAbrirTutorialPrimeiraVez();
 // entra na conta pelas Configuracoes quando quiser. Voltando
 // pelo link do e-mail, a frente abre ja no formulario.
 if(/[?&](mode=signIn|oobCode=)/.test(location.search))garantirConta();
+else if(estado.entradaApp&&estado.entradaApp.recomecar&&
+        !estado.entradaApp.concluida)
+  abrirLoginFrente("abertura");
 else if(estado.entradaApp&&estado.entradaApp.retomar&&
         estado.entradaApp.aberta&&!estado.entradaApp.concluida)
   abrirEntradaApp(null,"login",true);

@@ -8359,6 +8359,110 @@ function aplicarSomVibracao(ligado){
 $("btn-som-ligado").addEventListener("click",function(){aplicarSomVibracao(true)});
 $("btn-som-desligado").addEventListener("click",function(){aplicarSomVibracao(false)});
 aplicarSomVibracao(somVibracaoLigado());
+/* Sons de estudo (30/12/2026), receitas da parte gratis do
+   Bencho (bencho.dev/sounds), codigo aberto MIT no GitHub
+   cabralorenzo/bencho, Copyright (c) 2026 Lorenzo Cabra.
+   Som gerado por codigo no navegador, sem arquivo de audio e
+   sem nenhum som pago baixado. So quatro, volume bem baixo:
+   paid no acerto, hush no erro, landed ao concluir e tick ao
+   salvar. Toque em botao ficou de fora para nao enjoar.
+   So toca depois de toque/tecla recente da pessoa, nunca ao
+   abrir, e o interruptor Som e vibracao das Configuracoes
+   desliga tudo. Onde o navegador deixa, sessao de audio
+   ambiente respeita o silencioso do aparelho. */
+var SONS_ESTUDO={
+  acerto:{volume:0.45,notas:[
+    {hz:587,ms:170,gain:0.05,wave:"sine",cut:2600,atk:5},
+    {hz:880,ms:460,gain:0.046,wave:"sine",cut:2800,atk:6,at:95},
+    {hz:1760,ms:300,gain:0.009,wave:"sine",atk:8,at:100}]},
+  erro:{volume:0.5,notas:[
+    {hz:330,to:247,ms:88,gain:0.03,wave:"sine",cut:720,atk:8}]},
+  concluir:{volume:0.5,notas:[
+    {hz:330,to:620,ms:120,gain:0.018,wave:"triangle",cut:1400,atk:30},
+    {hz:784,ms:120,gain:0.04,wave:"sine",cut:2600,atk:4,at:70},
+    {hz:1047,ms:130,gain:0.04,wave:"sine",cut:2800,atk:4,at:140},
+    {hz:1319,ms:520,gain:0.044,wave:"sine",cut:3000,atk:5,at:210},
+    {hz:2638,ms:320,gain:0.007,wave:"sine",atk:8,at:215}]},
+  salvar:{volume:0.35,notas:[
+    {hz:196,to:130,ms:150,gain:0.07,wave:"sine",cut:900}]},
+  clique:{volume:0.35,notas:[
+    {hz:2270,to:2080,ms:30,gain:0.04,atk:1,glide:10},
+    {hz:3370,to:3100,ms:26,gain:0.032,atk:1},
+    {hz:4200,ms:18,gain:0.04,noise:"bandpass",q:1.2,atk:1},
+    {hz:520,to:420,ms:30,gain:0.0096,atk:1}]}
+};
+var ultimoToqueSom=0,ultimoSomProprio=0,somEstudoCtx=null;
+["pointerdown","keydown"].forEach(function(tipoEvento){
+  document.addEventListener(tipoEvento,function(){
+    ultimoToqueSom=Date.now();
+  },true);
+});
+function tocarSomEstudo(nome){
+  if(!somVibracaoLigado())return;
+  if(Date.now()-ultimoToqueSom>2000)return;
+  if(document.hidden)return;
+  var som=SONS_ESTUDO[nome];
+  if(!som)return;
+  if(nome!=="clique")ultimoSomProprio=Date.now();
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(navigator.audioSession){
+      try{navigator.audioSession.type="ambient"}catch(e){}
+    }
+    if(!somEstudoCtx)somEstudoCtx=new AC();
+    if(somEstudoCtx.state==="suspended")somEstudoCtx.resume();
+    var base=somEstudoCtx.currentTime+0.005;
+    som.notas.forEach(function(n){
+      var t0=base+(n.at||0)/1000,t1=t0+n.ms/1000;
+      var tg=t0+((n.glide||n.ms)/1000);
+      var osc;
+      if(n.noise){
+        var tam=Math.max(1,Math.floor(somEstudoCtx.sampleRate*n.ms/1000));
+        var buf=somEstudoCtx.createBuffer(1,tam,somEstudoCtx.sampleRate);
+        var dados=buf.getChannelData(0);
+        for(var i=0;i<tam;i++)dados[i]=Math.random()*2-1;
+        osc=somEstudoCtx.createBufferSource();osc.buffer=buf;
+      }else{
+        osc=somEstudoCtx.createOscillator();
+        osc.type=n.wave||"sine";
+        osc.frequency.setValueAtTime(n.hz,t0);
+        if(n.to)osc.frequency.exponentialRampToValueAtTime(n.to,tg);
+      }
+      var ganho=somEstudoCtx.createGain();
+      var atk=Math.min((n.atk||4)/1000,(n.ms/1000)*0.6);
+      var pico=(n.gain||0.05)*som.volume;
+      ganho.gain.setValueAtTime(0.0001,t0);
+      ganho.gain.exponentialRampToValueAtTime(pico,t0+atk);
+      ganho.gain.exponentialRampToValueAtTime(0.0001,t1);
+      var cauda=osc;
+      if(n.noise){
+        var filtro=somEstudoCtx.createBiquadFilter();
+        filtro.type="bandpass";filtro.frequency.value=n.hz;
+        filtro.Q.value=n.q||1;
+        osc.connect(filtro);cauda=filtro;
+      }else if(n.cut){
+        var filtro=somEstudoCtx.createBiquadFilter();
+        filtro.type="lowpass";filtro.frequency.value=n.cut;
+        osc.connect(filtro);cauda=filtro;
+      }
+      cauda.connect(ganho);ganho.connect(somEstudoCtx.destination);
+      osc.start(t0);osc.stop(t1+0.02);
+    });
+  }catch(e){}
+}
+
+/* Clique em qualquer botao, card, aba e voltar: ouvinte
+   unico, sem ligar botao por botao. Roda depois dos
+   tratadores do proprio botao; se um som proprio acabou de
+   tocar (acerto, erro, salvar, concluir), o clique cala. */
+document.addEventListener("click",function(ev){
+  var alvo=ev.target.closest("button,[role=button],a");
+  if(!alvo||alvo.disabled)return;
+  if(Date.now()-ultimoSomProprio<120)return;
+  tocarSomEstudo("clique");
+});
+
 /* Ranking opcional, equilibrio aprovado em 25/12/2026: conteudo
    serio manda e o jogo e tempero. A escolha fica guardada no
    aparelho, a parte do progresso, como o tema, a demonstracao e
@@ -9305,6 +9409,7 @@ function confirmarSalvarFiltro(e){
   salvar();atualizarTopo();
   fecharSalvarFiltro();
   montarTreino();
+  tocarSomEstudo("salvar");
   mostrarToast("Filtro registrado");
 }
 function abrirFiltros(origem){
@@ -9892,6 +9997,7 @@ function salvarAnotacaoLinha(){
   if(texto)estado.anotacoes[idx]=texto;
   else delete estado.anotacoes[idx];
   salvar();atualizarAnotacao();atualizarResolucoesSeVisivel();
+  if(texto)tocarSomEstudo("salvar");
   mostrarToast(texto?"Anotação registrada":"Anotação removida");
 }
 $("cad-anotacao-salvar").addEventListener("click",salvarAnotacaoLinha);
@@ -10021,6 +10127,7 @@ function responder(escolha){
   ultimoXP=contagem.xp;
   pintarResposta(escolha);
   if(contagem.acertou)respostaTatil($("feedback"));
+  tocarSomEstudo(contagem.acertou?"acerto":"erro");
   pintarBarraQuestao();
   atualizarTopo();
   $("feedback").scrollIntoView({behavior:"auto",block:"nearest"});
@@ -23570,6 +23677,7 @@ function renderRevisaoPergunta(info){
     function(){fecharRevisaoPorHoje(info,"sem-reforco")});
 }
 function renderConcluirRevisao(info,confirmandoAdiantar){
+  if(!confirmandoAdiantar&&info.completou&&!info._somConcluir){info._somConcluir=true;tocarSomEstudo("concluir")}
   // Janela propria de conclusao, separada da tela inicial e sem
   // a lista da semana embaixo (ver .janela-concluido no estilo).
   definirJanelaConcluido(true);
@@ -23621,6 +23729,7 @@ function renderConcluirRevisao(info,confirmandoAdiantar){
   anexarOpcoesDiaFechado(caixa,{missao:info.missao,tipo:"revisao-semana",total:0,acertos:0},!!confirmandoAdiantar,function(conf){renderConcluirRevisao(info,conf)},"concluir");
 }
 function renderConcluir(info,confirmandoAdiantar){
+  if(!confirmandoAdiantar&&!info._somConcluir){info._somConcluir=true;tocarSomEstudo("concluir")}
   // Janela propria de conclusao, separada da tela inicial e sem
   // a lista da semana embaixo (ver .janela-concluido no estilo).
   // Titulo simples, placar e materia e conteúdo numa linha so.

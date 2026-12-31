@@ -8013,6 +8013,35 @@ function rolagemForaDoCard(e){
 }
 document.addEventListener("wheel",rolagemForaDoCard,{passive:false});
 document.addEventListener("touchmove",rolagemForaDoCard,{passive:false});
+// Entrada de cada aba: os blocos sobem de leve, um atras do outro.
+// Usa translate e opacity e nao deixa estilo depois de terminar,
+// para nao mexer nos elementos fixos e grudados das telas.
+function animarEntrada(tela,anterior){
+  var abas={estudar:1,plano:1,revisao:1,edital:1,configuracoes:1};
+  if(!abas[tela]||!Element.prototype.animate)return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var tut=document.querySelector(".tutorial-guiado");
+  if(tut&&getComputedStyle(tut).display!=="none")return;
+  var entreBases=(tela==="estudar"||tela==="plano")&&(anterior==="estudar"||anterior==="plano");
+  var raizes=tela==="estudar"?["ini-atividade","ini-estudo-pendente","tela-estudar","tela-inicio"]
+    :tela==="plano"?["ini-atividade","ini-estudo-pendente","tela-plano"]:["tela-"+tela];
+  if(entreBases)raizes=tela==="estudar"?["tela-estudar","tela-inicio"]:["tela-plano"];
+  function visiveis(el){return Array.prototype.filter.call(el.children,function(f){return f.getClientRects().length>0})}
+  var blocos=[];
+  raizes.forEach(function(id){
+    var el=$(id);
+    if(!el||!el.getClientRects().length)return;
+    if(id.indexOf("tela-")!==0){blocos.push(el);return}
+    var filhos=visiveis(el);
+    while(filhos.length===1&&visiveis(filhos[0]).length>1)filhos=visiveis(filhos[0]);
+    blocos=blocos.concat(filhos);
+  });
+  blocos.forEach(function(el,i){
+    if(getComputedStyle(el).position==="fixed")return;
+    el.animate([{opacity:0,translate:"0 10px"},{opacity:1,translate:"0 0"}],
+      {duration:240,delay:Math.min(i,4)*30,easing:"cubic-bezier(.2,.7,.3,1)",fill:"backwards"});
+  });
+}
 function ir(tela,semHistorico){
   // Inicio e a tela antiga restaurada, aberta em QUESTOES:
   // saudacao, QUESTOES | PLANO, calendario, card principal
@@ -8137,6 +8166,7 @@ function ir(tela,semHistorico){
   // Voltar do navegador ou do Android volta para a tela anterior
   // dentro do aplicativo: cada troca de tela entra no historico.
   var mudouTela=tela!==telaAtual;
+  var anterior=telaAtual;
   if(mudouTela&&!semHistorico&&telaAtual&&
      pilhaVoltar[pilhaVoltar.length-1]!==telaAtual){
     pilhaVoltar.push(telaAtual);
@@ -8161,6 +8191,7 @@ function ir(tela,semHistorico){
   }
   if(typeof talvezAbrirTutorialPrimeiraVez==="function")
     talvezAbrirTutorialPrimeiraVez();
+  if(mudouTela)animarEntrada(tela,anterior);
 }
 // Destino do voltar: tela guardada no historico, com a mesma
 // protecao de sempre. Questao so reabre com fila pendente (e

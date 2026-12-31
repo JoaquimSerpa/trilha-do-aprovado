@@ -3720,6 +3720,28 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
  .ini-atividade .troca-base{width:360px}
  .ini-semana-grade{max-width:none}
 }
+
+/* Transicoes que servem (30/12/2026): texto deslizando, certo
+   desenhando, numero girando e lupa abrindo a busca. Leves,
+   nunca seguram a acao; movimento reduzido desliga tudo. */
+.transicao-texto{display:inline-block;transition:opacity .12s ease,transform .12s ease}
+.transicao-texto.texto-sai{opacity:0;transform:translateY(-7px)}
+@keyframes texto-entra{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.transicao-texto.texto-entra{animation:texto-entra .16s ease}
+.toast.mostra:not(.info) svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:certo-desenha .38s ease .05s forwards}
+@keyframes certo-desenha{to{stroke-dashoffset:0}}
+@keyframes numero-gira{0%{transform:translateY(45%);opacity:0}60%{transform:translateY(-8%);opacity:1}100%{transform:none;opacity:1}}
+.numero-gira{display:inline-block;animation:numero-gira .34s ease}
+.filtrar-busca{transition:transform .2s ease}
+.filtrar-busca svg{transition:transform .2s ease,color .2s ease}
+.filtrar-busca.busca-aberta svg{transform:translateY(-50%) scale(1.15);color:var(--roxo)}
+.filtrar-busca.busca-aberta input{border-color:var(--roxo)}
+@media (prefers-reduced-motion:reduce){
+ .transicao-texto{transition:none}
+ .transicao-texto.texto-entra,.numero-gira,.toast.mostra:not(.info) svg path{animation:none}
+ .toast.mostra:not(.info) svg path{stroke-dashoffset:0}
+ .filtrar-busca,.filtrar-busca svg{transition:none}
+}
 </style>
 </head>
 <body>
@@ -8299,12 +8321,12 @@ function montarSemana(){
   var caixa=$("ini-semana");
   caixa.innerHTML=html;
   caixa.setAttribute("aria-label","Atividade semanal: sequência de "+sequencia+(sequencia===1?" dia":" dias")+". "+resumo.join(", "));
-  $("ini-sequencia-valor").textContent=sequencia+(sequencia===1?" dia":" dias");
+  girarNumero($("ini-sequencia-valor"),sequencia,function(v){return v+(v===1?" dia":" dias")});
   var totalSemana=0;
   for(var dSem=0;dSem<7;dSem++)
     totalSemana+=estado.dias[dataStr(dSem-desdeSegunda)]||0;
   var numeroSemana=$("ini-semana-numero");
-  if(numeroSemana)numeroSemana.textContent=totalSemana;
+  if(numeroSemana)girarNumero(numeroSemana,totalSemana);
   return sequencia;
 }
 /* Tema claro/escuro: botoes de escolha no card Aparencia das
@@ -9146,10 +9168,50 @@ function respostaTatil(elemento){
   },{once:true});
   try{if(navigator.vibrate&&somVibracaoLigado())navigator.vibrate(15)}catch(e){}
 }
+
+/* Transicoes que servem (30/12/2026), pecas reaproveitaveis. */
+function movimentoReduzido(){
+  return !!(window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function trocarTextoDeslizando(el,texto){
+  if(!el)return;
+  if(el.textContent===texto||movimentoReduzido()||!el.offsetParent){
+    el.textContent=texto;return;
+  }
+  el.classList.add("transicao-texto","texto-sai");
+  clearTimeout(el._trocaTextoTimer);
+  el._trocaTextoTimer=setTimeout(function(){
+    el.textContent=texto;
+    el.classList.remove("texto-sai");
+    el.classList.add("texto-entra");
+    setTimeout(function(){el.classList.remove("texto-entra")},180);
+  },120);
+}
+function girarNumero(el,valor,formato){
+  if(!el)return;
+  var anterior=el.dataset.valorNumero;
+  el.dataset.valorNumero=String(valor);
+  el.textContent=formato?formato(valor):String(valor);
+  if(anterior===undefined||anterior===String(valor)||movimentoReduzido())
+    return;
+  el.classList.remove("numero-gira");void el.offsetWidth;
+  el.classList.add("numero-gira");
+  el.addEventListener("animationend",function(){
+    el.classList.remove("numero-gira")},{once:true});
+}
+document.addEventListener("focusin",function(e){
+  var caixa=e.target.closest&&e.target.closest(".filtrar-busca");
+  if(caixa)caixa.classList.add("busca-aberta");
+});
+document.addEventListener("focusout",function(e){
+  var caixa=e.target.closest&&e.target.closest(".filtrar-busca");
+  if(caixa)caixa.classList.remove("busca-aberta");
+});
 function mostrarToast(texto,classe){
   var toast=$("toast");
   toastTimers.forEach(clearTimeout);toastTimers=[];
-  $("toast-texto").textContent=texto;
+  trocarTextoDeslizando($("toast-texto"),texto);
   toast.className="toast"+(classe?" "+classe:"");
   toast.hidden=false;
   toast.classList.add("mostra");
@@ -24127,7 +24189,7 @@ var contaEstadoTexto="",contaEstadoClasse="";
 var loginCodigoAberto=false,codigoTesteAtual="",codigoEmailAtual="",codigoVerificando=false;
 function setCodigoEstado(texto,classe){
   var el=$("login-codigo-estado");
-  if(el){el.textContent=texto;el.className="login-email-estado"+(classe?" "+classe:"")}
+  if(el){trocarTextoDeslizando(el,texto);el.className="login-email-estado"+(classe?" "+classe:"")}
 }
 // Codigo de teste so fora do endereco real: nesta copia do
 // Muse e no endereco de teste. No site real, a entrada por
@@ -24139,9 +24201,9 @@ function codigoTestePermitido(){
 function setContaEstado(texto,classe){
   contaEstadoTexto=texto;contaEstadoClasse=classe||"";
   var el=$("conta-estado");
-  if(el){el.textContent=texto;el.className="login-estado"+(classe?" "+classe:"")}
+  if(el){trocarTextoDeslizando(el,texto);el.className="login-estado"+(classe?" "+classe:"")}
   var elEmail=$("login-email-estado");
-  if(elEmail){elEmail.textContent=texto;elEmail.className="login-email-estado"+(classe?" "+classe:"")}
+  if(elEmail){trocarTextoDeslizando(elEmail,texto);elEmail.className="login-email-estado"+(classe?" "+classe:"")}
 }
 function horaConta(quando){
   var d=new Date(quando||Date.now());

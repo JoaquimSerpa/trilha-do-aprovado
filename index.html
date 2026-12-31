@@ -983,6 +983,18 @@ button.linha-treino:disabled{opacity:.45;cursor:default}
 .alt.ae.certa .letra{background:var(--verde);border-color:var(--verde);color:#fff}
 .alt.ae.errada .letra{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
 .alt.ae .texto{font-size:17px;line-height:1.45;font-weight:600;overflow-wrap:anywhere;min-width:0}
+/* Codigo na questao (30/12/2026): questao de programacao vinha
+   como texto corrido, tudo grudado. Codigo ganha bloco proprio
+   com fonte de codigo e quebras de linha; rolagem lateral so
+   dentro do bloco, nunca na tela inteira. Conteudo e gabarito
+   nao mudam, so a exibicao. */
+.codigo-questao{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13.5px;line-height:1.55;font-weight:500;letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;overflow-x:auto;overflow-y:hidden;max-width:100%;background:var(--cartao2);border:1px solid var(--borda);border-radius:12px;padding:12px 13px;margin:10px 0;-webkit-overflow-scrolling:touch;tab-size:2;text-align:left}
+.enunciado .codigo-questao,.texto-base-corpo .codigo-questao{font-size:14px}
+.alt .texto{flex:1}
+.alt .texto .codigo-questao{margin:0}
+.alt.sel .codigo-questao{background:color-mix(in srgb,var(--cartao) 55%,transparent);border-color:var(--roxo-contorno)}
+.alt.certa .codigo-questao,.alt.errada .codigo-questao{background:color-mix(in srgb,var(--cartao) 55%,transparent)}
+@media (min-width:1024px){.codigo-questao{font-size:14.5px}.enunciado .codigo-questao{font-size:15px}}
 .chip.extra{background:var(--aviso-fundo);color:var(--aviso);border:1px solid var(--aviso-borda)}
 #lista-meu-concurso{display:grid;gap:8px;margin-top:10px}
 .meu-concurso-opcao{width:100%;text-align:left;border:2px solid var(--borda);background:var(--cartao);border-radius:var(--raio-interno);padding:14px 15px;font-family:var(--fonte-texto);color:var(--texto)}
@@ -8375,8 +8387,9 @@ var SONS_ESTUDO={
     {hz:587,ms:170,gain:0.05,wave:"sine",cut:2600,atk:5},
     {hz:880,ms:460,gain:0.046,wave:"sine",cut:2800,atk:6,at:95},
     {hz:1760,ms:300,gain:0.009,wave:"sine",atk:8,at:100}]},
-  erro:{volume:0.5,notas:[
-    {hz:330,to:247,ms:88,gain:0.03,wave:"sine",cut:720,atk:8}]},
+  erro:{volume:0.55,notas:[
+    {hz:349,to:262,ms:150,gain:0.045,wave:"sine",cut:900,atk:6},
+    {hz:262,to:220,ms:190,gain:0.04,wave:"sine",cut:800,atk:6,at:95}]},
   concluir:{volume:0.5,notas:[
     {hz:330,to:620,ms:120,gain:0.018,wave:"triangle",cut:1400,atk:30},
     {hz:784,ms:120,gain:0.04,wave:"sine",cut:2600,atk:4,at:70},
@@ -8577,15 +8590,65 @@ function questaoNoSpecFiltro(q,spec){
     return a.conteudo===conteudoFiltroQuestao(q);
   });
 }
+/* Cache do filtro (30/12/2026): cada clique em Filtrar
+   questoes varria as 44.781 questoes umas 7 vezes (situacoes,
+   disponiveis, contagem separada) e no computador atrasava.
+   O resultado so muda com concurso, recorte ou progresso;
+   a chave guarda os tres e o cache e pequeno. */
+var cacheFiltro={};
+function chaveCacheFiltro(spec){
+  return concursoAtivoSlug()+"|"+JSON.stringify(spec)+"|"+
+    estado.feitas+"|"+(estado.respondidas||[]).length+"|"+
+    (estado.erros||[]).length+"|"+
+    (estado.historicoRespostas||[]).length+"|"+estado.pos+"|"+
+    (estado.simulado?estado.simulado.fila.length:0)+"|"+
+    (META_CONCURSOS?"meta":"sem-meta");
+}
 function contagemSeparadaFiltro(spec){
+  if(spec){
+    var chaveC="c|"+chaveCacheFiltro(spec);
+    if(cacheFiltro[chaveC])return cacheFiltro[chaveC];
+    var resultadoC=contagemSeparadaFiltroReal(spec);
+    if(Object.keys(cacheFiltro).length>300)cacheFiltro={};
+    cacheFiltro[chaveC]=resultadoC;
+    return resultadoC;
+  }
+  return contagemSeparadaFiltroReal(spec);
+}
+/* Recorte preparado uma vez: conjuntos prontos em vez de
+   filtrar lista por questao nas 44 mil. Mesmo resultado de
+   questaoNoSpecFiltro + questaoNaSituacaoFiltro. */
+function preparoSpecFiltro(spec){
+  var materias={},assuntosPorMateria={},respondidas={};
+  spec.materias.forEach(function(m){materias[m]=1});
+  (spec.assuntos||[]).forEach(function(a){
+    if(!assuntosPorMateria[a.materia])assuntosPorMateria[a.materia]={};
+    assuntosPorMateria[a.materia][a.conteudo]=1;
+  });
+  (estado.respondidas||[]).forEach(function(i){respondidas[i]=1});
+  var reservadas={};
+  indicesReservadosFiltro().forEach(function(i){reservadas[i]=1});
+  var erradas=spec.situacao==="errei"?conjuntoErradasFiltro():{};
+  var banca=spec.banca?String(spec.banca).toLowerCase():null;
+  return function(q,i){
+    if(q.oculta||reservadas[i])return false;
+    if(banca&&String(q.banca||"").toLowerCase().indexOf(banca)===-1)
+      return false;
+    var nomeMateria=materiaFiltroQuestao(q);
+    if(!materias[nomeMateria])return false;
+    var daMateria=assuntosPorMateria[nomeMateria];
+    if(daMateria&&!daMateria[conteudoFiltroQuestao(q)])return false;
+    if(spec.situacao==="nao-respondidas"&&respondidas[i])return false;
+    if(spec.situacao==="errei"&&!erradas[i])return false;
+    return true;
+  };
+}
+function contagemSeparadaFiltroReal(spec){
   var proprias=0,extras=0,produzidas=0;
   if(!spec)return{proprias:0,extras:0,produzidas:0,total:0};
-  var reservadas=indicesReservadosFiltro();
-  var erradas=spec.situacao==="errei"?conjuntoErradasFiltro():{};
+  var noRecorte=preparoSpecFiltro(spec);
   QUESTOES.forEach(function(q,i){
-    if(q.oculta||reservadas.indexOf(i)!==-1)return;
-    if(!questaoNoSpecFiltro(q,spec))return;
-    if(!questaoNaSituacaoFiltro(i,spec.situacao,erradas))return;
+    if(!noRecorte(q,i))return;
     if(q.produzida){if(ehConcursoINSS())produzidas++;return}
     if(questaoPropriaAtivo(q,i))proprias++;
     else if(questaoExtraAtivo(q,i))extras++;
@@ -8595,14 +8658,20 @@ function contagemSeparadaFiltro(spec){
 }
 function poolFiltro(spec){
   if(!spec)return[];
-  var reservadas=indicesReservadosFiltro();
-  var erradas=spec.situacao==="errei"?conjuntoErradasFiltro():{};
+  var chaveP="p|"+chaveCacheFiltro(spec);
+  if(cacheFiltro[chaveP])return cacheFiltro[chaveP].slice();
+  var resultadoP=poolFiltroReal(spec);
+  if(Object.keys(cacheFiltro).length>300)cacheFiltro={};
+  cacheFiltro[chaveP]=resultadoP;
+  return resultadoP.slice();
+}
+function poolFiltroReal(spec){
+  if(!spec)return[];
+  var noRecorte=preparoSpecFiltro(spec);
   var indices=[];
   QUESTOES.forEach(function(q,i){
-    if(q.oculta||reservadas.indexOf(i)!==-1)return;
     if(!questaoVisivelAtivo(q,i))return;
-    if(!questaoNoSpecFiltro(q,spec))return;
-    if(!questaoNaSituacaoFiltro(i,spec.situacao,erradas))return;
+    if(!noRecorte(q,i))return;
     indices.push(i);
   });
   if(!ehConcursoINSS()){
@@ -8710,23 +8779,45 @@ function montarTreino(){
   // recorte entrega agora.
   var contaMateria={},contaAssunto={};
   var contaMateriaExtra={},contaAssuntoExtra={};
+  var chaveContas="contas|"+concursoAtivoSlug()+"|"+situacao+"|"+
+    estado.feitas+"|"+(estado.erros||[]).length+"|"+
+    (estado.historicoRespostas||[]).length+"|"+estado.pos+"|"+
+    (META_CONCURSOS?"meta":"sem-meta");
+  var contasGuardadas=cacheFiltro[chaveContas];
+  if(contasGuardadas){
+    contaMateria=contasGuardadas[0];contaAssunto=contasGuardadas[1];
+    contaMateriaExtra=contasGuardadas[2];
+    contaAssuntoExtra=contasGuardadas[3];
+  }else{
+  // Nomes validos uma vez so: conferir materia questao por
+  // questao remontava a lista do edital 44 mil vezes.
+  var nomesValidos={};
+  filtroMateriasAtuais().forEach(function(m){nomesValidos[m.nome]=1});
+  FILTRO_MATERIAS.forEach(function(m){nomesValidos[m.nome]=1});
+  MATERIAS_CANONICAS.forEach(function(nome){nomesValidos[nome]=1});
+  var reservadasSet={};
+  reservadas.forEach(function(i){reservadasSet[i]=1});
   QUESTOES.forEach(function(q,i){
-    if(q.oculta||reservadas.indexOf(i)!==-1)return;
+    if(q.oculta||reservadasSet[i])return;
     if(!questaoVisivelAtivo(q,i))return;
-    if(!filtroMateriaInfo(materiaFiltroQuestao(q)))return;
+    var nomeMateria=materiaFiltroQuestao(q);
+    if(!nomesValidos[nomeMateria])return;
     if(!questaoNaSituacaoFiltro(i,situacao,erradas))return;
     var extra=questaoExtraAtivo(q,i);
     if(extra)
-      contaMateriaExtra[materiaFiltroQuestao(q)]=
-        (contaMateriaExtra[materiaFiltroQuestao(q)]||0)+1;
+      contaMateriaExtra[nomeMateria]=(contaMateriaExtra[nomeMateria]||0)+1;
     else
-      contaMateria[materiaFiltroQuestao(q)]=(contaMateria[materiaFiltroQuestao(q)]||0)+1;
+      contaMateria[nomeMateria]=(contaMateria[nomeMateria]||0)+1;
     if(questaoClassificadaAssunto(q)){
-      var chave=materiaFiltroQuestao(q)+"|"+conteudoFiltroQuestao(q);
+      var chave=nomeMateria+"|"+conteudoFiltroQuestao(q);
       if(extra)contaAssuntoExtra[chave]=(contaAssuntoExtra[chave]||0)+1;
       else contaAssunto[chave]=(contaAssunto[chave]||0)+1;
     }
   });
+  if(Object.keys(cacheFiltro).length>300)cacheFiltro={};
+  cacheFiltro[chaveContas]=[contaMateria,contaAssunto,
+    contaMateriaExtra,contaAssuntoExtra];
+  }
   function textoContagemSeparada(proprias,extras){
     if(!extras)return textoContagem(proprias);
     return proprias+" do seu concurso \u00b7 "+extras+
@@ -9032,7 +9123,7 @@ function montarTreino(){
   });
   // Quantidade e contagem real do filtro, junto do Comecar.
   var disp=spec?poolFiltro(spec).length:0;
-  $("qtd-valor").textContent=estado.qtdSel;
+  girarNumero($("qtd-valor"),estado.qtdSel);
   $("btn-menos").disabled=!spec||estado.qtdSel<=1;
   $("btn-mais").disabled=!spec||estado.qtdSel>=disp;
   var resumo=$("resumo-treino");
@@ -9570,7 +9661,7 @@ function montarTextoBase(texto){
   var corpo=document.createElement("div");corpo.className="texto-base-corpo";
   corpo.tabIndex=0;
   corpo.setAttribute("aria-label","Texto da questão, inteiro");
-  corpo.textContent=texto;
+  montarTextoComCodigo(corpo,texto);
   var acaoTexto=cabeca.querySelector(".texto-base-acao-texto");
   function pintarAberto(aberto){
     card.classList.toggle("aberto",aberto);
@@ -9587,14 +9678,154 @@ function montarTextoBase(texto){
   card.appendChild(cabeca);card.appendChild(corpo);
   return card;
 }
+
+// Codigo legivel (30/12/2026): no banco, muita questao de
+// programacao perdeu as quebras de linha e vinha como texto
+// corrido grudado. Aqui so a exibicao e formatada: fonte de
+// codigo, uma instrucao por linha e recuo pelos blocos.
+// Questao, alternativa, gabarito e resolucao nao mudam.
+function ehTextoCodigo(texto){
+  var t=String(texto||"");
+  if(t.length<40)return false;
+  var forte=/(public\s+(static|class|void|int)|private\s+|protected\s+|import\s+[\w.]+;|def\s+\w+\s*\(|#include\s*<|System\.out\.|Console\.Write|console\.log|function\s+\w+\s*\(|<\?php|CREATE\s+TABLE|INSERT\s+INTO|SELECT\s+.+\s+FROM\s|int\s+main\s*\(|printf\s*\(|class\s+\w+\s*\{|object\s+\w+\s+extends)/.test(t);
+  if(!forte)return false;
+  var sinais=(t.match(/[;{}()[\]=<>]/g)||[]).length;
+  return sinais>=6;
+}
+function formatarCodigoPython(t){
+  var s=t.replace(/\s+/g," ").trim();
+  s=s.replace(/:\s+(?=(for|if|elif|else|try|except|finally|while|return|print)\b)/g,":\n");
+  s=s.replace(/([)\]\w])\s+(?=(return|except|elif|else|try|for|if|print)\b)/g,"$1\n");
+  s=s.replace(/([)\]\w])\s+(?=[A-Za-z_]\w*(?:\[[^\]]*\])?\s*(?:\+=|-=|=)\s)/g,"$1\n");
+  var nivel=0,saida=[];
+  s.split("\n").forEach(function(linha){
+    linha=linha.trim();if(!linha)return;
+    if(/^(except|elif|else|finally)\b/.test(linha))nivel=Math.max(0,nivel-1);
+    saida.push("  ".repeat(nivel)+linha);
+    if(/:\s*$/.test(linha))nivel++;
+    else if(/^return\b/.test(linha))nivel=Math.max(0,nivel-1);
+  });
+  return saida.join("\n");
+}
+function formatarCodigoSql(t){
+  var s=t.replace(/\s+/g," ").trim();
+  s=s.replace(/\s+(?=(?:FROM|WHERE|GROUP BY|ORDER BY|HAVING|LEFT JOIN|RIGHT JOIN|INNER JOIN|JOIN|UNION|VALUES|SET)\b)/gi,"\n");
+  s=s.replace(/,\s+(?=[A-Za-z_][\w.]*\s*(?:,|FROM|WHERE|$))/g,",\n  ");
+  return s;
+}
+function formatarCodigo(t){
+  var texto=String(t||"");
+  // Quebras guardadas no banco sao preservadas, so tira o
+  // recuo comum e linhas vazias das pontas.
+  if(texto.indexOf("\n")!==-1){
+    var linhas=texto.replace(/\r/g,"").split("\n");
+    while(linhas.length&&!linhas[0].trim())linhas.shift();
+    while(linhas.length&&!linhas[linhas.length-1].trim())linhas.pop();
+    if(linhas.length>2){
+      var recuos=linhas.filter(function(l){return l.trim()})
+        .map(function(l){return l.match(/^\s*/)[0].length});
+      var menor=Math.min.apply(null,recuos);
+      return linhas.map(function(l){return l.slice(menor).replace(/\s+$/,"")}).join("\n");
+    }
+    texto=linhas.join(" ");
+  }
+  var s=texto.replace(/\s+/g," ").trim();
+  if(/^def\s+\w+\s*\(/.test(s)||/\bdef\s+\w+\s*\([^)]*\)\s*:/.test(s)&&s.indexOf("{")===-1)
+    return formatarCodigoPython(s);
+  if(/^(SELECT|INSERT INTO|CREATE TABLE|UPDATE|DELETE FROM)\b/i.test(s)&&s.indexOf("{")===-1)
+    return formatarCodigoSql(s);
+  if(/^<!DOCTYPE|^<html|^<\?php/i.test(s))
+    return s.replace(/>\s+</g,">\n<");
+  // Linguagens com chaves e ponto e virgula (Java, C, C#, JS):
+  // uma instrucao por linha, recuo pelo nivel das chaves.
+  // Ponto e virgula dentro de parenteses (cabeca do for) fica.
+  var saida=[],atual="",nivel=0,paren=0,aspas=null;
+  function fecharLinha(){
+    if(atual.trim())saida.push("  ".repeat(nivel)+atual.trim());
+    atual="";
+  }
+  for(var i=0;i<s.length;i++){
+    var c=s.charAt(i),resto=s.slice(i);
+    if(aspas){
+      atual+=c;
+      if(c===aspas&&s.charAt(i-1)!=="\\")aspas=null;
+      continue;
+    }
+    if(c==='"'||c==="'"||c==="\u201c"){aspas=c==="\u201c"?"\u201d":c;atual+=c;continue}
+    if(resto.indexOf("//")===0){
+      var m=resto.match(/^\/\/.*?(?=\s+(?:public|private|protected|static|import|class|def|for|while|do|if|return|try|except|System\.|Console\.)\b|$)/);
+      var comentario=m?m[0].trim():resto;
+      if(atual.trim())atual+=" ";
+      atual+=comentario;i+=comentario.length-1;
+      fecharLinha();continue;
+    }
+    if(c==="("){paren++;atual+=c;continue}
+    if(c===")"){paren=Math.max(0,paren-1);atual+=c;continue}
+    if(c==="{"){atual=atual.trim()+" {";fecharLinha();nivel++;continue}
+    if(c==="}"){
+      fecharLinha();nivel=Math.max(0,nivel-1);atual="}";
+      var depois=s.slice(i+1).match(/^\s*(while|else|catch|finally)\b/);
+      if(depois){atual+=" ";i+=1;continue}
+      if(s.charAt(i+1)===";"){atual+=";";i++}
+      fecharLinha();continue;
+    }
+    if(c===";"&&paren===0){atual+=";";fecharLinha();continue}
+    if(c===" "&&/^(var|val|println)\b/.test(resto.slice(1))&&atual.trim()&&/[)\w]$/.test(atual.trim())){
+      fecharLinha();continue;
+    }
+    atual+=c;
+  }
+  fecharLinha();
+  return saida.join("\n");
+}
+function blocoCodigo(texto){
+  var pre=document.createElement("code");
+  pre.className="codigo-questao";
+  pre.textContent=formatarCodigo(texto);
+  return pre;
+}
+var MARCA_CODIGO=/(public\s+(?:static|class|void|int)|private\s+|protected\s+|import\s+[\w.]+;|def\s+\w+\s*\(|#include\s*<|System\.out\.|Console\.Write|console\.log|function\s+\w+\s*\(|<\?php|<!DOCTYPE\s+html|<html[\s>]|CREATE\s+TABLE|INSERT\s+INTO|SELECT\s+.+\s+FROM\s|int\s+main\s*\(|class\s+\w+\s*\{|object\s+\w+\s+extends)/;
+// Enunciado com codigo no meio: texto normal continua texto,
+// o trecho de codigo vira bloco. Sem codigo, nada muda.
+function montarTextoComCodigo(el,texto){
+  var t=String(texto||"");
+  el.innerHTML="";
+  if(!ehTextoCodigo(t)){el.textContent=t;return false}
+  var paragrafos=t.split(/\n{2,}/),temCodigo=false;
+  paragrafos.forEach(function(par,pi){
+    if(pi>0)el.appendChild(document.createTextNode("\n\n"));
+    var m=par.match(MARCA_CODIGO);
+    if(!m||!ehTextoCodigo(par.slice(m.index))){
+      el.appendChild(document.createTextNode(par));return;
+    }
+    var antes=par.slice(0,m.index).trim();
+    var codigo=par.slice(m.index).trim();
+    // Pergunta depois do codigo volta a ser texto normal.
+    var fim=codigo.match(/\s+((?:Qual|Quais|O que|Assinale|Nesse caso|Nessa situação|Dessa forma|Portanto|Logo,)[^;{}]*\?)\s*$/);
+    var depois="";
+    if(fim&&ehTextoCodigo(codigo.slice(0,fim.index))){
+      depois=fim[1];codigo=codigo.slice(0,fim.index).trim();
+    }
+    if(antes)el.appendChild(document.createTextNode(antes));
+    el.appendChild(blocoCodigo(codigo));temCodigo=true;
+    if(depois)el.appendChild(document.createTextNode(depois));
+  });
+  if(!temCodigo)el.textContent=t;
+  return temCodigo;
+}
+function preencherTextoAlternativa(span,texto){
+  span.innerHTML="";
+  if(ehTextoCodigo(texto))span.appendChild(blocoCodigo(texto));
+  else span.textContent=texto;
+}
 function aplicarTextoQuestao(raiz,baseCaixa,enunciado,texto){
   var sep=separarTextoBase(texto);
   raiz.classList.toggle("com-texto-longo",!!sep);
   baseCaixa.innerHTML="";
   if(sep){
     baseCaixa.appendChild(montarTextoBase(sep.base));
-    enunciado.textContent=sep.item;
-  }else enunciado.textContent=texto;
+    montarTextoComCodigo(enunciado,sep.item);
+  }else montarTextoComCodigo(enunciado,texto);
   return!!sep;
 }
 function ehCertoErrado(q){
@@ -9795,7 +10026,7 @@ function mostrarQuestao(){
     b.setAttribute("aria-pressed","false");
     b.setAttribute("aria-label",rotuloAlternativa(q,i,texto));
     b.innerHTML=mioloAlternativa(q,i);
-    b.querySelector(".texto").textContent=texto;
+    preencherTextoAlternativa(b.querySelector(".texto"),texto);
     b.addEventListener("click",function(){
       if(estado.escolhaAtual!==null)return;
       selecaoAtual=i;
@@ -10215,6 +10446,7 @@ $("btn-proxima").addEventListener("click",function(){
     restaurarSuspensa();
     atualizarTopo();
     montarFimRevisao(origemCaderno);
+    tocarSomEstudo("concluir");
     ir("revisao-fim");
   }
   else{
@@ -10252,6 +10484,7 @@ $("btn-proxima").addEventListener("click",function(){
           textoNovas(novasFim));
     }else btnMais.hidden=true;
     atualizarTopo();
+    tocarSomEstudo("concluir");
     ir("fim");
   }
 });
@@ -15378,7 +15611,7 @@ function mostrarQuestaoSimulado(){
     var b=document.createElement("button");b.className=classeAlternativa(q);
     b.type="button";
     b.innerHTML=mioloAlternativa(q,i);
-    b.querySelector(".texto").textContent=texto;
+    preencherTextoAlternativa(b.querySelector(".texto"),texto);
     b.setAttribute("aria-label",rotuloAlternativa(q,i,texto));
     b.addEventListener("click",function(){selecionarSim(i)});
     linha.appendChild(b);
@@ -16229,16 +16462,19 @@ function montarResolucoesSimulado(){
     aplicarTextoQuestao(card,baseCaixa,enunciado,q.q);
     coluna.appendChild(enunciado);
     var sua=document.createElement("p");
+    var rotuloAlt=function(j){
+      return ehTextoCodigo(q.a[j])?"alternativa "+"ABCDE".charAt(j):q.a[j];
+    };
     if(resposta===null){
       sua.className="sua-resposta branco";
-      sua.textContent="Resposta em branco · gabarito: "+q.a[q.c];
+      sua.textContent="Resposta em branco · gabarito: "+rotuloAlt(q.c);
     }else if(resposta===q.c){
       sua.className="sua-resposta certa";
       sua.textContent="Resposta correta ✓";
     }else{
       sua.className="sua-resposta errada";
-      sua.textContent="Resposta marcada: "+q.a[resposta]+
-        " · gabarito: "+q.a[q.c];
+      sua.textContent="Resposta marcada: "+rotuloAlt(resposta)+
+        " · gabarito: "+rotuloAlt(q.c);
     }
     coluna.appendChild(sua);
     q.a.forEach(function(texto,j){
@@ -16249,7 +16485,7 @@ function montarResolucoesSimulado(){
         (j===q.c?svgIcone('<path d="M20 6 9 17l-5-5"/>'):
           (j===resposta?svgIcone('<path d="M18 6 6 18M6 6l12 12"/>'):""))+
         '</span><span class="texto"></span>';
-      alt.querySelector(".texto").textContent=texto;
+      preencherTextoAlternativa(alt.querySelector(".texto"),texto);
       linha.appendChild(alt);
       coluna.appendChild(linha);
     });

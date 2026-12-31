@@ -4734,7 +4734,25 @@ function carregarPacoteINSS(){
   return pacoteINSSPromessa;
 }
 function questaoExtraAtivo(q,idx){
-  if(q&&q.escala)return !q.oculta;
+  if(q&&q.escala){
+    if(q.oculta)return false;
+    // Lote acumulado 31/12/2026: as 6 materias comuns sao treino
+    // extra de todo concurso (como antes). Materia fora das 6 so
+    // entra onde o concurso ja tem aquele assunto proprio; no
+    // INSS nao entra. Simulado nunca: escala nao e propria.
+    var comunsEscala=["Língua Portuguesa","Informática",
+      "Direito Constitucional","Direito Administrativo",
+      "Raciocínio Lógico","Ética no Serviço Público"];
+    if(comunsEscala.indexOf(q.materiaEdital)!==-1)return true;
+    if(ehConcursoINSS())return false;
+    var cacheEscala=cacheConcurso[concursoAtivoSlug()];
+    if(!cacheEscala)return false;
+    if(cacheEscala.topicosProprios[q.m+"|"+q.t])return true;
+    // Assunto igual ao nome da materia (balde generico): vale se
+    // o concurso tem a materia.
+    return q.conteudoEdital===q.materiaEdital&&
+      cacheEscala.materias.indexOf(q.m)!==-1;
+  }
   if(ehConcursoINSS())
     return !!(q&&!q.oculta&&q.inssExtra&&
       /cebraspe|cespe/i.test(q.banca||""));
@@ -4885,7 +4903,7 @@ function atualizarTextosConcurso(){
       (info.extras?" e "+fmtNumero(info.extras)+" questões de outros concursos, do mesmo assunto, como treino extra depois das do seu concurso":"")+
       ". Questões anuladas não entram. O simulado usa só questões reais do seu concurso.";
   var versao=$("config-versao");
-  if(versao)versao.textContent="Versão 0.1 · teste lote único 30/12/2026 (+14.039 de treino por assunto) · "+
+  if(versao)versao.textContent="Versão 0.1 · lote tudo junto 31/12/2026 (+19.256 de treino por assunto) · "+
     info.nome+": "+fmtNumero(info.proprias)+" questões reais"+
     (info.extras?" · "+fmtNumero(info.extras)+" de outros concursos":"")+
     (inss?" · 420 produzidas":"");

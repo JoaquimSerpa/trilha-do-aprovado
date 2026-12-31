@@ -876,8 +876,8 @@ button.linha-treino:disabled{opacity:.45;cursor:default}
 .progresso-contagem{flex:none;font-family:var(--fonte-titulo);font-weight:800;font-size:14px;line-height:1;color:var(--verde-texto);background:var(--verde-claro);border-radius:var(--raio-pilula);padding:5px 11px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.progresso-barra i{transition:none}}
 .contador{color:var(--suave);font-size:14px;font-weight:600}
-.chips{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
-.chip{font-size:13px;font-weight:700;border-radius:var(--raio-pilula);padding:4px 11px;background:var(--azul-fundo);color:var(--azul-texto);max-width:100%;overflow-wrap:anywhere}
+.chips{display:flex;gap:6px;margin:10px 0 8px;flex-wrap:wrap}
+.chip{font-size:12px;line-height:1.35;font-weight:700;border-radius:var(--raio-pilula);padding:2px 8px;background:var(--azul-fundo);color:var(--azul-texto);max-width:100%;overflow-wrap:anywhere}
 .chip.exemplo{background:var(--cartao2);color:var(--suave)}
 .enunciado{font-family:var(--fonte-texto);font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-.01em;margin:0 0 20px;white-space:pre-line;overflow-wrap:anywhere}
 /* Questao com texto-base longo (28/12/2026): o texto inteiro
@@ -2766,6 +2766,7 @@ h2.tela-titulo{font-size:26px;margin:4px 0 4px}
 .toast[hidden]{display:none}
 .toast.mostra{opacity:1}
 .toast.info{background:var(--aviso-fundo);border-color:var(--aviso-borda);color:var(--aviso)}
+.toast.carregando{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .toast svg{width:20px;height:20px;flex:none}
 /* Aviso de falha ao salvar: faixa no fluxo da tela, grudada no topo
    ao rolar, fica ate salvar de verdade e nunca falha calado. No
@@ -3152,6 +3153,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
  .fundo-escolha,.fundo-salvar,.fundo-raiox-premium,.dia-veu,.caderno-veu{left:var(--lateral)}
  .caderno-palco{max-width:640px}
  .toast{left:calc(50% + var(--lateral)/2);bottom:32px}
+ .toast.carregando{bottom:auto;top:24px}
  /* --- Login: e-mail/codigo com respiro de computador --- */
  .login-email-corpo{max-width:560px}
  /* Formato da referencia aprovada (painel com lateral roxa):
@@ -4563,8 +4565,39 @@ function questaoPropriaAtivo(q,idx){
 // Extra: questao de outro concurso, mesmo assunto especifico
 // canonico que o concurso ativo tambem tem. Entra depois das
 // proprias, rotulada, fora do simulado.
+function materiaFiltroQuestao(q){
+  return ehConcursoINSS()&&q.inssExtra?q.inssExtra.materia:q.materiaEdital;
+}
+function conteudoFiltroQuestao(q){
+  return ehConcursoINSS()&&q.inssExtra?q.inssExtra.conteudo:q.conteudoEdital;
+}
+var pacoteINSSPromessa=null;
+function carregarPacoteINSS(){
+  if(pacoteINSSPromessa)return pacoteINSSPromessa;
+  pacoteINSSPromessa=fetch("assets/dados/pacote-inss-extra.json")
+  .then(function(r){if(!r.ok)throw new Error("pacote "+r.status);return r.json()})
+  .then(function(pacote){
+    pacote.questoes.forEach(function(e){
+      var q=QUESTOES[e.idx];if(!q)return;
+      q.inssExtra=e;q.oculta=false;q.tipo="real";q.produzida=false;
+      q.ano=e.ano;q.anoRotulo=e.anoRotulo;q.banca=e.banca;
+      q.cargo=e.cargo;q.concurso=e.concurso;q.prova=e.prova;
+      q.item=e.itemProva;q.classificadaEdital=true;
+      q.materiaEdital=e.materia;q.conteudoEdital=e.conteudo;
+      if(!CONCURSO_ARQUIVOS.some(function(a){return a.arquivo===e.arquivo}))
+        CONCURSO_ARQUIVOS.push({arquivo:e.arquivo,concurso:"extra-inss",
+          inicio:e.inicio,total:e.total,m:null});
+    });
+    catalogoAssuntosCache=null;
+    return pacote;
+  }).catch(function(e){pacoteINSSPromessa=null;throw e});
+  return pacoteINSSPromessa;
+}
 function questaoExtraAtivo(q,idx){
-  if(ehConcursoINSS()||!q||q.oculta||!q.assuntoEspecifico)return false;
+  if(ehConcursoINSS())
+    return !!(q&&!q.oculta&&q.inssExtra&&
+      /cebraspe|cespe/i.test(q.banca||""));
+  if(!q||q.oculta||!q.assuntoEspecifico)return false;
   if(questaoPropriaAtivo(q,idx))return false;
   var cache=cacheConcurso[concursoAtivoSlug()];
   return !!(cache&&cache.topicosProprios[q.m+"|"+q.t]);
@@ -4800,10 +4833,11 @@ function catalogoAssuntosFiltro(){
   var porMateria={};
   filtroMateriasAtuais().forEach(function(m){porMateria[m.nome]={}});
   QUESTOES.forEach(function(q,idx){
-    if(!questaoClassificadaAssunto(q)||!porMateria[q.materiaEdital])return;
+    if(!questaoClassificadaAssunto(q)||
+       !porMateria[materiaFiltroQuestao(q)])return;
     if(!questaoVisivelAtivo(q,idx))return;
-    porMateria[q.materiaEdital][q.conteudoEdital]=
-      (porMateria[q.materiaEdital][q.conteudoEdital]||0)+1;
+    porMateria[materiaFiltroQuestao(q)][conteudoFiltroQuestao(q)]=
+      (porMateria[materiaFiltroQuestao(q)][conteudoFiltroQuestao(q)]||0)+1;
   });
   var catalogo={};
   filtroMateriasAtuais().forEach(function(m){
@@ -5208,9 +5242,16 @@ function comQuestoesCarregadas(indices,acao){
     return;
   }
   if(questoesCarregadas(indices)){acao();return}
-  if(typeof mostrarToast==="function")
-    mostrarToast("Carregando questões…","info");
-  carregarIndicesBanco(indices).then(function(){acao()}).catch(function(e){
+  var timerCarregando=setTimeout(function(){
+    if(typeof mostrarToast==="function")
+      mostrarToast("Carregando questões…","info carregando");
+  },500);
+  function pararAvisoCarregando(){
+    clearTimeout(timerCarregando);
+    if(typeof esconderToast==="function")esconderToast("Carregando questões…");
+  }
+  carregarIndicesBanco(indices).then(function(){pararAvisoCarregando();acao()}).catch(function(e){
+    pararAvisoCarregando();
     if(typeof mostrarToast!=="function")return;
     if(e&&e.message==="sem-descompressao")
       mostrarToast("Este navegador é antigo e não consegue abrir as questões deste concurso. Atualize o navegador ou abra em outro aparelho.","info");
@@ -7137,6 +7178,11 @@ if(!ehConcursoINSS()){
     atualizarTopo();
     if(typeof telaAtual!=="undefined"&&telaAtual)ir(telaAtual,true);
   }).catch(function(){});
+}else{
+  carregarPacoteINSS().then(function(){
+    catalogoAssuntosCache=null;atualizarTopo();
+    if(typeof telaAtual!=="undefined"&&telaAtual)ir(telaAtual,true);
+  }).catch(function(){});
 }
 function pendentesDe(fila,pos,escolhaAtual){
   return fila.slice(escolhaAtual===null?pos:pos+1);
@@ -7179,6 +7225,7 @@ function novasDe(materia,conteudo,ano){
   // INSS produzida continua depois das reais.
   if(ehConcursoINSS()){
     return proprias.filter(function(i){return !QUESTOES[i].produzida})
+      .concat(extras)
       .concat(proprias.filter(function(i){return QUESTOES[i].produzida}));
   }
   return proprias.concat(extras);
@@ -8243,13 +8290,17 @@ function questaoNaSituacaoFiltro(idx,situacao,erradas){
   return true;
 }
 function questaoNoSpecFiltro(q,spec){
-  if(spec.materias.indexOf(q.materiaEdital)===-1)return false;
+  // Filtro de banca: Cebraspe so Cebraspe; outra banca nunca
+  // recebe o pacote extra do INSS, que e todo Cebraspe.
+  if(spec.banca&&String(q.banca||"").toLowerCase()
+       .indexOf(String(spec.banca).toLowerCase())===-1)return false;
+  if(spec.materias.indexOf(materiaFiltroQuestao(q))===-1)return false;
   var daMateria=spec.assuntos.filter(function(a){
-    return a.materia===q.materiaEdital;
+    return a.materia===materiaFiltroQuestao(q);
   });
   if(!daMateria.length)return true;
   return daMateria.some(function(a){
-    return a.conteudo===q.conteudoEdital;
+    return a.conteudo===conteudoFiltroQuestao(q);
   });
 }
 function contagemSeparadaFiltro(spec){
@@ -8320,10 +8371,13 @@ function poolFiltro(spec){
       if(fila&&rodada<fila.length){misturadas.push(fila[rodada]);restam--}
     });
     rodada++;
-    // Produzida so depois de esgotar as reais do recorte.
+    // Extra de outro concurso depois das reais do INSS e
+    // produzida so depois do extra.
     if(!PROVAS_BANCO.some(function(m){
       return porProva[m]&&rodada<porProva[m].length;
     })){
+      indices.filter(function(i){return questaoExtraAtivo(QUESTOES[i],i)})
+        .forEach(function(i){misturadas.push(i)});
       (porProva[17]||[]).forEach(function(i){misturadas.push(i)});
       break;
     }
@@ -8385,16 +8439,16 @@ function montarTreino(){
   QUESTOES.forEach(function(q,i){
     if(q.oculta||reservadas.indexOf(i)!==-1)return;
     if(!questaoVisivelAtivo(q,i))return;
-    if(!filtroMateriaInfo(q.materiaEdital))return;
+    if(!filtroMateriaInfo(materiaFiltroQuestao(q)))return;
     if(!questaoNaSituacaoFiltro(i,situacao,erradas))return;
     var extra=questaoExtraAtivo(q,i);
     if(extra)
-      contaMateriaExtra[q.materiaEdital]=
-        (contaMateriaExtra[q.materiaEdital]||0)+1;
+      contaMateriaExtra[materiaFiltroQuestao(q)]=
+        (contaMateriaExtra[materiaFiltroQuestao(q)]||0)+1;
     else
-      contaMateria[q.materiaEdital]=(contaMateria[q.materiaEdital]||0)+1;
+      contaMateria[materiaFiltroQuestao(q)]=(contaMateria[materiaFiltroQuestao(q)]||0)+1;
     if(questaoClassificadaAssunto(q)){
-      var chave=q.materiaEdital+"|"+q.conteudoEdital;
+      var chave=materiaFiltroQuestao(q)+"|"+conteudoFiltroQuestao(q);
       if(extra)contaAssuntoExtra[chave]=(contaAssuntoExtra[chave]||0)+1;
       else contaAssunto[chave]=(contaAssunto[chave]||0)+1;
     }
@@ -8953,6 +9007,12 @@ function mostrarToast(texto,classe){
   toast.classList.add("mostra");
   toastTimers.push(setTimeout(function(){toast.classList.remove("mostra");toast.hidden=true},2200));
 }
+function esconderToast(texto){
+  var toast=$("toast");
+  if(texto&&$("toast-texto").textContent!==texto)return;
+  toastTimers.forEach(clearTimeout);toastTimers=[];
+  toast.classList.remove("mostra");toast.hidden=true;
+}
 function ajustarCardSalvar(){
   var fundo=$("fundo-salvar"),vv=window.visualViewport;
   if(!fundo.classList.contains("aberta")||!vv)return;
@@ -9236,6 +9296,89 @@ function mioloAlternativa(q,i){
 function rotuloAlternativa(q,i,texto){
   return ehCertoErrado(q)?texto:"Alternativa "+"ABCDE".charAt(i)+": "+texto;
 }
+// Etiquetas da questao minimalistas (correcao de Joaquim,
+// 30/12/2026): origem so concurso, banca e ano; assunto
+// resumido e direto; tag pequena, a questao e a protagonista.
+function materiaCurtaEtiqueta(nome){
+  var mapa={"Ética no Serviço Público":"Ética",
+    "Língua Portuguesa":"Português",
+    "Raciocínio Lógico-Matemático":"Raciocínio Lógico",
+    "Noções de Direito Constitucional":"Constitucional",
+    "Noções de Direito Administrativo":"Administrativo",
+    "Direito Constitucional":"Constitucional",
+    "Direito Administrativo":"Administrativo",
+    "Administração Financeira e Orçamentária":"Financeira e Orçamentária",
+    "Administração e Gestão Pública":"Gestão Pública",
+    "Atualidades e Conhecimentos Gerais":"Atualidades",
+    "Vendas, Negociação e Atendimento":"Vendas e atendimento",
+    "Saúde e Áreas Sociais":"Saúde",
+    "Direito Processual Civil":"Processual Civil",
+    "Direito Processual Penal":"Processual Penal",
+    "Direito Processual do Trabalho":"Processual do Trabalho"};
+  nome=String(nome||"").trim();
+  if(mapa[nome])return mapa[nome];
+  return nome.replace(/^Noções de /,"");
+}
+function assuntoResumidoEtiqueta(texto){
+  var t=String(texto||"").split(" | ")[0].trim();
+  t=t.replace(/^\d+(\.\d+)*\.?\s+/,"");
+  if(/^Código de Ética/i.test(t))return "Código de Ética";
+  if(/Microsoft Office/i.test(t))return "Microsoft Office";
+  if(/sistemas operacionais Windows/i.test(t))return "Windows";
+  if(/navegação e correio eletrônico/i.test(t))return "Navegação e correio eletrônico";
+  if(/proposições/i.test(t)&&/raciocínio lógico/i.test(t))return "Proposições";
+  if(/^Lei do Processo Administrativo/i.test(t))return "Processo administrativo";
+  if(/^Plano de Benefícios/i.test(t))return "Plano de Benefícios";
+  if(/^Receitas das contribuições sociais/i.test(t))return "Receitas das contribuições";
+  if(/^Compreensão, interpretação e reescritura/i.test(t))return "Interpretação de textos";
+  if(/\(SIMPLES/i.test(t))return "Simples";
+  if(/^Instrução Normativa PRES\/INSS/i.test(t))return "Instrução Normativa INSS";
+  if(/Seguro defeso/i.test(t))return "Seguro defeso";
+  var lei=t.match(/^Lei[^()]*\(Lei d[oa] (.+)\)\.?$/i);
+  if(lei)return lei[1].trim();
+  var traco=t.match(/^Lei[^\-—]*[\-—]\s*(.+)$/i);
+  if(traco)t=traco[1].trim();
+  t=t.replace(/\s*\([^)]*\)\s*\.?$/,"");
+  t=t.split(";")[0].split(":")[0].trim();
+  t=t.replace(/^Conceitos e modos de utilização de /i,"");
+  t=t.replace(/^Conceitos básicos de /i,"");
+  t=t.replace(/^Noções básicas de /i,"");
+  t=t.replace(/^Conceitos de /i,"");
+  t=t.replace(/^Redação de correspondências oficiais$/i,"Correspondências oficiais");
+  t=t.replace(/^Controle e responsabilização da administração$/i,"Controle da administração");
+  t=t.replace(/^Direito administrativo$/i,"Conceito e princípios");
+  t=t.replace(/\.$/,"");
+  if(t.length>36){
+    var corte=t.slice(0,36);
+    corte=corte.slice(0,corte.lastIndexOf(" ")).replace(/[,;]$/,"");
+    if(corte.length>=18)t=corte;
+  }
+  return t.charAt(0).toUpperCase()+t.slice(1);
+}
+function etiquetaAssuntoQuestao(q){
+  var materia=materiaCurtaEtiqueta(q.materiaEdital);
+  var assunto=assuntoResumidoEtiqueta(q.conteudoEdital);
+  if(!materia)return assunto;
+  if(!assunto||assunto.toLowerCase()===materia.toLowerCase())return materia;
+  var limite=56-materia.length-3;
+  if(assunto.length>limite&&limite>=16){
+    var corte=assunto.slice(0,limite);
+    assunto=corte.slice(0,corte.lastIndexOf(" "))
+      .replace(/[,;]$/,"").replace(/\s+(e|de|da|do|das|dos|em|a|o)$/i,"");
+  }
+  return materia+" · "+assunto;
+}
+function etiquetaOrigemQuestao(q){
+  if(q.produzida)return "Produzida";
+  var concurso=String(q.concurso||"").split(" — ")[0].trim()
+    .replace(/^Instituto Brasileiro de Geografia e Estatística$/,"IBGE");
+  var banca=String(q.banca||"").replace(/\s*\([^)]*\)\s*$/,"").trim()
+    .replace(/^Fundação Carlos Chagas$/,"FCC")
+    .replace(/^Fundação Cesgranrio$/,"Cesgranrio")
+    .replace(/^Instituto AOCP$/,"AOCP");
+  var ano=String(q.anoRotulo||"").replace(/\s*\([^)]*\)\s*$/,"").trim();
+  return [concurso,banca,ano].filter(Boolean).join(" · ");
+}
 function mostrarQuestao(){
   var idx=estado.fila[estado.pos],q=QUESTOES[idx];
   if(q&&typeof q.q!=="string"){
@@ -9278,27 +9421,16 @@ function mostrarQuestao(){
   $("contador").hidden=!rotuloSessao;
   pintarBarraQuestao();
   var ehExtra=questaoExtraAtivo(q,idx);
-  if(q.produzida){
-    $("chip-materia").textContent=q.materiaEdital+" · "+q.conteudoEdital;
-    $("chip-info").textContent="Questão produzida para treino · não é de prova";
-  }else if(ehConcursoINSS()){
-    $("chip-materia").textContent=q.prova+" · item "+q.item;
-    $("chip-info").textContent="INSS · "+q.banca+" · "+q.anoRotulo+" · "+q.cargo;
-  }else{
-    $("chip-materia").textContent=q.materiaEdital+" · "+q.conteudoEdital;
-    $("chip-info").textContent=(ehExtra
-      ?"De outro concurso · treino extra · "+q.concurso+" · "
-      :q.concurso+" · ")+q.banca+" · "+q.anoRotulo+" · "+q.cargo;
-  }
+  // Etiquetas minimalistas: assunto resumido e origem curta,
+  // uma vez so. Produzida diz so "Produzida".
+  $("chip-materia").textContent=etiquetaAssuntoQuestao(q);
+  $("chip-info").textContent=etiquetaOrigemQuestao(q);
   $("chip-info").className="chip"+(ehExtra?" extra":"");
   // Questão já respondida antes nunca volta como nova: a etiqueta diz
   // que é refazer, no simulado reduzido e na revisãozinha.
   var ehRefazer=estado.escolhaAtual===null&&estado.respondidas.indexOf(idx)!==-1;
-  $("chip-exemplo").textContent=q.produzida?
-    (ehRefazer?"Questão produzida · nova tentativa":"Questão produzida"):
-    ehExtra?(ehRefazer?"De outro concurso · treino extra · nova tentativa"
-      :"De outro concurso · treino extra"):
-    (ehRefazer?"Questão real · nova tentativa":"Questão real");
+  $("chip-exemplo").textContent="Nova tentativa";
+  $("chip-exemplo").hidden=!ehRefazer;
   $("chip-exemplo").className="chip exemplo"+(ehExtra?" extra":"");
   // Etiqueta da revisao, nunca escondida: questao nova do
   // conteudo ou questao do Caderno de erros, na sessao de revisao,
@@ -9307,21 +9439,21 @@ function mostrarQuestao(){
   var regAssunto=registroAssunto(q.m,q.t,false);
   var rotuloCaderno="",classeCaderno="chip caderno";
   if(ehSessaoCaderno){
-    if(estado.erros.indexOf(idx)!==-1)rotuloCaderno="Questão do Caderno de erros";
-    else{rotuloCaderno=q.produzida?"Questão produzida nova":"Questão nova da prova";classeCaderno="chip nova"}
+    if(estado.erros.indexOf(idx)!==-1)rotuloCaderno="Caderno de erros";
+    else{rotuloCaderno="Questão nova";classeCaderno="chip nova"}
   }else if(ehRevisaoRapida){
     rotuloCaderno=estado.erros.indexOf(idx)!==-1?
-      "Revisão rápida · Caderno de erros":"Revisão rápida";
+      "Revisão rápida":"Revisão rápida";
   }else if(estado.planoFila&&Array.isArray(estado.planoFila.revisaoIndices)&&
            estado.planoFila.revisaoIndices.indexOf(idx)!==-1){
-    rotuloCaderno="Revisão do Caderno de erros";
+    rotuloCaderno="Revisão";
   }else if(estado.planoFila&&estado.planoFila.tipo==="bloco"&&
            (estado.planoFila.tipoBloco==="erros-antigos"||
             estado.planoFila.tipoBloco==="reforco")){
-    rotuloCaderno="Revisão do Caderno de erros";
+    rotuloCaderno="Revisão";
   }else if(estado.planoFila&&estado.planoFila.tipo==="revisao-semana"&&
            (estado.erros.indexOf(idx)!==-1||assuntoAtivo(regAssunto))){
-    rotuloCaderno="Revisão do Caderno de erros";
+    rotuloCaderno="Revisão";
   }
   chipCaderno.hidden=!rotuloCaderno;
   chipCaderno.className=classeCaderno;
@@ -13520,7 +13652,7 @@ atualizarBotaoSimulacaoPremium();
 function dadosAtaqueRaioX(){
  var grupos={};
  QUESTOES.forEach(function(q,i){
-  var chave=q.materiaEdital+"|"+q.conteudoEdital;
+  var chave=materiaFiltroQuestao(q)+"|"+conteudoFiltroQuestao(q);
   if(!grupos[chave])grupos[chave]={materia:q.materiaEdital,conteudo:q.conteudoEdital,total:0,novas:0,acertos:0,erros:0,indices:[]};
   grupos[chave].total++;grupos[chave].indices.push(i);
  });
@@ -16080,7 +16212,7 @@ var ASSUNTOS_PLANO=[
   {t:0,assunto:"Constituição Federal de 1988",peso:2},{t:1,assunto:"Poderes da República",peso:2}],
  [{t:0,assunto:"Princípios da Administração Pública",peso:2},{t:1,assunto:"Atos administrativos",peso:2}]
 ];
-var RODIZIO_MATERIAS=[3,2,0,1,4,5];
+var RODIZIO_MATERIAS=[3,2,0,1,4,5,61];
 function rodizioMateriasAtuais(){
   if(ehConcursoINSS())return RODIZIO_MATERIAS;
   var cache=cacheConcurso[concursoAtivoSlug()];
@@ -16103,7 +16235,9 @@ function missaoDoPasso(passo){
   var vaga=((passo%total)+total)%total;
   var m=rodizio[vaga];
   var volta=Math.floor(passo/total);
-  var lista=ASSUNTOS_PLANO[m]||[{t:0,assunto:MATERIAS[m].nome,peso:2}];
+  var lista=(ehConcursoINSS()&&m===61)
+    ?[{t:0,assunto:"Código de Ética do Servidor",peso:2}]
+    :(ASSUNTOS_PLANO[m]||[{t:0,assunto:MATERIAS[m].nome,peso:2}]);
   // INSS: ordem de sempre. Outro concurso: a vaga desloca o
   // assunto, para materia repetida no rodizio nao repetir o
   // mesmo assunto no mesmo dia.
@@ -17698,9 +17832,11 @@ function abrirCadernoDia(infos,ctx,aoFechar){
 var MATERIA_EDITAL_DA_MISSAO={0:"Língua Portuguesa",
  1:"Raciocínio Lógico-Matemático",2:"Noções de Informática",
  3:"Legislação Previdenciária",4:"Noções de Direito Constitucional",
- 5:"Noções de Direito Administrativo"};
+ 5:"Noções de Direito Administrativo",61:"Ética no Serviço Público"};
 function termosDoAssunto(assunto){
   var a=String(assunto||"").toLowerCase();
+  if(a.indexOf("ética")!==-1||a.indexOf("etica")!==-1)
+    return["código de ética","etica no serviço"];
   if(a.indexOf("interpreta")!==-1)return["interpreta"];
   if(a.indexOf("plural")!==-1)return["plural","classes de palavras"];
   if(a.indexOf("sinônimo")!==-1||a.indexOf("antônimo")!==-1)
@@ -17736,9 +17872,9 @@ function indicesClassificados(m,assunto,somenteNovas){
     QUESTOES.map(function(q,i){return i});
   return base.filter(function(i){
     var q=QUESTOES[i];
-    if(q.materiaEdital!==materia)return false;
+    if(materiaFiltroQuestao(q)!==materia)return false;
     if(!termos.length)return true;
-    var conteudo=String(q.conteudoEdital||"").toLowerCase();
+    var conteudo=String(conteudoFiltroQuestao(q)||"").toLowerCase();
     return termos.some(function(t){return conteudo.indexOf(t)!==-1});
   });
 }
@@ -23462,7 +23598,7 @@ function mostrarExemploCorrecaoTutorial(){
     ir("questao",true);
     mostrarQuestao();
   }finally{renderizandoDemonstracao=eraDemonstracao}
-  $("chip-exemplo").textContent="Exemplo de questão real";
+  $("chip-exemplo").textContent="Exemplo";$("chip-exemplo").hidden=false;
   estado.fila=guardado.fila;estado.pos=guardado.pos;
   estado.escolhaAtual=guardado.escolhaAtual;
   estado.selecaoAtual=guardado.selecaoAtual;

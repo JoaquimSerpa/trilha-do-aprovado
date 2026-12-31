@@ -251,7 +251,7 @@ html[data-modo-leve="ligado"] .filtro-linha:has(>.filtro-btn:hover),html.modo-le
    Questoes e Plano nao empurra a tela para o lado no computador
    quando uma pagina rola e a outra nao. */
 html{scrollbar-gutter:stable}
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--fonte-texto);font-variant-numeric:tabular-nums;transition:background-color var(--duration)}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--fonte-texto);font-variant-numeric:tabular-nums;word-spacing:.05em;transition:background-color var(--duration)}
 @media (prefers-reduced-motion:reduce){body{transition:none}}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;min-height:36px;font-variant-numeric:tabular-nums}
 svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1912,7 +1912,7 @@ html[data-modo-leve="ligado"] button.btn-roxo.rx-premium-conhecer,html.modo-leve
    prancheta com a lupa por cima, as
    duas peças juntas: só a prancheta mostrava o borrão de onde
    a lupa foi recortada. */
-.config-versao{margin:18px 2px 0;color:var(--suave);font-size:13.5px;font-weight:650;text-align:center}
+.config-versao{align-self:center;margin:18px auto 0;color:var(--suave);font-size:13.5px;font-weight:650;text-align:center}
 @media (hover:hover) and (pointer:fine){.ini-raiox-card:hover .anim-nav-lupa{animation:procura-lupa 1.6s ease-in-out infinite}}
 /* Inicial no computador (item 1): os mesmos cards, na ordem
    aprovada e na mesma ordem de leitura (saudacao, QUESTOES |
@@ -25917,8 +25917,10 @@ else talvezAbrirTutorialPrimeiraVez();
    caminho de publicacao so aceita texto; aqui vira imagem de verdade.
    Se falhar, volta o icone antigo guardado em assets/. */
 (function(){
-  var imgs=document.querySelectorAll('img[data-icone-b64]'), feitos={};
-  imgs.forEach(function(img){
+  var feitos={};
+  function carregar(img){
+    if(img.dataset.iconePronto)return;
+    img.dataset.iconePronto='1';
     var arq=img.getAttribute('data-icone-b64');
     if(!feitos[arq]){
       feitos[arq]=fetch(arq).then(function(r){if(!r.ok)throw 0;return r.text();})
@@ -25930,7 +25932,20 @@ else talvezAbrirTutorialPrimeiraVez();
     }
     feitos[arq].then(function(url){img.src=url;})
     .catch(function(){img.src=img.getAttribute('data-icone-reserva');});
-  });
+  }
+  document.querySelectorAll('img[data-icone-b64]').forEach(carregar);
+  /* Icone criado depois da abertura (centro do mapa do Edital,
+     botao Abrir mapa do edital) tambem carrega, sem ficar quebrado. */
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(no){
+        if(no.nodeType!==1)return;
+        if(no.matches&&no.matches('img[data-icone-b64]'))carregar(no);
+        if(no.querySelectorAll)
+          no.querySelectorAll('img[data-icone-b64]').forEach(carregar);
+      });
+    });
+  }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>

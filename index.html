@@ -374,12 +374,12 @@ html[data-modo-leve="ligado"] .config-expandido,html.modo-leve .config-expandido
 .nav-icone{position:relative;display:block;height:2.15em;filter:saturate(.5) opacity(.6);transition:filter var(--duration) var(--curva-saida)}
 .nav-icone img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .nav-icone-ranking{aspect-ratio:303/348}
-.nav-icone-revisao{aspect-ratio:342/315}
-.nav-icone-inicio{aspect-ratio:329/288}
+.nav-icone-revisao{aspect-ratio:326/384}
+.nav-icone-inicio{aspect-ratio:377/384}
 .nav-icone-raiox{aspect-ratio:310/322}
 .nav-icone-configuracoes{aspect-ratio:331/327}
 .nav-icone-questoes{aspect-ratio:1}
-.nav-icone-edital{aspect-ratio:360/376}
+.nav-icone-edital{aspect-ratio:384/365}
 .nav-icone svg{width:100%;height:100%;display:block}
 .nav-rotulo{font-family:var(--fonte-titulo);font-size:11px;font-weight:700;line-height:1.05;color:#b9b9c4;text-align:center;white-space:nowrap}
 .nav-rotulo-config{font-size:10px;letter-spacing:-.02em}
@@ -790,7 +790,7 @@ button.ent-resumo-linha{width:100%;text-align:left;font:inherit;color:inherit;cu
 .anim-funil{transform-origin:50% 18%}
 .anim-trofeu{transform-origin:50% 85%}
 .anim-nav-trofeu{transform-origin:50% 88%}
-.anim-nav-setas{transform-origin:77.8% 76.5%}
+.anim-nav-revisao{transform-origin:50% 92%}
 .anim-nav-casinha{transform-origin:50% 92%}
 .anim-nav-engrenagem{transform-origin:43.8% 56.9%}
 /* Relogio do Simulado: imagem parada sem o ponteiro desenhado nela
@@ -807,7 +807,7 @@ button.ent-resumo-linha{width:100%;text-align:left;font:inherit;color:inherit;cu
  .ini-desempenho:hover .anim-grafico{animation:sobe-grafico .85s ease-in-out infinite}
  .anim-trofeu:hover{animation:pula-trofeu .9s ease-in-out infinite}
  .menu__item:hover .anim-nav-trofeu{animation:pula-nav .9s ease-in-out infinite}
- .menu__item:hover .anim-nav-setas{animation:gira-ponteiro 1.5s linear infinite}
+ .menu__item:hover .anim-nav-revisao{animation:balanca-casinha .9s ease-in-out infinite}
  .menu__item:hover .anim-nav-casinha{animation:balanca-casinha .9s ease-in-out infinite}
  .menu__item:hover .anim-nav-lupa{animation:procura-lupa 1.6s ease-in-out infinite}
  .menu__item:hover .anim-nav-engrenagem{animation:gira-ponteiro 2.4s linear infinite}
@@ -817,7 +817,7 @@ button.ent-resumo-linha{width:100%;text-align:left;font:inherit;color:inherit;cu
 .ini-desempenho:active .anim-grafico,.ini-desempenho:focus-visible .anim-grafico{animation:sobe-grafico .85s ease-in-out infinite}
 .anim-trofeu:active{animation:pula-trofeu .9s ease-in-out infinite}
 .menu__item:active .anim-nav-trofeu,.menu__item:focus-visible .anim-nav-trofeu{animation:pula-nav .9s ease-in-out infinite}
-.menu__item:active .anim-nav-setas,.menu__item:focus-visible .anim-nav-setas{animation:gira-ponteiro 1.5s linear infinite}
+.menu__item:active .anim-nav-revisao,.menu__item:focus-visible .anim-nav-revisao{animation:balanca-casinha .9s ease-in-out infinite}
 .menu__item:active .anim-nav-casinha,.menu__item:focus-visible .anim-nav-casinha{animation:balanca-casinha .9s ease-in-out infinite}
 .menu__item:active .anim-nav-lupa,.menu__item:focus-visible .anim-nav-lupa{animation:procura-lupa 1.6s ease-in-out infinite}
 .menu__item:active .anim-nav-engrenagem,.menu__item:focus-visible .anim-nav-engrenagem{animation:gira-ponteiro 2.4s linear infinite}
@@ -2440,7 +2440,7 @@ html[data-modo-leve="ligado"] button.btn-roxo.rx-premium-conhecer,html.modo-leve
 /* Atalho do Plano para o mapa do edital (aba Edital). */
 .btn-abrir-edital{width:100%;margin-top:16px;border-radius:var(--raio-card-menor);padding:16px 18px;background:var(--cartao);border:1px solid var(--borda);box-shadow:0 5px 0 var(--sombra),var(--flutua);display:flex;align-items:center;gap:12px;font-family:var(--fonte-titulo);font-weight:800;font-size:17px;text-align:left;color:var(--texto);min-height:60px}
 .btn-abrir-edital>svg{width:24px;height:24px;color:var(--verde-texto);flex:none}
-.btn-abrir-edital>img.icone-edital{width:30px;height:31px;object-fit:contain;flex:none}
+.btn-abrir-edital>img.icone-edital{width:32px;height:30px;object-fit:contain;flex:none}
 .btn-abrir-edital .seta{margin-left:auto;color:var(--suave);display:grid;place-items:center}
 .btn-abrir-edital .seta svg{width:22px;height:22px}
 /* Estudo pendente: botao claro para reabrir a tabelinha dos
@@ -2851,7 +2851,7 @@ html:not(.teclado) .ed-troca button:focus-visible{outline:none}
 .ed-linha-verde{fill:none;stroke:var(--verde);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}
 .ed-centro{position:absolute;left:50%;transform:translateX(-50%);z-index:3;border-radius:50%;background:linear-gradient(145deg,var(--roxo),var(--roxo-sombra));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:14px;box-shadow:var(--flutua-forte)}
 .ed-centro svg{width:29px;height:29px;flex:none}
-.ed-centro img.icone-edital{width:50px;height:52px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.ed-centro img.icone-edital{width:54px;height:51px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 .ed-centro .ed-centro-nome{font-family:var(--fonte-titulo);font-weight:800;font-size:19px;letter-spacing:.04em;line-height:1.12;overflow-wrap:break-word}
 .ed-centro.materia .ed-centro-nome{font-size:16.5px;letter-spacing:0}
 .ed-no{position:absolute;z-index:2;width:calc(50% - 9px);max-width:172px;min-height:118px;background:var(--cartao);border:2px solid var(--borda);border-radius:var(--raio-card);padding:32px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:var(--texto)}
@@ -3574,7 +3574,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
  .hero-info{font-size:15.5px}
  .plano-folha-topo .titulo{font-size:21px}
  .btn-abrir-edital{font-size:17.5px}
- .btn-abrir-edital>img.icone-edital{width:32px;height:33px}
+ .btn-abrir-edital>img.icone-edital{width:34px;height:32px}
  .sim-protagonista h3{font-size:34px}
  .sim-protagonista p{font-size:15.5px}
  .sim-numero-caixa b{font-size:32px}
@@ -3754,7 +3754,7 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
         </span>
         <span class="ini-baixo">
           <span class="ini-comecar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.7 4.5v15l13-7.5z"/></svg>Começar</span>
-          <img class="icone-questoes" src="assets/icone-questoes-principal.png" alt="" aria-hidden="true" draggable="false">
+          <img class="icone-questoes" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-icone-b64="assets/icone-questoes-principal.png.b64" data-icone-reserva="assets/icone-questoes-principal.png" alt="" aria-hidden="true" draggable="false">
         </span>
       </button>
 
@@ -4420,9 +4420,9 @@ html.modo-leve .tut-conteudo,body.modo-leve .tut-conteudo{transition:none}
 </div>
 <nav id="nav-principal" aria-label="Revisão, Início ou Edital">
   <menu class="menu">
-    <button class="menu__item" id="nav-revisao" aria-label="Revisão do Caderno de erros" style="--bgColorItem:var(--verde)"><span class="nav-icone nav-icone-revisao" aria-hidden="true"><img src="assets/icone-nav-revisao.png" alt=""><img class="icone-anim anim-nav-setas" src="assets/icone-nav-revisao-setas.png" alt=""></span><span class="nav-rotulo">Revisão</span></button>
-    <button class="menu__item active" id="nav-inicio" aria-label="Início" aria-current="page" style="--bgColorItem:var(--roxo)"><span class="nav-icone nav-icone-inicio" aria-hidden="true"><img class="icone-anim anim-nav-casinha" src="assets/icone-nav-inicio.png" alt=""></span><span class="nav-rotulo">Início</span></button>
-    <button class="menu__item" id="nav-edital" aria-label="Edital" style="--bgColorItem:var(--roxo)"><span class="nav-icone nav-icone-edital" aria-hidden="true"><img src="assets/icone-nav-edital.png" alt=""></span><span class="nav-rotulo">Edital</span></button>
+    <button class="menu__item" id="nav-revisao" aria-label="Revisão do Caderno de erros" style="--bgColorItem:var(--verde)"><span class="nav-icone nav-icone-revisao" aria-hidden="true"><img class="icone-anim anim-nav-revisao" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-icone-b64="assets/icone-nav-revisao.png.b64" data-icone-reserva="assets/icone-nav-revisao.png" alt=""></span><span class="nav-rotulo">Revisão</span></button>
+    <button class="menu__item active" id="nav-inicio" aria-label="Início" aria-current="page" style="--bgColorItem:var(--roxo)"><span class="nav-icone nav-icone-inicio" aria-hidden="true"><img class="icone-anim anim-nav-casinha" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-icone-b64="assets/icone-nav-inicio.png.b64" data-icone-reserva="assets/icone-nav-inicio.png" alt=""></span><span class="nav-rotulo">Início</span></button>
+    <button class="menu__item" id="nav-edital" aria-label="Edital" style="--bgColorItem:var(--roxo)"><span class="nav-icone nav-icone-edital" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-icone-b64="assets/icone-nav-edital.png.b64" data-icone-reserva="assets/icone-nav-edital.png" alt=""></span><span class="nav-rotulo">Edital</span></button>
     <div class="menu__border" aria-hidden="true"></div>
   </menu>
   <div class="svg-container" aria-hidden="true">
@@ -18741,7 +18741,7 @@ function renderMapaEdital(caixa,matAtual,rec){
   centro.style.width=pos.centroTam+"px";
   centro.style.height=pos.centroTam+"px";
   centro.innerHTML=matAtual?matAtual.icone:
-    '<img class="icone-edital" src="assets/icone-nav-edital.png" alt="" aria-hidden="true">';
+    '<img class="icone-edital" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-icone-b64="assets/icone-nav-edital.png.b64" data-icone-reserva="assets/icone-nav-edital.png" alt="" aria-hidden="true">';
   centro.appendChild(el("span","ed-centro-nome",
     matAtual?matAtual.nome:"EDITAL"));
   mapa.appendChild(centro);
@@ -19962,7 +19962,7 @@ function montarPlano(confirmandoAdiantar){
   var infosSemana=renderSemanaPlano(caixa,ctxSemana,abrirDia);
   var btnConteudos=el("button","btn-abrir-edital");
   btnConteudos.type="button";
-  btnConteudos.innerHTML='<img class="icone-edital" src="assets/icone-nav-edital.png" alt="" aria-hidden="true">';
+  btnConteudos.innerHTML='<img class="icone-edital" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-icone-b64="assets/icone-nav-edital.png.b64" data-icone-reserva="assets/icone-nav-edital.png" alt="" aria-hidden="true">';
   btnConteudos.appendChild(document.createTextNode("Abrir mapa do edital"));
   var setaBtn=el("span","seta");
   setaBtn.innerHTML=svgIcone('<path d="m9 6 6 6-6 6"/>');
@@ -25465,6 +25465,27 @@ else talvezAbrirTutorialPrimeiraVez();
         if(!document.hidden)reg.update().catch(function(){});
       });
     }).catch(function(){});
+  });
+})();
+</script>
+<script>
+/* Icones novos (30/12/2026): a imagem vai em texto .b64 porque o
+   caminho de publicacao so aceita texto; aqui vira imagem de verdade.
+   Se falhar, volta o icone antigo guardado em assets/. */
+(function(){
+  var imgs=document.querySelectorAll('img[data-icone-b64]'), feitos={};
+  imgs.forEach(function(img){
+    var arq=img.getAttribute('data-icone-b64');
+    if(!feitos[arq]){
+      feitos[arq]=fetch(arq).then(function(r){if(!r.ok)throw 0;return r.text();})
+      .then(function(t){
+        var bin=atob(t.replace(/\s/g,'')), bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+      });
+    }
+    feitos[arq].then(function(url){img.src=url;})
+    .catch(function(){img.src=img.getAttribute('data-icone-reserva');});
   });
 })();
 </script>

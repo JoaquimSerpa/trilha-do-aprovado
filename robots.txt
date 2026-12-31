@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /trilha-do-aprovado/assets/dados/
 Sitemap: https://joaquimserpa.github.io/trilha-do-aprovado/sitemap.xml

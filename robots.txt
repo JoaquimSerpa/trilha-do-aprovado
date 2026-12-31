@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joaquimserpa.github.io/trilha-do-aprovado/sitemap.xml

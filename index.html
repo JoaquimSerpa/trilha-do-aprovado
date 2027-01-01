@@ -8807,14 +8807,18 @@ function montarAvatarPerfil(){
   var avatar=$("perfil-avatar");
   if(!avatar)return;
   var nome=nomeEntradaApp();
-  var foto=(typeof contaUsuario!=="undefined"&&contaUsuario&&
+  var fotoBruta=(typeof contaUsuario!=="undefined"&&contaUsuario&&
     contaUsuario.photoURL)||"";
+  // Foto de perfil nao e envio da pessoa: vem da conta Google.
+  // So endereco https do Google entra; outro endereco qualquer
+  // cai na inicial do nome, como se nao houvesse foto.
+  var foto=/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(fotoBruta)?fotoBruta:"";
   if(foto){
     if(avatar.dataset.foto!==foto){
       avatar.dataset.foto=foto;
       avatar.innerHTML="";
       var img=document.createElement("img");
-      img.src=foto;img.alt="";
+      img.referrerPolicy="no-referrer";img.src=foto;img.alt="";
       img.onerror=function(){avatar.textContent=(nome||"K").charAt(0).toUpperCase()};
       avatar.appendChild(img);
     }
@@ -11094,7 +11098,7 @@ function pintarResposta(escolha){
   fbAviso.innerHTML=avisoTxt?montarAvisoOficial(avisoTxt):"";
   var fbFonte=$("fb-fonte");fbFonte.innerHTML="";
   fbFonte.appendChild(document.createTextNode("Fonte: "+q.prova+", item "+q.item+" · "+q.banca+" · "+q.cargo+(q.alterada?" · gabarito alterado após recursos":"")+" · "));
-  if(q.fonte){
+  if(q.fonte&&/^https:\/\//i.test(q.fonte)){
     var linkFonte=document.createElement("a");
     linkFonte.href=q.fonte;linkFonte.target="_blank";linkFonte.rel="noopener";
     linkFonte.textContent="caderno oficial";
@@ -17410,7 +17414,7 @@ function montarResolucoesSimulado(){
     var fonteSim=document.createElement("p");
     fonteSim.className="fb-fonte";
     fonteSim.appendChild(document.createTextNode("Fonte: "+q.prova+", item "+q.item+" · "+q.banca+" · "+q.cargo+(q.alterada?" · gabarito alterado após recursos":"")+" · "));
-    if(q.fonte){
+    if(q.fonte&&/^https:\/\//i.test(q.fonte)){
       var linkSim=document.createElement("a");
       linkSim.href=q.fonte;linkSim.target="_blank";linkSim.rel="noopener";
       linkSim.textContent="caderno oficial";
@@ -26191,9 +26195,45 @@ function importarBackupConta(arquivo){
     return;
   }
   arquivo.text().then(function(texto){
+    // Conteudo de verdade, nao extensao: backup e texto JSON de
+    // objeto. SVG, foto, zip ou PDF renomeado para .json para
+    // aqui, antes de qualquer leitura do conteudo.
+    var inicio=texto.replace(/^\uFEFF/,"").replace(/^\s+/,"");
+    if(texto.length>2000000||inicio.charAt(0)!=="{"||
+       texto.indexOf("\u0000")!==-1){
+      estadoEl.textContent="Esse arquivo não é um backup válido deste aplicativo. Nada foi alterado.";
+      return;
+    }
     var pacote=null;
     try{pacote=JSON.parse(texto)}catch(e){}
-    var tipoOk=pacote&&typeof pacote==="object"&&!Array.isArray(pacote)&&
+    // So os campos que o proprio aplicativo exporta. Campo a mais
+    // e arquivo montado por fora: nao entra.
+    var camposOk=pacote&&typeof pacote==="object"&&!Array.isArray(pacote)&&
+      Object.keys(pacote).every(function(k){
+        return ["tipo","versao","exportadoEm","estado"].indexOf(k)!==-1;
+      });
+    // Chave perigosa em qualquer nivel (__proto__ e familia, que
+    // tenta mexer no molde dos objetos) ou aninhamento absurdo:
+    // recusa o arquivo inteiro, sem aproveitar pedaco.
+    var estruturaOk=false;
+    if(camposOk&&pacote.estado&&typeof pacote.estado==="object"){
+      estruturaOk=true;
+      var pilha=[[pacote.estado,0]],vistos=0;
+      while(pilha.length&&estruturaOk){
+        var item=pilha.pop(),valor=item[0],nivel=item[1];
+        if(++vistos>1000000||nivel>40){estruturaOk=false;break}
+        if(valor&&typeof valor==="object"){
+          var chaves=Object.keys(valor);
+          for(var i=0;i<chaves.length;i++){
+            var chave=chaves[i];
+            if(chave==="__proto__"||chave==="constructor"||
+               chave==="prototype"){estruturaOk=false;break}
+            pilha.push([valor[chave],nivel+1]);
+          }
+        }
+      }
+    }
+    var tipoOk=camposOk&&estruturaOk&&
       (pacote.tipo==="trilha-so-o-basico-backup"||
        pacote.tipo==="trilha-basica-esboco-backup")&&
       pacote.versao===1&&pacote.estado&&

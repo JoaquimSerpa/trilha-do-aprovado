@@ -23,14 +23,14 @@
    Este arquivo e o par do sw.js publicado no trilha-teste; a
    unica diferenca e a lista de guardar, que aqui aponta para
    os icones PNG que ja moram em assets/ no esboco. */
-var VERSAO = "trilha-0.1-v32";
+var VERSAO = "trilha-0.1-v33";
 var COPIA = VERSAO + "-copia";
 var GUARDAR = ["./", "./manifest.webmanifest", "./assets/manifest.webmanifest",
-  "./assets/icone-app-192.png", "./assets/icone-app-512.png",
-  "./assets/icone-app-maskable-512.png", "./assets/apple-touch-icon.png",
+  "./assets/icone-kitsu-192.png", "./assets/icone-kitsu-512.png",
+  "./assets/icone-kitsu-maskable-512.png", "./assets/apple-touch-icon-kitsu.png",
   "./assets/icone-nav-inicio.png.b64", "./assets/icone-nav-revisao.png.b64",
   "./assets/icone-nav-edital.png.b64", "./assets/icone-questoes-principal.png.b64",
-  "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png",
+  "./apple-touch-icon-kitsu.png", "./icon-kitsu-192.png", "./icon-kitsu-512.png",
   "./assets/dados/prova-2003.json","./assets/dados/prova-2008.json",
   "./assets/dados/prova-2015-2016.json","./assets/dados/prova-2022-guarulhos.json",
   "./assets/dados/prova-2022-nacional.json","./assets/dados/prova-cf-2023.json",

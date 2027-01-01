@@ -26,13 +26,12 @@ html.intro-ativa,html.intro-ativa body{overflow:hidden}
 #intro-abertura .intro-palpebra{transform:translateY(-450px)}
 #intro-abertura .intro-onda{width:220px;height:220px;border-radius:50%;border:8px solid #a855f7}
 #intro-abertura .intro-faisca{width:14px;height:14px;background:#d8b4fe;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
-.intro-ponto{position:fixed;top:-10px;z-index:201;width:6px;height:6px;border-radius:50%;background:#cbb8ff;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#intro-abertura{display:none}}
 </style>
 <link rel="manifest" href="assets/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icone-app-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#7C3AED">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icone-kitsu-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-kitsu.png">
+<meta name="theme-color" content="#45108a">
 <meta name="author" content="Kitsu Concursos">
 <meta name="copyright" content="Kitsu Concursos">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -3885,9 +3884,6 @@ html[data-tema="escuro"] .grifo-btn.ativo{background:#92600A;color:#FFF7DB;borde
     if(encerrada)return;encerrada=true;
     timers.forEach(clearTimeout);
     intro.getAnimations({subtree:true}).forEach(function(a){a.cancel()});
-    document.querySelectorAll(".intro-ponto").forEach(function(p){
-      p.getAnimations().forEach(function(a){a.cancel()});p.remove();
-    });
     intro.remove();
     document.documentElement.classList.remove("intro-ativa");
     removeEventListener("pointerdown",encerrar,true);
@@ -3910,18 +3906,6 @@ html[data-tema="escuro"] .grifo-btn.ativo{background:#92600A;color:#FFF7DB;borde
           {opacity:0,transform:"translate("+(Math.cos(ang)*dist)+"px,"+(Math.sin(ang)*dist)+"px) rotate(180deg) scale(1.4)"}],750)
           .finished.then(function(){f.remove()}).catch(function(){});
       })(i);
-    }
-  }
-  function chover(){
-    if(encerrada)return;
-    for(var i=0;i<35;i++){
-      var p=document.createElement("i");p.className="intro-ponto";
-      p.style.left=Math.random()*100+"%";document.body.appendChild(p);
-      (function(p){
-        anima(p,[{transform:"none"},{transform:"translate("+(Math.random()*60-30)+"px,105vh)"}],
-          1800+Math.random()*1500,Math.random()*600,{easing:"linear"})
-          .finished.then(function(){p.remove()}).catch(function(){});
-      })(p);
     }
   }
   (async function(){
@@ -3963,7 +3947,6 @@ html[data-tema="escuro"] .grifo-btn.ativo{background:#92600A;color:#FFF7DB;borde
         ]);
         if(encerrada)return;
       }
-      chover();
       await anima(intro,[{opacity:1},{opacity:0}],300).finished;
       encerrar();
     }catch(e){encerrar()}

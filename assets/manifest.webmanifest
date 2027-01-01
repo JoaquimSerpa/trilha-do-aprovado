@@ -1,28 +1,29 @@
 {
-  "name": "Questões do INSS — grátis",
-  "short_name": "Questões do INSS",
-  "description": "Questões reais grátis do INSS. Errou, aprende e revisa até acertar.",
+  "name": "Kitsu Concursos",
+  "short_name": "Kitsu Concursos",
+  "description": "Estude para concursos praticando questões com resolução comentada, revise seus erros, acompanhe seu desempenho e siga um plano simples, no celular ou no computador.",
   "lang": "pt-BR",
+  "id": "../",
   "start_url": "../",
   "scope": "../",
   "display": "standalone",
   "background_color": "#6D02CC",
-  "theme_color": "#7C3AED",
+  "theme_color": "#45108a",
   "icons": [
     {
-      "src": "icone-app-192.png",
+      "src": "icone-kitsu-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icone-app-512.png",
+      "src": "icone-kitsu-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icone-app-maskable-512.png",
+      "src": "icone-kitsu-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

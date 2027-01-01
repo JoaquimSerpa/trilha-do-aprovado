@@ -313,11 +313,11 @@ html.fundo-parado,html.fundo-parado body{overflow:hidden;overscroll-behavior:non
 @keyframes veu-aparece{from{opacity:0}to{opacity:1}}
 @keyframes expandido-cresce{from{opacity:0;transform:translateY(-4px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 .fundo-escolha.aberta,.fundo-salvar.aberta,.fundo-raiox-premium.aberta,.dia-veu:not([hidden]),.caderno-veu{animation:veu-aparece .22s var(--curva-saida) both}
-.fundo-escolha.aberta .folha,.fundo-salvar.aberta .card-salvar,.dia-veu:not([hidden]) .dia-folha,.fundo-raiox-premium.aberta .card-raiox-premium{transform-origin:var(--origem-x,50%) var(--origem-y,100%);animation:folha-cresce .28s var(--curva-saida) both}
+.fundo-escolha.aberta .folha,.fundo-salvar.aberta .card-salvar,.dia-veu:not([hidden]) .dia-folha,.fundo-raiox-premium.aberta .card-raiox-premium,.caderno-veu .caderno-palco{transform-origin:var(--origem-x,50%) var(--origem-y,100%);animation:folha-cresce .28s var(--curva-saida) both}
 .config-expandido:not([hidden]){transform-origin:24px 0;animation:expandido-cresce .24s var(--curva-saida) both}
 @media (prefers-reduced-motion:reduce){
  .fundo-escolha.aberta,.fundo-salvar.aberta,.fundo-raiox-premium.aberta,.dia-veu:not([hidden]),.caderno-veu,
- .fundo-escolha.aberta .folha,.fundo-salvar.aberta .card-salvar,.dia-veu:not([hidden]) .dia-folha,.fundo-raiox-premium.aberta .card-raiox-premium,
+ .fundo-escolha.aberta .folha,.fundo-salvar.aberta .card-salvar,.dia-veu:not([hidden]) .dia-folha,.fundo-raiox-premium.aberta .card-raiox-premium,.caderno-veu .caderno-palco,
  .config-expandido:not([hidden]){animation:none}
 }
 html[data-modo-leve="ligado"] .fundo-escolha.aberta,html.modo-leve .fundo-escolha.aberta,body.modo-leve .fundo-escolha.aberta,
@@ -325,7 +325,8 @@ html[data-modo-leve="ligado"] .fundo-salvar.aberta,html.modo-leve .fundo-salvar.
 html[data-modo-leve="ligado"] .folha,html.modo-leve .folha,body.modo-leve .folha,
 html[data-modo-leve="ligado"] .card-salvar,html.modo-leve .card-salvar,body.modo-leve .card-salvar,
 html[data-modo-leve="ligado"] .dia-folha,html.modo-leve .dia-folha,body.modo-leve .dia-folha,
-html[data-modo-leve="ligado"] .config-expandido,html.modo-leve .config-expandido,body.modo-leve .config-expandido{animation:none}
+html[data-modo-leve="ligado"] .config-expandido,html.modo-leve .config-expandido,body.modo-leve .config-expandido,
+html[data-modo-leve="ligado"] .caderno-palco,html.modo-leve .caderno-palco,body.modo-leve .caderno-palco{animation:none}
 /* Fundo dos cards do meio da tela (salvar filtro e confirmar) */
 .fundo-salvar{position:fixed;inset:0;background:var(--veu-modal);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}
 .fundo-salvar.aberta{display:flex}
@@ -8249,13 +8250,28 @@ function rolagemForaDoCard(e){
 }
 document.addEventListener("wheel",rolagemForaDoCard,{passive:false});
 document.addEventListener("touchmove",rolagemForaDoCard,{passive:false});
-// Entrada de cada aba: os blocos sobem de leve, um atras do outro.
-// Usa translate e opacity e nao deixa estilo depois de terminar,
-// para nao mexer nos elementos fixos e grudados das telas.
+// Entrada de cada tela: os blocos sobem de leve, um atras do
+// outro, no mesmo padrao que as abas ja tinham. Questao aberta e
+// simulado andando ficam de fora de proposito: ali o foco e o
+// estudo e o tempo, movimento so tiraria a atencao. Usa translate
+// e opacity e nao deixa estilo depois de terminar, para nao
+// mexer nos elementos fixos e grudados das telas. Quem prefere
+// menos movimento e o Modo leve abrem direto, sem animacao.
+function animarBlocosEntrada(blocos){
+  if(!Element.prototype.animate)return;
+  if(typeof movimentoReduzido==="function"?movimentoReduzido()
+    :(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
+  blocos.forEach(function(el,i){
+    if(!el||getComputedStyle(el).position==="fixed")return;
+    el.animate([{opacity:0,translate:"0 10px"},{opacity:1,translate:"0 0"}],
+      {duration:240,delay:Math.min(i,4)*30,easing:"cubic-bezier(.2,.7,.3,1)",fill:"backwards"});
+  });
+}
 function animarEntrada(tela,anterior){
-  var abas={estudar:1,plano:1,revisao:1,edital:1,configuracoes:1};
-  if(!abas[tela]||!Element.prototype.animate)return;
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var semAnimacao={questao:1,"simulado-questao":1};
+  if(semAnimacao[tela]||!Element.prototype.animate)return;
+  if(typeof movimentoReduzido==="function"?movimentoReduzido()
+    :(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
   var tut=document.querySelector(".tutorial-guiado");
   if(tut&&getComputedStyle(tut).display!=="none")return;
   var entreBases=(tela==="estudar"||tela==="plano")&&(anterior==="estudar"||anterior==="plano");
@@ -8272,11 +8288,7 @@ function animarEntrada(tela,anterior){
     while(filhos.length===1&&visiveis(filhos[0]).length>1)filhos=visiveis(filhos[0]);
     blocos=blocos.concat(filhos);
   });
-  blocos.forEach(function(el,i){
-    if(getComputedStyle(el).position==="fixed")return;
-    el.animate([{opacity:0,translate:"0 10px"},{opacity:1,translate:"0 0"}],
-      {duration:240,delay:Math.min(i,4)*30,easing:"cubic-bezier(.2,.7,.3,1)",fill:"backwards"});
-  });
+  animarBlocosEntrada(blocos);
 }
 function ir(tela,semHistorico){
   // Inicio e a tela antiga restaurada, aberta em QUESTOES:
@@ -26513,6 +26525,8 @@ function abrirLoginInfo(chave,botao){
     par.style.margin="0 0 12px";caixaInfo.appendChild(par);
   });
   $("login-info").hidden=false;
+  if(typeof animarBlocosEntrada==="function")
+    animarBlocosEntrada([document.querySelector(".login-info-card")]);
   try{history.pushState({login:loginEmailAberto?"email":"inicio",loginInfo:chave},"")}catch(e){}
   $("login-info-titulo").focus({preventScroll:true});
 }
@@ -26557,6 +26571,9 @@ function abrirLoginFrente(origem,emailDireto){
   montarConta();
   ajustarLoginEscala();
   garantirConta();
+  if(!emailDireto&&typeof animarBlocosEntrada==="function")
+    animarBlocosEntrada([document.querySelector(".login-hero"),
+      document.querySelector(".login-card")]);
   if(emailDireto)mostrarEmailLogin(true);
   else frente.focus({preventScroll:true});
 }
